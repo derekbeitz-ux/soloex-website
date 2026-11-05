@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derek Beitz | Soloex.io</title>
+<meta name="description" content="Derek Beitz, Co-Founder of Soloex.io. Salesforce and HubSpot consulting.">
+<meta property="og:title" content="Derek Beitz | Soloex.io">
+<meta property="og:description" content="Save my contact, connect on LinkedIn, or book a call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  /* ===== EDIT THESE ===== */
+  /* LinkedIn URL and lead form endpoint live in the CONFIG block in the script at the bottom. */
+
+  :root {
+    --navy: #051A2B;
+    --navy-2: #0C5494;
+    --blue: #0C5494;
+    --blue-soft: #E3F0FD;
+    --ink: #0F172A;
+    --muted: #5B6578;
+    --line: #E3E8F0;
+    --bg: #F5F7FB;
+    --card: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #EEF2F8; --muted: #A3AEC2; --line: #24324A;
+      --bg: #051A2B; --card: #0A2236; --blue-soft: #0F3456;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 0 16px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 440px; }
+  .hero {
+    background: linear-gradient(135deg, #051A2B 0%, #072640 60%, #0C5494 140%);
+    color: #fff; margin: 0 -16px; padding: 40px 28px 72px;
+    border-radius: 0 0 28px 28px; position: relative;
+  }
+  .brand { font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: .2px; }
+  .brand span { color: #479DE7; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: Inter, sans-serif; font-weight: 500; font-size: 18px; letter-spacing: 6px; color: #A8D4FA; }
+  .brand svg { width: 34px; height: 34px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    margin-top: -48px; position: relative; padding: 28px 24px 24px;
+    box-shadow: 0 12px 32px rgba(11,31,58,.10);
+  }
+  .avatar {
+    width: 76px; height: 76px; border-radius: 50%; background: var(--blue);
+    color: #fff; display: grid; place-items: center; margin-top: -66px;
+    border: 4px solid var(--card); font-family: Newsreader, serif; font-size: 30px; font-weight: 600;
+  }
+  h1 { font-family: Newsreader, Georgia, serif; font-size: 30px; font-weight: 600; margin-top: 14px; line-height: 1.1; }
+  .role { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag { font-size: 12px; font-weight: 500; background: var(--blue-soft); color: var(--blue); padding: 5px 10px; border-radius: 999px; }
+  .actions { display: grid; gap: 10px; margin-top: 22px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 18px; border-radius: 12px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card);
+    cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.li { background: #0A66C2; border-color: #0A66C2; color: #fff; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .contact { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 4px; }
+  .contact a { display: flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; padding: 9px 0; font-size: 15px; }
+  .contact a span { color: var(--muted); font-size: 13px; width: 52px; }
+  section.share { margin-top: 18px; }
+  h2 { font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  form { display: grid; gap: 10px; margin-top: 16px; }
+  input, textarea {
+    width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; font-size: 15px;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent; }
+  textarea { min-height: 76px; resize: vertical; }
+  .hp { position: absolute; left: -9999px; }
+  .thanks { display: none; text-align: center; padding: 20px 0 6px; }
+  .thanks.show { display: block; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="brand"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="g" x1="50" y1="200" x2="350" y2="200" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8AC4F7"/><stop offset=".45" stop-color="#479DE7"/><stop offset="1" stop-color="#0A4A86"/></linearGradient></defs><polygon points="200,50 350,200 200,350 50,200" fill="none" stroke="url(#g)" stroke-width="14"/><path d="M110,170 C170,140 230,200 290,170 M90,200 C160,170 240,230 310,200 M110,230 C170,200 230,260 290,230" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/></svg>SOLOEX.IO</div>
+  </div>
+
+  <div class="card">
+    <div class="avatar" aria-hidden="true">DB</div>
+    <h1>Derek Beitz</h1>
+    <p class="role">Co-Founder, Soloex.io<br>Salesforce and HubSpot Consulting</p>
+    <div class="tags">
+      <span class="tag">Certified Salesforce Partner</span>
+      <span class="tag">WBENC Certified</span>
+      <span class="tag">HubSpot</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="saveContact" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        Save my contact
+      </button>
+      <a class="btn li" id="linkedinBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        Connect on LinkedIn
+      </a>
+      <div class="row">
+        <a class="btn" href="https://calendar.app.google/LzQpBm4MW3x5WT3E6" target="_blank" rel="noopener">Book 15 min</a>
+        <a class="btn" href="https://calendar.app.google/WKWZkkqPKLKDPr9N8" target="_blank" rel="noopener">Book 30 min</a>
+      </div>
+    </div>
+
+    <div class="contact">
+      <a href="tel:+17176096032"><span>Phone</span>(717) 609-6032</a>
+      <a href="mailto:derek.beitz@soloex.io"><span>Email</span>derek.beitz@soloex.io</a>
+      <a href="https://www.soloex.io" target="_blank" rel="noopener"><span>Web</span>soloex.io</a>
+    </div>
+  </div>
+
+  <div class="card share">
+    <section class="share">
+      <h2>Share your info with me</h2>
+      <p class="sub">Drop your details and I'll follow up. Takes 10 seconds.</p>
+      <form id="leadForm" novalidate>
+        <div class="row">
+          <input name="first_name" placeholder="First name" required autocomplete="given-name">
+          <input name="last_name" placeholder="Last name" required autocomplete="family-name">
+        </div>
+        <input name="email" type="email" placeholder="Work email" required autocomplete="email">
+        <input name="company" placeholder="Company" autocomplete="organization">
+        <input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel">
+        <textarea name="description" placeholder="Where did we meet? What are you working on?"></textarea>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+      <div class="thanks" id="thanks">
+        <h2>Thanks!</h2>
+        <p class="sub">Got it. I'll be in touch soon.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>Soloex.io, LLC · Mechanicsburg, PA · <a href="https://www.soloex.io">soloex.io</a></footer>
+</main>
+
+<script>
+  /* ===== CONFIG: edit these two values ===== */
+  const CONFIG = {
+    // Your LinkedIn profile URL
+    linkedin: "https://www.linkedin.com/in/derekbeitz/",
+    // Where the lead form posts. Options:
+    //  - Salesforce Web-to-Lead: "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=YOUR_ORG_ID"
+    //  - HubSpot Forms API: "https://api.hsforms.com/submissions/v3/integration/submit/PORTAL_ID/FORM_GUID"
+    //  - Leave blank to fall back to a prefilled email to you
+    leadEndpoint: "",
+    leadSource: "Networking - Digital Card"
+  };
+
+  document.getElementById("linkedinBtn").href = CONFIG.linkedin;
+
+  // vCard download
+  const vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Beitz;Derek;;;",
+    "FN:Derek Beitz",
+    "ORG:Soloex.io\\, LLC",
+    "TITLE:Co-Founder",
+    "TEL;TYPE=CELL,VOICE:+1-717-609-6032",
+    "EMAIL;TYPE=WORK,INTERNET:derek.beitz@soloex.io",
+    "URL:https://www.soloex.io",
+    "URL;TYPE=LinkedIn:" + CONFIG.linkedin,
+    "ADR;TYPE=WORK:;;;Mechanicsburg;PA;;USA",
+    "NOTE:Salesforce and HubSpot consulting. Certified Salesforce Partner. WBENC certified.",
+    "END:VCARD"
+  ].join("\r\n");
+
+  document.getElementById("saveContact").addEventListener("click", () => {
+    const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "Derek-Beitz-Soloex.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // Lead form
+  const form = document.getElementById("leadForm");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (d.website) return; // bot honeypot
+    if (!d.first_name || !d.last_name || !d.email || !/^\S+@\S+\.\S+$/.test(d.email)) {
+      alert("Please add your name and a valid email.");
+      return;
+    }
+    const ep = CONFIG.leadEndpoint;
+    try {
+      if (!ep) {
+        const body = `Name: ${d.first_name} ${d.last_name}\nEmail: ${d.email}\nCompany: ${d.company}\nPhone: ${d.phone}\n\n${d.description}`;
+        location.href = `mailto:derek.beitz@soloex.io?subject=${encodeURIComponent("Nice to meet you - " + d.first_name + " " + d.last_name)}&body=${encodeURIComponent(body)}`;
+      } else if (ep.includes("hsforms.com")) {
+        await fetch(ep, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: [
+              { name: "firstname", value: d.first_name },
+              { name: "lastname", value: d.last_name },
+              { name: "email", value: d.email },
+              { name: "company", value: d.company },
+              { name: "phone", value: d.phone },
+              { name: "message", value: d.description }
+            ],
+            context: { pageUri: location.href, pageName: document.title }
+          })
+        });
+      } else {
+        // Salesforce Web-to-Lead (no-cors post)
+        const p = new URLSearchParams({
+          first_name: d.first_name, last_name: d.last_name, email: d.email,
+          company: d.company || (d.first_name + " " + d.last_name),
+          phone: d.phone, description: d.description, lead_source: CONFIG.leadSource
+        });
+        await fetch(ep, { method: "POST", mode: "no-cors", body: p });
+      }
+      form.style.display = "none";
+      document.getElementById("thanks").classList.add("show");
+    } catch (err) {
+      alert("Something went wrong. Please email derek.beitz@soloex.io directly.");
+    }
+  });
+</script>
+</body>
+</html>
