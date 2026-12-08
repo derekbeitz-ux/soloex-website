@@ -3,6 +3,9 @@ import '../styles/global.css';
 
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import newsLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import newsLatinItalic from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
 
 interface Props {
   title: string;
@@ -10,6 +13,9 @@ interface Props {
   active?: 'services' | 'process' | 'about' | 'contact' | null;
   canonical?: string;
   ogType?: string;
+  /** 'flagship' = Concept E page background (no 40px grid). */
+  theme?: 'classic' | 'flagship';
+  ogImage?: string;
 }
 
 const DEFAULT_DESC =
@@ -21,28 +27,35 @@ const {
   active = null,
   canonical,
   ogType = 'website',
+  theme = 'classic',
+  ogImage: ogImagePath = '/og-image.png',
 } = Astro.props;
 
 const site = Astro.site?.toString() ?? 'https://soloex.io/';
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, site).toString();
-const ogImage = new URL('/og-image.png', site).toString();
+const ogImage = new URL(ogImagePath, site).toString();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class={theme === 'flagship' ? 'theme-flagship' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsLatin} as="font" type="font/woff2" crossorigin />
+    {theme === 'flagship' && <link rel="preload" href={newsLatinItalic} as="font" type="font/woff2" crossorigin />}
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
@@ -50,13 +63,15 @@ const ogImage = new URL('/og-image.png', site).toString();
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Soloex.io" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#0C5494" />
+    <meta name="theme-color" content="#051A2B" />
 
     <!-- Cloudflare Web Analytics (cookieless) - paste the beacon token from Cloudflare → Analytics & Logs → Web Analytics. -->
     <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_ME"}'></script> -->
@@ -79,7 +94,14 @@ const ogImage = new URL('/og-image.png', site).toString();
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <Nav active={active} />
+    {Astro.slots.has('hero') ? (
+      <header class="fx-navy fx-shell">
+        <Nav active={active} bare />
+        <slot name="hero" />
+      </header>
+    ) : (
+      <Nav active={active} />
+    )}
     <main id="main">
       <slot />
     </main>

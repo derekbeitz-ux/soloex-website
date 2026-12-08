@@ -1,224 +1,163 @@
 ---
-import Logo from './Logo.astro';
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/soloex-mark.png';
 
 const year = new Date().getFullYear();
 
 const LINKEDIN_URL = 'https://www.linkedin.com/company/soloex-io/';
+const LINKEDIN_DEREK = 'https://www.linkedin.com/in/derekbeitz/';
 const UPWORK_URL = 'https://www.upwork.com/freelancers/~01a68484f6725225f8';
 const APPEXCHANGE_URL = 'https://appexchange.salesforce.com/appxConsultingListingDetail?listingId=e53f67f8-98b6-4bb3-b7ff-b6e204de0b14&legacy=true';
+const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
 
-// Team credential vault (SOLOEX 2FA). Update this once the vault app is deployed.
+// Team credential vault (SOLOEX 2FA).
 const SIGNIN_URL = 'https://vault.soloex.io';
 ---
 
-<footer class="footer">
-  <div class="container-wide footer-main">
-    <div class="footer-brand">
-      <a href="/" class="footer-brand-link" aria-label="Soloex.io home">
-        <Logo height={64} />
+<footer class="fx-footer fx-navy">
+  <div class="fx-wrap fx-footer-main">
+    <div class="fx-footer-brand">
+      <a href="/" class="fx-footer-logo">
+        <Image src={mark} alt="" width={52} height={52} class="fx-footer-mark" />
+        <span class="fx-footer-word">Soloex</span>
+        <span class="fx-sr">home</span>
       </a>
-      <p class="footer-tagline">Salesforce and HubSpot consultancy. Women-owned, WBENC certified.</p>
+      <p class="fx-footer-tagline">Salesforce and HubSpot consultancy. Women-owned, WBENC certified.</p>
+      <div class="fx-footer-badges">
+        <span>WBENC certified</span>
+        <span>Salesforce Partner</span>
+      </div>
     </div>
 
-    <div class="footer-col">
-      <h2 class="footer-heading">Services</h2>
-      <ul class="footer-links">
+    <div class="fx-footer-col">
+      <h2 class="fx-footer-heading">Services</h2>
+      <ul>
         <li><a href="/services#implement">Implement</a></li>
         <li><a href="/services#migrate">Migrate</a></li>
         <li><a href="/services#optimize">Optimize</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h2 class="footer-heading">Company</h2>
-      <ul class="footer-links">
-        <li><a href="/about">About</a></li>
         <li><a href="/process">Process</a></li>
-        <li><a href="/contact">Contact</a></li>
       </ul>
     </div>
 
-    <div class="footer-col">
-      <h2 class="footer-heading">Get in touch</h2>
-      <ul class="footer-contact">
+    <div class="fx-footer-col">
+      <h2 class="fx-footer-heading">Company</h2>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/#diagnostic">Free Org Diagnostic</a></li>
+        <li><a href={CALENDLY_URL} target="_blank" rel="noopener">Book a 30-minute call</a></li>
+      </ul>
+    </div>
+
+    <div class="fx-footer-col">
+      <h2 class="fx-footer-heading">Get in touch</h2>
+      <ul>
         <li><a href="mailto:derek.beitz@soloex.io">derek.beitz@soloex.io</a></li>
         <li><a href="tel:+17176096032">(717) 609-6032</a></li>
         <li>Mechanicsburg, PA</li>
       </ul>
-      <div class="footer-social" aria-label="Soloex on the web">
-        <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="social-icon" aria-label="Soloex on LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.25 8h4.5v14H.25V8zM8 8h4.3v1.9h.06c.6-1.1 2.07-2.3 4.26-2.3C21.15 7.6 22 10.2 22 13.5V22h-4.5v-7.5c0-1.8-.03-4.1-2.5-4.1s-2.9 1.95-2.9 3.97V22H8V8z"/>
-          </svg>
-        </a>
-        <a href={UPWORK_URL} target="_blank" rel="noopener" class="social-icon" aria-label="Soloex on Upwork">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M18.56 13.4c-1.17 0-2.27-.5-3.28-1.3l.25-1.14c.22-1.24.9-3.33 3.03-3.33 1.6 0 2.9 1.3 2.9 2.9s-1.3 2.87-2.9 2.87zm0-8.66c-2.72 0-4.83 1.76-5.69 4.66-1.3-1.97-2.3-4.34-2.88-6.31H7.12v7.66c0 1.5-1.23 2.74-2.74 2.74-1.5 0-2.74-1.23-2.74-2.74V3.09H-1.1v7.66c0 3.1 2.53 5.64 5.64 5.64 3.1 0 5.64-2.53 5.64-5.64V10.04c.56 1.1 1.24 2.2 2.04 3.2l-1.73 8.14h2.9l1.26-5.92c1.1.7 2.37 1.1 3.75 1.1 3.07 0 5.58-2.54 5.58-5.6 0-3.07-2.48-5.58-5.58-5.58z" transform="translate(1.1)"/>
-          </svg>
-        </a>
-        <a href={APPEXCHANGE_URL} target="_blank" rel="noopener" class="social-icon" aria-label="Soloex on Salesforce AppExchange">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M9.88 4.2a4.5 4.5 0 0 1 7.28 1.19 3.7 3.7 0 0 1 4.63 1.84 3.8 3.8 0 0 1-.93 4.63 3.6 3.6 0 0 1 .52 4.8 3.7 3.7 0 0 1-4.8 1.08 4.5 4.5 0 0 1-7.65 0 3.7 3.7 0 0 1-4.8-1.08 3.6 3.6 0 0 1 .52-4.8A3.8 3.8 0 0 1 3.7 7.23 3.7 3.7 0 0 1 8.34 5.4 4.5 4.5 0 0 1 9.88 4.2zm-.5 7.5c1.25-.08 1.7.9 2.74.9.6 0 1.05-.3 1.05-.7 0-.35-.2-.52-.85-.66l-.65-.13c-1.28-.27-2.05-.94-2.05-1.98 0-1.24 1.05-2.15 2.52-2.15 1.05 0 1.98.5 2.55 1.25l-.93.7c-.45-.52-.93-.73-1.55-.73-.63 0-1.05.26-1.05.66 0 .3.25.5.85.62l.7.15c1.35.28 2.05.9 2.05 2 0 1.3-1.12 2.2-2.65 2.2-1.12 0-2.15-.5-2.73-1.33l.98-.8z"/>
-          </svg>
-        </a>
-      </div>
+    </div>
+
+    <div class="fx-footer-col">
+      <h2 class="fx-footer-heading">Find us</h2>
+      <ul>
+        <li><a href={LINKEDIN_URL} target="_blank" rel="noopener">Soloex on LinkedIn</a></li>
+        <li><a href={LINKEDIN_DEREK} target="_blank" rel="noopener">Derek on LinkedIn</a></li>
+        <li><a href={UPWORK_URL} target="_blank" rel="noopener">Upwork</a></li>
+        <li><a href={APPEXCHANGE_URL} target="_blank" rel="noopener">Salesforce AppExchange</a></li>
+      </ul>
     </div>
   </div>
 
-  <div class="container-wide footer-bar">
-    <div class="footer-legal">
-      <span>© {year} Soloex.io · All rights reserved</span>
-      <span class="separator">·</span>
-      <a href="/privacy">Privacy</a>
-      <span class="separator">·</span>
-      <a href="/terms">Terms</a>
-      <span class="separator">·</span>
-      <a href={SIGNIN_URL} class="footer-signin">Sign In</a>
-    </div>
-    <div class="footer-badges">
-      <!-- Swap these text pills for real WBENC + Salesforce Partner badge SVGs when available. -->
-      <span class="pill">WBENC certified</span>
-      <span class="pill">Salesforce Partner</span>
+  <div class="fx-footer-bar">
+    <div class="fx-wrap fx-footer-bar-inner">
+      <span>© {year} Soloex.io, LLC · Mechanicsburg, Pennsylvania · Able Cloud, a Soloex.io company</span>
+      <span class="fx-footer-legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href={SIGNIN_URL} class="fx-footer-signin">Sign In</a>
+      </span>
     </div>
   </div>
 </footer>
 
 <style>
-  .footer {
-    background: #FFFFFF;
-    border-top: 0.5px solid var(--color-border-soft);
-    padding: 64px 0 24px;
-    margin-top: 0;
-  }
-
-  .footer-main {
+  .fx-footer { padding-top: 72px; }
+  .fx-footer-main {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
-    gap: 32px;
-    padding-bottom: 40px;
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+    gap: 40px;
+    padding-bottom: 56px;
   }
-
-  .footer-brand { max-width: 300px; }
-
-  .footer-brand-link {
-    display: inline-block;
-    text-decoration: none;
-    border-bottom: none;
-  }
-
-  .footer-tagline {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-    margin-top: 14px;
-  }
-
-  .footer-heading {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    color: var(--color-text-tertiary);
-    text-transform: uppercase;
-    margin: 0 0 16px;
-  }
-
-  .footer-links,
-  .footer-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .footer-links a,
-  .footer-contact a,
-  .footer-contact li {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-  }
-
-  .footer-links a:hover,
-  .footer-contact a:hover { color: var(--color-ink-700); }
-
-  .footer-social {
-    display: flex;
-    gap: 10px;
-    margin-top: 18px;
-  }
-
-  .social-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
+  .fx-footer-logo {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    background: var(--color-bg-tinted);
-    border: 1px solid var(--color-border);
-    color: var(--color-ink-700);
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    gap: 12px;
+    text-decoration: none;
   }
-
-  .social-icon:hover {
-    background: var(--color-ink-700);
-    border-color: var(--color-ink-700);
-    color: #fff;
-  }
-
-  .footer-bar {
-    padding-top: 22px;
-    border-top: 0.5px solid var(--color-border-soft);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--color-text-tertiary);
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .footer-legal span,
-  .footer-legal a {
-    font-size: 12px;
-    color: var(--color-text-secondary);
-  }
-
-  .separator {
-    margin: 0 8px;
-    color: var(--color-text-tertiary);
-  }
-
-  .footer-legal a.footer-signin {
-    color: var(--color-ink-700);
+  .fx-footer-logo :global(.fx-footer-mark) { width: 26px; height: 26px; display: block; }
+  .fx-footer-word {
+    letter-spacing: 0.42em;
+    color: #FFFFFF;
     font-weight: 500;
+    font-size: 13px;
+    text-transform: uppercase;
   }
-  .footer-legal a.footer-signin:hover {
-    text-decoration: underline;
+  .fx-footer-tagline {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--fx-muted-navy);
+    margin-top: 18px;
+    max-width: 280px;
   }
+  .fx-footer-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .fx-footer-badges span {
+    border: 1px solid rgba(168, 212, 250, 0.28);
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--fx-text-on-navy);
+  }
+  .fx-footer-heading {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fx-glow);
+    font-weight: 500;
+    margin: 0 0 18px;
+  }
+  .fx-footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+  .fx-footer-col li, .fx-footer-col a { font-size: 14px; color: var(--fx-muted-navy); }
+  .fx-footer-col a:hover { color: #FFFFFF; }
 
-  .footer-badges {
+  .fx-footer-bar { border-top: 1px solid rgba(168, 212, 250, 0.12); }
+  .fx-footer-bar-inner {
+    padding-top: 28px;
+    padding-bottom: 36px;
     display: flex;
-    gap: 8px;
     flex-wrap: wrap;
+    gap: 16px 24px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #8FA9BE;
+  }
+  .fx-footer-legal { display: flex; gap: 22px; }
+  .fx-footer-legal a { color: var(--fx-light); font-size: 13px; }
+  .fx-footer-legal a:hover { color: #FFFFFF; }
+  .fx-footer-legal .fx-footer-signin { font-weight: 500; color: #FFFFFF; }
+
+  .fx-sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
 
-  @media (max-width: 820px) {
-    .footer-main {
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-    .footer-brand {
-      grid-column: span 2;
-      max-width: none;
-    }
-    .footer-bar {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+  @media (max-width: 1024px) {
+    .fx-footer-main { grid-template-columns: repeat(2, 1fr); }
+    .fx-footer-brand { grid-column: 1 / -1; }
   }
-
   @media (max-width: 480px) {
-    .footer-main { grid-template-columns: 1fr; }
-    .footer-brand { grid-column: span 1; }
+    .fx-footer-main { grid-template-columns: 1fr; gap: 32px; }
   }
 </style>

@@ -149,6 +149,12 @@ Tracked in `TODO.md` at the project root. Keep that file current when you finish
 
 ## 9. Version history
 
+### 2026-12 - Flagship homepage (branch `homepage-flagship`, preview only until Derek approves)
+- Homepage rebuilt from the Concept E / Flagship spec as components in `src/components/home/`. Interactive nucleus + Build your stack share `src/data/integrations.ts` and `src/lib/nucleus.ts`.
+- New navy Nav + Footer shared by every page. Homepage and About use `<Layout theme="flagship">` (page color `--fx-page`, no 40px grid); other pages keep the launch body styling and grid.
+- Flagship tokens are the `--fx-*` custom properties in `global.css`. Newsreader italics now self-hosted (`wght-italic.css`).
+- Logo mark is `src/assets/brand/soloex-mark.png` (also `public/brand/`). Favicon set, apple-touch icon and `og-flagship.png` generated from it and from the hero.
+
 ### 2026-04-23 - Launch (v1.0)
 Live on `https://soloex.io`. Stack as described above. Shipped with:
 

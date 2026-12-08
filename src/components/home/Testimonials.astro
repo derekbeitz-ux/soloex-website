@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../../assets/brand/soloex-mark.png';
+
+const UPWORK_URL = 'https://www.upwork.com/freelancers/~01a68484f6725225f8';
+
+// Real Upwork 5-star reviews. Exact text from the launch site.
+// Initials + role only until reviewers grant permission to use full names.
+const testimonials = [
+  {
+    quote: "His knowledge of the Salesforce Platform outperformed that of a hired agency recommended by Salesforce. If you need an innovator to get the most out of the Salesforce environment, Derek is my first choice.",
+    initials: 'J.M.',
+    role: 'VP of Operations',
+    tags: [] as string[],
+    featured: true,
+  },
+  {
+    quote: "Derek is extremely helpful - not just because of his skill set but his genuine desire to help you solve problems. His 'get it done' attitude is remarkable.",
+    initials: 'S.R.',
+    role: 'Founder',
+    tags: ['Solution Oriented'],
+    featured: false,
+  },
+  {
+    quote: "Would highly recommend Derek to anyone who needs support with their Account Engagement implementation.",
+    initials: 'K.T.',
+    role: 'Marketing Director',
+    tags: ['Collaborative', 'Clear Communicator', 'Detail Oriented'],
+    featured: false,
+  },
+];
+
+/**
+ * Client logo wall. Keep false until Derek supplies logos he has written
+ * permission to use. Then add { src, alt } entries (files in src/assets/logos/)
+ * and flip this to true.
+ */
+const SHOW_LOGOS = false;
+const logos: { src: ImageMetadata; alt: string }[] = [];
+
+const featured = testimonials.find((t) => t.featured)!;
+const others = testimonials.filter((t) => !t.featured);
+---
+
+<section id="reviews" class="fx-wrap quote" aria-labelledby="reviews-h">
+  <Image src={mark} alt="" width={108} height={108} class="quote-mark" loading="lazy" />
+  <h2 id="reviews-h" class="quote-h">Five-star reviews. Verified on Upwork.</h2>
+  <figure class="quote-featured">
+    <blockquote><p>"{featured.quote}"</p></blockquote>
+    <figcaption class="quote-attr">{featured.initials} · {featured.role}</figcaption>
+  </figure>
+
+  <div class="quote-others">
+    {others.map((t) => (
+      <figure class="quote-card">
+        <div class="quote-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>"{t.quote}"</p></blockquote>
+        {t.tags.length > 0 && (
+          <ul class="quote-tags">{t.tags.map((tag) => <li>{tag}</li>)}</ul>
+        )}
+        <figcaption class="quote-attr quote-attr-sm">{t.initials} · {t.role}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <a href={UPWORK_URL} target="_blank" rel="noopener" class="quote-upwork">
+    <span class="quote-stars" aria-hidden="true">★★★★★</span>
+    <span><strong>5.0</strong> on Upwork</span>
+    <span aria-hidden="true">·</span>
+    <span><strong>100%</strong> Job Success</span>
+    <span aria-hidden="true">·</span>
+    <span><strong>Top Rated Plus</strong> (top 3%)</span>
+  </a>
+</section>
+
+{SHOW_LOGOS && logos.length > 0 && (
+  <ul class="fx-wrap logos" aria-label="Clients">
+    {logos.map((l) => <li><Image src={l.src} alt={l.alt} height={48} loading="lazy" /></li>)}
+  </ul>
+)}
+
+<style>
+  .quote { max-width: 1100px; padding-top: 130px; padding-bottom: 110px; text-align: center; }
+  .quote :global(.quote-mark) { width: 54px; height: 54px; display: inline-block; }
+  .quote-h {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--fx-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 28px;
+  }
+  .quote-featured { margin: 0; }
+  .quote-featured p {
+    font-family: var(--fx-display);
+    font-weight: 200;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 30px 0 34px;
+    color: var(--fx-navy);
+  }
+  .quote-attr {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--fx-blue);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .quote-others {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    margin-top: 72px;
+    text-align: left;
+  }
+  .quote-card {
+    margin: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--fx-rule);
+    border-radius: 20px;
+    padding: 32px 32px 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .quote-card p {
+    font-family: var(--fx-display);
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--fx-navy);
+    margin: 16px 0 20px;
+  }
+  .quote-stars { color: #B45309; letter-spacing: 2px; font-size: 14px; }
+  .quote-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .quote-tags li { border: 1px solid var(--fx-border); border-radius: 30px; padding: 5px 12px; font-size: 13px; color: var(--fx-ink); }
+  .quote-attr-sm { margin-top: auto; letter-spacing: 0.22em; }
+  .quote-upwork {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 48px;
+    font-size: 14px;
+    color: var(--fx-body);
+    text-decoration: none;
+  }
+  .quote-upwork strong { color: var(--fx-navy); font-weight: 600; }
+  .quote-upwork:hover { color: var(--fx-blue); }
+  .logos {
+    padding-top: 0;
+    padding-bottom: 110px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .logos li { height: 84px; border: 1px solid var(--fx-rule); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 640px) {
+    .quote { padding-top: 90px; padding-bottom: 80px; }
+    .quote-others { grid-template-columns: 1fr; margin-top: 48px; gap: 18px; }
+    .quote-card { padding: 26px 22px; }
+    .quote-card p { font-size: 19px; }
+  }
+</style>

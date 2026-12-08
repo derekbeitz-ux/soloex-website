@@ -1,0 +1,61 @@
+---
+// Exact copy from the launch homepage (docs/03-copy-and-content-bank.md).
+const projects = [
+  {
+    eyebrow: 'Healthcare migration · Australia',
+    body: "Moved a women's health company from Salesforce to HubSpot. Six weeks, end to end.",
+  },
+  {
+    eyebrow: 'University CRM rebuild · United Kingdom',
+    body: "Rebuilt a university's admissions CRM on Sales Cloud from the ground up.",
+  },
+  {
+    eyebrow: 'University implementation · Michigan',
+    body: 'Full operation on Education Cloud and Marketing Cloud Account Engagement - open enrollments, transcript intake, tuition tracking, all in one system.',
+  },
+  {
+    eyebrow: 'Tech stack consolidation · Washington',
+    body: 'Consolidated a startup from six tools into Marketing Cloud Account Engagement. Top and middle of funnel streamlined. Budget freed up for additional BDRs.',
+  },
+];
+---
+
+<section id="work" class="fx-wrap work">
+  <p class="fx-eyebrow">Selected work</p>
+  <h2 class="fx-h2 work-h2">Projects that moved <em>the number.</em></h2>
+  <ul class="work-grid">
+    {projects.map((p, i) => (
+      <li class="work-card">
+        <div class="work-top">
+          <span class="work-n" data-n={String(i + 1).padStart(2, '0')}></span>
+          <span class="work-eyebrow">{p.eyebrow}</span>
+        </div>
+        <p class="work-body">{p.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .work { padding-top: 120px; padding-bottom: 0; }
+  .work-h2 { margin-bottom: 56px; }
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(300px, calc((100% - 28px) / 2)), 1fr)); gap: 28px; }
+  .work-card {
+    background: #FFFFFF;
+    border: 1px solid var(--fx-rule);
+    border-radius: 20px;
+    padding: 32px 32px 36px;
+  }
+  .work-top { display: flex; align-items: baseline; gap: 18px; margin-bottom: 26px; flex-wrap: wrap; }
+  .work-n::before { content: attr(data-n); }
+  .work-n { font-family: var(--fx-display); font-size: 46px; font-weight: 200; color: var(--fx-light); line-height: 1; }
+  .work-eyebrow { font-size: 12px; letter-spacing: 0.2em; color: var(--fx-blue); font-weight: 600; text-transform: uppercase; }
+  .work-body { font-family: var(--fx-display); font-size: 24px; line-height: 1.4; color: var(--fx-navy); font-weight: 300; margin: 0; }
+  @media (max-width: 640px) {
+    .work { padding-top: 80px; }
+    .work-h2 { margin-bottom: 36px; }
+    .work-grid { grid-template-columns: 1fr; gap: 18px; }
+    .work-card { padding: 26px 22px 28px; }
+    .work-body { font-size: 20px; }
+  }
+</style>

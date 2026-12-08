@@ -1,0 +1,43 @@
+---
+const stats = [
+  { v: '100+', k: 'Salesforce and HubSpot implementations delivered end to end.' },
+  { v: '40+', k: 'Active clients across finance, healthcare, nonprofit and manufacturing.' },
+  { v: '5.0', k: 'Client rating, with Top Rated Plus status on Upwork.' },
+  { v: '2', k: 'Platforms, one senior team. No finger-pointing when the sync breaks.' },
+];
+---
+
+<section class="fx-wrap numbers" aria-label="Soloex by the numbers">
+  <ul class="numbers-grid">
+    {stats.map((s) => (
+      <li class="num">
+        <div class="num-v">{s.v}</div>
+        <div class="num-k">{s.k}</div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .numbers { padding-top: 100px; padding-bottom: 120px; }
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    border-top: 1px solid var(--fx-navy);
+  }
+  .num { padding: 36px 28px 0 0; }
+  .num-v {
+    font-family: var(--fx-display);
+    font-weight: 200;
+    font-size: clamp(64px, 6.5vw, 104px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--fx-navy);
+  }
+  .num-k { font-size: 15px; line-height: 1.6; color: var(--fx-body); margin-top: 18px; max-width: 240px; }
+  @media (max-width: 640px) {
+    .numbers { padding-top: 64px; padding-bottom: 80px; }
+    .numbers-grid { grid-template-columns: 1fr 1fr; }
+    .num { padding: 28px 16px 8px 0; }
+  }
+</style>

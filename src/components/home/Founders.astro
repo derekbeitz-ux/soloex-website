@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import derekImg from '../../assets/derek.jpg';
+import kristinImg from '../../assets/kristin.jpg';
+
+const LINKEDIN_DEREK = 'https://www.linkedin.com/in/derekbeitz/';
+
+// Titles kept from the launch site. The flagship spec proposed
+// "Co-Founder · Chief Architect" for Derek; pending Derek's call.
+const founders = [
+  {
+    name: 'Derek Beitz',
+    title: 'Founder & Technical Lead',
+    img: derekImg,
+    alt: 'Derek Beitz, founder of Soloex',
+    bio: "Certified across Salesforce and HubSpot. Former consultant at a Summit-tier Salesforce Partner. Member of Salesforce's Automotive Cloud beta program.",
+    link: LINKEDIN_DEREK,
+  },
+  {
+    name: 'Kristin Beitz',
+    title: 'Co-founder & Operations',
+    img: kristinImg,
+    alt: 'Kristin Beitz, co-founder of Soloex',
+    bio: 'Runs operations, books, and billing - everything that lets Derek stay in the technical work. Women-owned, WBENC certified.',
+    link: null,
+  },
+];
+---
+
+<section id="founders" class="founders-band">
+  <div class="fx-wrap founders">
+    <div class="founders-copy">
+      <p class="fx-eyebrow">Company</p>
+      <h2 class="founders-h2">Built by an operator, <em>not a slide deck.</em></h2>
+      <p class="founders-p">Derek started in sales, taught himself Salesforce, and delivered enterprise programs at a Summit-tier partner before founding Soloex with Kristin. Today Soloex is a women-owned, WBENC-certified practice in Pennsylvania serving clients across the country, with Able Cloud as its division for the manufacturing sector.</p>
+      <div class="founders-trust">
+        <p class="founders-trust-h">Husband-and-wife team. Women-owned.</p>
+        <p>Built on trust. Run by two people who answer every email themselves. The person who sells the work is the person who builds it.</p>
+      </div>
+      <div class="founders-pills">
+        <span class="fx-pill">Soloex.io · Flagship practice</span>
+        <a class="fx-pill" href="https://ablecloudadvisors.com" target="_blank" rel="noopener">Able Cloud · Manufacturing division</a>
+      </div>
+      <a href="/about" class="founders-story">Read the full story <span aria-hidden="true">→</span></a>
+    </div>
+
+    <ul class="founders-grid">
+      {founders.map((f) => (
+        <li class="founder">
+          <div class="fx-portrait"><Image
+            src={f.img}
+            alt={f.alt}
+            width={440}
+            height={550}
+            densities={[1, 1.5]}
+            loading="lazy"
+            decoding="async"
+            class="founder-img"
+          /></div>
+          <h3 class="founder-name">{f.name}</h3>
+          <div class="founder-title">{f.title}</div>
+          <p class="founder-bio">{f.bio}</p>
+          {f.link && <a href={f.link} target="_blank" rel="noopener" class="founder-link">LinkedIn <span aria-hidden="true">→</span></a>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .founders-band { background: #FFFFFF; border-top: 1px solid var(--fx-rule); }
+  .founders { padding-top: 120px; padding-bottom: 120px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+  .founders-copy { flex: 1 1 400px; min-width: 0; }
+  .founders-h2 {
+    font-family: var(--fx-display);
+    font-weight: 300;
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin: 0 0 26px;
+    color: var(--fx-navy);
+  }
+  .founders-h2 em { color: var(--fx-blue); }
+  .founders-p { font-size: 17px; line-height: 1.75; color: var(--fx-body); margin: 0 0 28px; font-weight: 300; }
+  .founders-trust { border-left: 2px solid var(--fx-light); padding: 4px 0 4px 20px; margin-bottom: 30px; }
+  .founders-trust p { font-size: 16px; line-height: 1.7; color: var(--fx-body); }
+  .founders-trust .founders-trust-h { font-family: var(--fx-display); font-size: 24px; color: var(--fx-navy); margin-bottom: 6px; line-height: 1.3; }
+  .founders-pills { display: flex; flex-wrap: wrap; gap: 12px; }
+  .founders-pills a.fx-pill:hover { border-color: var(--fx-blue); color: var(--fx-blue); }
+  .founders-story { display: inline-block; margin-top: 28px; font-size: 15px; font-weight: 500; color: var(--fx-blue); }
+
+  .founders-grid { flex: 1.2 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .founder :global(.founder-img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 20px;
+    background: #E6EDF3;
+    display: block;
+  }
+  .founder-name { font-family: var(--fx-display); font-size: 26px; font-weight: 400; color: var(--fx-navy); margin-top: 18px; letter-spacing: 0; }
+  .founder-title { font-size: 14px; color: var(--fx-label); margin-top: 4px; }
+  .founder-bio { font-size: 15px; line-height: 1.65; color: var(--fx-body); margin-top: 12px; }
+  .founder-link { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--fx-blue); }
+  @media (max-width: 640px) {
+    .founders { padding-top: 80px; padding-bottom: 80px; gap: 48px; }
+    .founders-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .founder-name { font-size: 21px; }
+    .founder-bio { font-size: 14px; }
+  }
+  @media (max-width: 420px) {
+    .founders-grid { grid-template-columns: 1fr; }
+  }
+</style>
