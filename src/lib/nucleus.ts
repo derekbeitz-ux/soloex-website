@@ -64,12 +64,39 @@ export function pillOffset(p: HeroPoint): { tx: number; ty: number } {
   };
 }
 
+/**
+ * Hero lines and pills are positioned with CSS variables so the hero can
+ * spread the pills horizontally (--k > 1) on short, wide screens, where the
+ * nucleus is sized by height and its column has spare width. Pill ends of a
+ * line move with --k; core ends (spokes) stay on the round core. k = 1 is the
+ * spec's circle.
+ */
+export function heroPointStyle(p: HeroPoint): string {
+  return `--px:${r(p.x)};--py:${r(p.y)}`;
+}
+
+export function heroLineStyle(l: HeroLine): string {
+  const { x1, y1, x2, y2, s1, s2 } = l.ends;
+  return [
+    `--x1:${r(x1)}`,
+    `--y1:${r(y1)}`,
+    `--dx:${r(x2 - x1)}`,
+    `--dy:${r(y2 - y1)}`,
+    `--lx:${r(s1 * (x1 - 50))}`,
+    `--ex:${r(s2 * (x2 - 50) - s1 * (x1 - 50))}`,
+    `--len:${r(l.seg.width)}`,
+    `--ang:${r(l.seg.angle)}`,
+  ].join(';');
+}
+
 export type HeroLineKind = 'ring' | 'cross' | 'spoke';
 export interface HeroLine {
   kind: HeroLineKind;
   a: number;
   b: number; // -1 for spokes
   seg: Seg;
+  /** Endpoints in % of the square; s = 1 if that end is a pill (stretches with --k). */
+  ends: { x1: number; y1: number; x2: number; y2: number; s1: number; s2: number };
 }
 
 export const HERO_LINES: HeroLine[] = (() => {
@@ -77,17 +104,17 @@ export const HERO_LINES: HeroLine[] = (() => {
   const out: HeroLine[] = [];
   P.forEach((p, i) => {
     const q = P[(i + 1) % P.length];
-    out.push({ kind: 'ring', a: i, b: q.i, seg: seg(p.x, p.y, q.x, q.y) });
+    out.push({ kind: 'ring', a: i, b: q.i, seg: seg(p.x, p.y, q.x, q.y), ends: { x1: p.x, y1: p.y, x2: q.x, y2: q.y, s1: 1, s2: 1 } });
   });
   NUCLEUS_CROSS_LINKS.forEach(([a, b]) => {
     const p = P[a];
     const q = P[b];
-    out.push({ kind: 'cross', a, b, seg: seg(p.x, p.y, q.x, q.y) });
+    out.push({ kind: 'cross', a, b, seg: seg(p.x, p.y, q.x, q.y), ends: { x1: p.x, y1: p.y, x2: q.x, y2: q.y, s1: 1, s2: 1 } });
   });
   P.forEach((p) => {
     const ex = 50 + 17 * Math.cos(p.a);
     const ey = 50 + 17 * Math.sin(p.a);
-    out.push({ kind: 'spoke', a: p.i, b: -1, seg: seg(p.x, p.y, ex, ey) });
+    out.push({ kind: 'spoke', a: p.i, b: -1, seg: seg(p.x, p.y, ex, ey), ends: { x1: p.x, y1: p.y, x2: ex, y2: ey, s1: 1, s2: 0 } });
   });
   return out;
 })();

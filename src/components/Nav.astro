@@ -115,8 +115,17 @@ const navItems = [
     border: 0;
   }
 
+  /* Short laptop screens: give the hero the height. */
+  @media (min-width: 861px) and (max-height: 920px) {
+    .fx-nav-inner { padding-top: 16px; padding-bottom: 16px; }
+  }
   @media (max-width: 860px) {
     .fx-nav-inner { padding-top: 20px; padding-bottom: 20px; }
+  }
+  @media (max-width: 640px) {
+    .fx-nav-inner { padding-top: 14px; padding-bottom: 14px; }
+  }
+  @media (max-width: 860px) {
     .fx-nav-toggle { display: flex; }
     .fx-nav-menu {
       display: none;
