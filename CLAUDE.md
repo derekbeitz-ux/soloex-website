@@ -152,6 +152,7 @@ Tracked in `TODO.md` at the project root. Keep that file current when you finish
 ### 2026-12 - Flagship homepage (branch `homepage-flagship`, preview only until Derek approves)
 - Homepage rebuilt from the Concept E / Flagship spec as components in `src/components/home/`. Interactive nucleus + Build your stack share `src/data/integrations.ts` and `src/lib/nucleus.ts`.
 - New navy Nav + Footer shared by every page. Every page now uses `<Layout theme="flagship">` (page color `--fx-page`, no 40px grid) with a navy hero passed into the `hero` slot. Shared inner-page classes (`.fx-page-hero`, `.fx-section`, `.fx-cta-band`, `.fx-legal`) live in `global.css`. Services, Process, Contact, Privacy and Terms were restyled with their copy unchanged.
+- Hero fits above the fold at 1280x720 and up, 1024x768, 390x844 and 375x667: the nucleus is sized by viewport height. Under 640px wide and at 861-1100px it switches to a compact nucleus of 12 systems (`COMPACT_SET` in `src/lib/nucleus.ts`, two per category) on one ring with 11px+ pill text. On short laptops the full 28-pill ring spreads horizontally (`--k`) so pills don't overlap.
 - Credential strip and hero badge say "HubSpot Certified". Film heading is "Thirty seconds. One nucleus."
 - Flagship tokens are the `--fx-*` custom properties in `global.css`. Newsreader italics now self-hosted (`wght-italic.css`).
 - Logo mark is `src/assets/brand/soloex-mark.png` (also `public/brand/`). Favicon set, apple-touch icon and `og-flagship.png` generated from it and from the hero.

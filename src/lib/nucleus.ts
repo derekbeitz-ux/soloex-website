@@ -126,7 +126,7 @@ export interface LineLook {
   h: number;
 }
 
-export function heroLineLook(line: HeroLine, sel: CategoryId): LineLook {
+export function heroLineLook(line: Pick<HeroLine, 'kind' | 'a' | 'b'>, sel: CategoryId): LineLook {
   const P = HERO_POINTS;
   const all = sel === 'all';
   const p = P[line.a];
@@ -232,4 +232,65 @@ export function stackMapHTML(stack: string[]): string {
     )
     .join('');
   return ls + ns;
+}
+
+/* ---------------- Compact hero nucleus (phones, 1024px) ----------------
+ * 12 of the 28 systems on one ring, two per category, so pill text can stay
+ * at 11px+. Clockwise from top right. Positions are px offsets from the
+ * centre (scaled in CSS by --u); right-side pills extend right of their
+ * point and left-side pills extend left, so top/bottom neighbours can't meet.
+ */
+export const COMPACT_SET = [
+  'NetSuite', 'QuickBooks', 'Epicor', 'NIST MEIS', 'DocuSign', 'Stripe',
+  'Slack', 'Outlook', 'Pardot', 'Eventbrite', 'ZoomInfo', 'Classy',
+];
+const C_RX = 92;
+const C_RY = 80;
+const C_CORE = 43; // core radius, px
+const C_YS = [-70, -42, -14, 14, 42, 70];
+
+export interface CompactPoint { i: number; x: number; y: number; side: 1 | -1 }
+
+export const COMPACT_POINTS: CompactPoint[] = COMPACT_SET.map((name, k) => {
+  const p = HERO_POINTS.find((h) => h.name === name);
+  if (!p) throw new Error(`Compact nucleus: unknown system ${name}`);
+  const side: 1 | -1 = k < 6 ? 1 : -1;
+  const y = side === 1 ? C_YS[k] : C_YS[11 - k];
+  const x = side * C_RX * Math.sqrt(1 - (y / C_RY) ** 2);
+  return { i: p.i, x, y, side };
+});
+
+export interface CompactLine { kind: 'ring' | 'spoke'; a: number; b: number; x1: number; y1: number; len: number; ang: number }
+
+export const COMPACT_LINES: CompactLine[] = (() => {
+  const P = COMPACT_POINTS;
+  const line = (kind: CompactLine['kind'], a: number, b: number, x1: number, y1: number, x2: number, y2: number): CompactLine => ({
+    kind, a, b, x1, y1,
+    len: Math.hypot(x2 - x1, y2 - y1),
+    ang: (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI,
+  });
+  const out: CompactLine[] = [];
+  P.forEach((p, k) => {
+    const q = P[(k + 1) % P.length];
+    out.push(line('ring', p.i, q.i, p.x, p.y, q.x, q.y));
+  });
+  P.forEach((p) => {
+    const t = Math.atan2(p.y, p.x);
+    out.push(line('spoke', p.i, -1, p.x, p.y, C_CORE * Math.cos(t), C_CORE * Math.sin(t)));
+  });
+  return out;
+})();
+
+const COMPACT_BY_INDEX = new Map(COMPACT_POINTS.map((p) => [p.i, p]));
+
+/** Extra style for a hero pill that also appears in the compact nucleus, or ''. */
+export function compactPointStyle(i: number): string {
+  const p = COMPACT_BY_INDEX.get(i);
+  if (!p) return '';
+  return `;--mx:${r(p.x)};--my:${r(p.y)};--mtx:${p.side === 1 ? '0%' : '-100%'}`;
+}
+export const isCompact = (i: number) => COMPACT_BY_INDEX.has(i);
+
+export function compactLineStyle(l: CompactLine): string {
+  return `--cx:${r(l.x1)};--cy:${r(l.y1)};--cl:${r(l.len)};--ca:${r(l.ang)}deg`;
 }
