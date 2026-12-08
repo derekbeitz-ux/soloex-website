@@ -6,18 +6,16 @@ const lastUpdated = 'April 23, 2026';
 const pageDesc = 'Soloex.io privacy policy. What we collect, how we use it, your choices, and how to get in touch.';
 ---
 
-<Layout title="Privacy Policy - Soloex.io" description={pageDesc}>
+<Layout title="Privacy Policy - Soloex.io" description={pageDesc} theme="flagship">
 
-  <section class="section-hero">
-    <div class="container-narrow">
-      <p class="eyebrow">Legal</p>
-      <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: {lastUpdated}</p>
-    </div>
-  </section>
+  <div slot="hero" class="fx-wrap fx-page-hero">
+    <p class="fx-eyebrow">Legal</p>
+    <h1 class="fx-h1">Privacy Policy</h1>
+    <p class="fx-page-meta">Last updated: {lastUpdated}</p>
+  </div>
 
-  <section class="section-compact">
-    <div class="container-narrow legal-prose">
+  <section class="fx-section">
+    <div class="fx-wrap"><div class="fx-legal">
 
       <p class="lede">This policy explains what information Soloex.io collects when you use our website and contact us, how we use that information, and the choices you have. It is written to be readable in plain English.</p>
 
@@ -89,51 +87,7 @@ const pageDesc = 'Soloex.io privacy policy. What we collect, how we use it, your
         Mechanicsburg, Pennsylvania<br>
         United States
       </address>
-    </div>
+    </div></div>
   </section>
 
 </Layout>
-
-<style>
-  .updated {
-    color: var(--color-text-secondary);
-    font-size: 14px;
-    margin-top: 8px;
-  }
-  .legal-prose h2 {
-    font-size: clamp(22px, 2vw, 26px);
-    margin-top: 40px;
-    margin-bottom: 12px;
-  }
-  .legal-prose h3 {
-    font-size: 17px;
-    font-family: var(--font-sans);
-    font-weight: 500;
-    color: var(--color-ink-700);
-    margin-top: 24px;
-    margin-bottom: 8px;
-  }
-  .legal-prose p,
-  .legal-prose li {
-    color: var(--color-text-primary);
-    font-size: 16px;
-    line-height: 1.7;
-  }
-  .legal-prose p { margin-bottom: 14px; }
-  .legal-prose ul {
-    margin: 0 0 14px;
-    padding-left: 20px;
-    list-style: disc;
-  }
-  .legal-prose ul li { margin-bottom: 6px; }
-  .legal-prose address {
-    font-style: normal;
-    color: var(--color-text-secondary);
-    margin-top: 10px;
-  }
-  .legal-prose .lede {
-    font-size: 18px;
-    color: var(--color-text-secondary);
-    margin-bottom: 8px;
-  }
-</style>

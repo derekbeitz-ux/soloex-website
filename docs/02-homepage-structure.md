@@ -8,7 +8,7 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 |---|---|---|---|
 | 1 | Nav (navy) | `src/components/Nav.astro` | Shared by every page. Platform, Capabilities, Industries, Company, "Free Org Diagnostic" pill. |
 | 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" 28 systems, 7 category chips, auto-tour every 3.4s until the visitor clicks. |
-| 3 | Credential strip | `Hero.astro` | Salesforce Partner, HubSpot Partner, WBENC, 5.0 rating, 100+ implementations. |
+| 3 | Credential strip | `Hero.astro` | Salesforce Partner, HubSpot Certified, WBENC, 5.0 rating, 100+ implementations. |
 | 4 | Film | `src/components/home/Film.astro` | 30-second film, `public/media/`. |
 | 5 | Big numbers | `src/components/home/Numbers.astro` | 100+, 40+, 5.0, 2. |
 | 6 | Build your stack | `src/components/home/BuildStack.astro` | 42 toggle chips in 6 groups; personal integration map; selection flows into the diagnostic form. |

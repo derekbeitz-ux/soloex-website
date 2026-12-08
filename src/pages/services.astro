@@ -6,22 +6,20 @@ const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
 const pageDesc = 'Salesforce and HubSpot implementation, migration, and optimization. Scoped, architected, and delivered by the person who will actually build it - not a sales pitch.';
 ---
 
-<Layout title="Services - Implement, Migrate, Optimize | Soloex.io" description={pageDesc} active="services">
+<Layout title="Services - Implement, Migrate, Optimize | Soloex.io" description={pageDesc} active="services" theme="flagship">
 
-  <section class="section-hero">
-    <div class="container-narrow">
-      <p class="eyebrow">Services</p>
-      <h1>Three ways we fix CRMs.</h1>
-      <p class="lede">Whether you're starting fresh, switching platforms, or cleaning up an inherited mess - we've done it 100+ times.</p>
-    </div>
-  </section>
+  <div slot="hero" class="fx-wrap fx-page-hero">
+    <p class="fx-eyebrow">Services</p>
+    <h1 class="fx-h1">Three ways we <em>fix CRMs.</em></h1>
+    <p class="fx-page-lede">Whether you're starting fresh, switching platforms, or cleaning up an inherited mess - we've done it 100+ times.</p>
+  </div>
 
-  <section id="implement">
-    <div class="container">
+  <section id="implement" class="fx-section">
+    <div class="fx-wrap">
       <div class="service-block">
         <div class="service-side">
-          <div class="service-num">01</div>
-          <h2>Implement</h2>
+          <div class="service-num" data-n="01"></div>
+          <h2 class="service-h2">Implement</h2>
           <div class="service-sub">Start fresh. Build right.</div>
         </div>
         <div class="service-main">
@@ -38,20 +36,18 @@ const pageDesc = 'Salesforce and HubSpot implementation, migration, and optimiza
           </ul>
           <h3>Best fit for</h3>
           <p>Companies standing up a CRM for the first time, or replacing a spreadsheet-and-email operation with a real system.</p>
-          <a href={CALENDLY_URL} class="btn btn-primary" target="_blank" rel="noopener">Book a free discovery call</a>
+          <a href={CALENDLY_URL} class="fx-btn fx-btn-dark service-cta" target="_blank" rel="noopener">Book a free discovery call</a>
         </div>
       </div>
     </div>
   </section>
 
-  <hr class="hr-section" />
-
-  <section id="migrate" class="section-tinted">
-    <div class="container">
+  <section id="migrate" class="fx-section fx-band-white">
+    <div class="fx-wrap">
       <div class="service-block">
         <div class="service-side">
-          <div class="service-num">02</div>
-          <h2>Migrate</h2>
+          <div class="service-num" data-n="02"></div>
+          <h2 class="service-h2">Migrate</h2>
           <div class="service-sub">Out of the old. Into what works.</div>
         </div>
         <div class="service-main">
@@ -68,20 +64,18 @@ const pageDesc = 'Salesforce and HubSpot implementation, migration, and optimiza
           </ul>
           <h3>Best fit for</h3>
           <p>Teams outgrowing their current tool, consolidating after an acquisition, or moving off a legacy system.</p>
-          <a href={CALENDLY_URL} class="btn btn-primary" target="_blank" rel="noopener">Book a free discovery call</a>
+          <a href={CALENDLY_URL} class="fx-btn fx-btn-dark service-cta" target="_blank" rel="noopener">Book a free discovery call</a>
         </div>
       </div>
     </div>
   </section>
 
-  <hr class="hr-section" />
-
-  <section id="optimize">
-    <div class="container">
+  <section id="optimize" class="fx-section">
+    <div class="fx-wrap">
       <div class="service-block">
         <div class="service-side">
-          <div class="service-num">03</div>
-          <h2>Optimize</h2>
+          <div class="service-num" data-n="03"></div>
+          <h2 class="service-h2">Optimize</h2>
           <div class="service-sub">Fix what's broken. Keep what works.</div>
         </div>
         <div class="service-main">
@@ -98,105 +92,90 @@ const pageDesc = 'Salesforce and HubSpot implementation, migration, and optimiza
           </ul>
           <h3>Best fit for</h3>
           <p>Organizations whose CRM technically works but isn't delivering - slow reports, stale data, teams building workarounds.</p>
-          <a href={CALENDLY_URL} class="btn btn-primary" target="_blank" rel="noopener">Book a free discovery call</a>
+          <a href={CALENDLY_URL} class="fx-btn fx-btn-dark service-cta" target="_blank" rel="noopener">Book a free discovery call</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-dark final-cta">
-    <div class="container">
-      <h2>Not sure which one you need?</h2>
-      <p class="final-cta-subhead">That's what the free 30-minute call is for. Tell us what's broken and we'll tell you honestly which path makes sense.</p>
-      <a href={CALENDLY_URL} class="btn btn-light btn-large" target="_blank" rel="noopener">Fix my CRM →</a>
+  <section class="fx-navy fx-cta-band">
+    <div class="fx-wrap fx-cta-inner">
+      <h2 class="fx-h2">Not sure which one you need?</h2>
+      <p class="fx-cta-p">That's what the free 30-minute call is for. Tell us what's broken and we'll tell you honestly which path makes sense.</p>
+      <div class="fx-cta-row">
+        <a href={CALENDLY_URL} class="fx-btn fx-btn-light" target="_blank" rel="noopener">Fix my CRM →</a>
+      </div>
     </div>
   </section>
 
 </Layout>
 
 <style>
-  .lede {
-    font-size: 19px;
-    max-width: 620px;
-    margin-top: 18px;
-    color: var(--color-text-secondary);
-  }
   .service-block {
     display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 56px;
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: 64px;
     align-items: start;
   }
-  .service-side { position: sticky; top: 96px; }
+  .service-side { position: sticky; top: 40px; }
+  .service-num::before { content: attr(data-n); }
   .service-num {
-    font-family: var(--font-serif);
-    font-size: 14px;
-    color: var(--color-ink-500);
-    letter-spacing: 0.14em;
-    margin-bottom: 8px;
+    font-family: var(--fx-display);
+    font-size: 46px;
+    font-weight: 200;
+    color: var(--fx-light);
+    line-height: 1;
+    margin-bottom: 22px;
+  }
+  .service-h2 {
+    font-family: var(--fx-display);
+    font-weight: 300;
+    font-size: clamp(40px, 4.4vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--fx-navy);
   }
   .service-sub {
-    font-family: var(--font-serif);
+    font-family: var(--fx-display);
     font-style: italic;
-    font-size: 16px;
-    color: var(--color-ink-700);
-    margin-top: 6px;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--fx-blue);
+    margin-top: 12px;
   }
   .service-lead {
-    font-size: 18px;
-    color: var(--color-text-primary);
-    margin-bottom: 28px;
-    line-height: 1.6;
+    font-family: var(--fx-display);
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1.4;
+    color: var(--fx-navy);
+    margin-bottom: 36px;
   }
   .service-main h3 {
-    font-size: 13px;
     font-family: var(--font-sans);
+    font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-ink-500);
-    margin: 24px 0 12px;
-    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--fx-blue);
+    font-weight: 600;
+    margin: 32px 0 14px;
   }
-  .bullets {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    color: var(--color-text-secondary);
-    margin-bottom: 8px;
-  }
+  .service-main p { font-size: 16.5px; line-height: 1.7; color: var(--fx-body); font-weight: 300; }
+  .bullets { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
   .bullets li {
-    padding-left: 20px;
-    position: relative;
-    font-size: 15px;
+    border: 1px solid var(--fx-border);
+    background: #FFFFFF;
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 14.5px;
+    color: var(--fx-ink);
   }
-  .bullets li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 10px;
-    height: 1.5px;
-    background: var(--color-ink-500);
-  }
+  .fx-band-white .bullets li { background: var(--fx-page); }
+  .service-main :global(.service-cta) { margin-top: 32px; }
 
-  .hr-section {
-    border: 0;
-    border-top: 0.5px solid var(--color-border-soft);
-    max-width: 1120px;
-    margin: 0 auto;
-  }
-
-  .final-cta { text-align: center; padding: 96px 0; }
-  .final-cta h2 { color: #FFFFFF; }
-  .final-cta-subhead {
-    color: var(--color-ink-300);
-    font-size: 17px;
-    max-width: 520px;
-    margin: 18px auto 30px;
-  }
-
-  @media (max-width: 820px) {
-    .service-block { grid-template-columns: 1fr; gap: 24px; }
+  @media (max-width: 900px) {
+    .service-block { grid-template-columns: 1fr; gap: 28px; }
     .service-side { position: static; }
+    .service-lead { font-size: 22px; }
   }
 </style>
