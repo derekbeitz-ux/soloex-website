@@ -1,0 +1,38 @@
+---
+---
+
+<section id="film" class="fx-wrap film">
+  <div class="fx-head-row film-head">
+    <h2 class="fx-h2">Thirty seconds.<br /><em>One nucleus.</em></h2>
+    <p class="fx-lede">How Soloex takes a stack of disconnected tools and turns it into one system your whole company trusts.</p>
+  </div>
+  <video
+    class="film-video"
+    src="/media/how-it-works-30s.mp4"
+    poster="/media/how-it-works-poster.webp"
+    controls
+    playsinline
+    preload="metadata"
+    width="1920"
+    height="1080"
+    aria-label="How Soloex works, a 30-second film"
+  ></video>
+</section>
+
+<style>
+  .film { padding-top: 120px; padding-bottom: 40px; }
+  .film-head { margin-bottom: 40px; }
+  .film-video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border-radius: 20px;
+    background: var(--fx-page);
+    box-shadow: 0 40px 100px rgba(5, 26, 43, 0.14), 0 0 0 1px #E1E8EF;
+  }
+  @media (max-width: 640px) {
+    .film { padding-top: 80px; }
+    .film-video { border-radius: 14px; }
+  }
+</style>

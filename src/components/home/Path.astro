@@ -1,0 +1,47 @@
+---
+const path = [
+  { n: '01', k: 'Week one', h: 'Diagnose', b: 'A confidential review of your org, your data and the people who use it.' },
+  { n: '02', k: 'Week two', h: 'Blueprint', b: 'A written scope with an hour estimate and a date on every line.' },
+  { n: '03', k: 'Build', h: 'Execute', b: 'Built and tested in a sandbox, released with your team in the room.' },
+  { n: '04', k: 'Ongoing', h: 'Steward', b: 'We stay on as your architect so the system grows with the company.' },
+];
+---
+
+<section id="path" class="fx-wrap path">
+  <div class="fx-head-row path-head">
+    <h2 class="fx-h2">It starts with a diagnosis, <em>not a proposal.</em></h2>
+    <p class="fx-lede path-lede">Every line of every scope carries an hour estimate and a date before we build anything.</p>
+  </div>
+  <ol class="path-grid">
+    {path.map((p) => (
+      <li class="path-card">
+        <div class="path-top"><span class="path-n" data-n={p.n}></span><span class="path-k">{p.k}</span></div>
+        <h3 class="path-h">{p.h}</h3>
+        <p class="path-b">{p.b}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="path-more"><a href="/process">See the full process</a></p>
+</section>
+
+<style>
+  .path { padding-top: 120px; padding-bottom: 120px; }
+  .path-head { margin-bottom: 64px; }
+  .path-lede { max-width: 360px; }
+  .path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .path-card { background: #FFFFFF; border: 1px solid var(--fx-rule); border-radius: 20px; padding: 32px 30px 34px; }
+  .path-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+  .path-n::before { content: attr(data-n); }
+  .path-n { font-family: var(--fx-display); font-size: 46px; font-weight: 200; color: var(--fx-light); line-height: 1; }
+  .path-k { font-size: 12px; letter-spacing: 0.2em; color: var(--fx-label); font-weight: 500; text-transform: uppercase; }
+  .path-h { font-family: var(--fx-display); font-size: 28px; font-weight: 400; color: var(--fx-navy); margin-bottom: 12px; letter-spacing: 0; }
+  .path-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-body); margin: 0; }
+  .path-more { margin-top: 36px; font-size: 15px; }
+  .path-more a { color: var(--fx-blue); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .path { padding-top: 80px; padding-bottom: 80px; }
+    .path-head { margin-bottom: 40px; }
+    .path-grid { gap: 18px; }
+    .path-top { margin-bottom: 24px; }
+  }
+</style>

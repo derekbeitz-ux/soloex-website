@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../../assets/brand/soloex-mark.png';
+import { DEFAULT_STACK } from '../../data/integrations';
+
+// Same Web3Forms endpoint + key as /contact.
+const WEB3FORMS_ACCESS_KEY = '2ba36613-31a0-4e13-9bcd-7f15de4edba2';
+const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
+const stack = DEFAULT_STACK.join(', ');
+---
+
+<section id="diagnostic" class="fx-navy diag-band">
+  <div class="fx-wrap diag">
+    <div class="diag-copy">
+      <Image src={mark} alt="" width={144} height={144} class="diag-mark" loading="lazy" />
+      <h2 class="fx-h1 diag-h2">Start with a free<br /><em>Org Diagnostic.</em></h2>
+      <p class="diag-p">We review your Salesforce or HubSpot environment and send back a branded report: what's broken, what it's costing you, and the hours and dates to fix it. Yours to keep, whether you hire us or not.</p>
+      <div class="diag-call">
+        <span>Rather talk it through first?</span>
+        <a href={CALENDLY_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-ghost diag-call-btn">Book a 30-minute call</a>
+      </div>
+    </div>
+
+    <div class="diag-card" id="diag-card">
+      <form action="https://api.web3forms.com/submit" method="POST" class="diag-form" id="diag-form">
+        <h3 class="diag-form-h">Request your diagnostic</h3>
+        <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+        <input type="hidden" name="subject" value="New Soloex Org Diagnostic request" />
+        <input type="hidden" name="from_name" value="Soloex.io Org Diagnostic form" />
+        <input type="hidden" name="stack" id="diag-stack-field" value={stack} />
+        <input type="checkbox" name="botcheck" class="diag-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="diag-stack" id="diag-stack" hidden={stack.length === 0}>
+          <span class="diag-stack-k">Your stack:</span> <span id="diag-stack-list">{stack}</span>
+        </div>
+
+        <label class="diag-label">Name<input type="text" name="name" required autocomplete="name" /></label>
+        <label class="diag-label">Work email<input type="email" name="email" required autocomplete="email" /></label>
+        <label class="diag-label">Platform
+          <select name="platform">
+            <option>Salesforce</option>
+            <option>HubSpot</option>
+            <option>Both</option>
+          </select>
+        </label>
+        <label class="diag-label">What should we know?<textarea name="message" rows="3"></textarea></label>
+        <button type="submit" class="fx-btn fx-btn-dark diag-submit" id="diag-submit">Request my diagnostic</button>
+        <p class="diag-status" id="diag-status" role="status" aria-live="polite"></p>
+        <p class="diag-note">Derek reads every request personally.</p>
+        <p class="diag-privacy">By submitting, you agree to our <a href="/privacy">privacy policy</a>.</p>
+      </form>
+
+      <div class="diag-success" id="diag-success" hidden tabindex="-1">
+        <div class="diag-success-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>
+        </div>
+        <h3 class="diag-form-h">Request received.</h3>
+        <p>Thanks. Derek will be in touch within one business day.</p>
+        <p class="diag-note">Prefer to talk sooner? <a href={CALENDLY_URL} target="_blank" rel="noopener">Book a 30-minute call</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .diag { padding-top: 130px; padding-bottom: 130px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+  .diag-copy { flex: 1 1 460px; min-width: 0; }
+  .diag-copy :global(.diag-mark) { width: 72px; height: 72px; display: block; margin-bottom: 36px; }
+  .diag-h2 { font-size: clamp(48px, 5.6vw, 86px); }
+  .diag-p { font-size: 18px; line-height: 1.7; color: var(--fx-muted-navy); margin: 30px 0 0; max-width: 500px; font-weight: 300; }
+  .diag-call { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; font-size: 15px; color: var(--fx-muted-navy); }
+  .diag-call-btn { padding: 13px 22px; font-size: 14px; }
+
+  .diag-card {
+    flex: 1 1 420px;
+    max-width: 520px;
+    background: #FFFFFF;
+    color: var(--fx-ink);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+  }
+  .diag-card :focus-visible { outline-color: var(--fx-blue); }
+  .diag-form { display: flex; flex-direction: column; gap: 18px; }
+  .diag-form-h { font-family: var(--fx-display); font-size: 26px; font-weight: 400; color: var(--fx-navy); letter-spacing: 0; }
+  .diag-stack {
+    background: #F1F6FB;
+    border: 1px solid var(--fx-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--fx-ink);
+  }
+  .diag-stack[hidden] { display: none; }
+  .diag-stack-k { font-weight: 600; color: var(--fx-blue); }
+  .diag-label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--fx-body);
+    font-weight: 400;
+    letter-spacing: 0;
+    margin: 0;
+  }
+  .diag-label input, .diag-label select, .diag-label textarea {
+    border: 1px solid var(--fx-border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 16px;
+    color: var(--fx-navy);
+    background: var(--fx-page);
+  }
+  .diag-label textarea { resize: none; min-height: 0; }
+  .diag-submit { padding: 17px; margin-top: 4px; width: 100%; }
+  .diag-submit[disabled] { opacity: 0.65; cursor: not-allowed; }
+  .diag-status:empty { display: none; }
+  .diag-status { font-size: 14px; color: var(--fx-body); }
+  .diag-status.is-error { color: #B42318; background: rgba(180, 35, 24, 0.06); border: 1px solid rgba(180, 35, 24, 0.2); padding: 10px 12px; border-radius: 10px; }
+  .diag-note { font-size: 13px; color: var(--fx-label); text-align: center; }
+  .diag-note a { color: var(--fx-blue); font-weight: 500; }
+  .diag-privacy { font-size: 12px; color: var(--fx-label); text-align: center; margin-top: -10px; }
+  .diag-privacy a { color: var(--fx-label); text-decoration: underline; }
+  .diag-hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+  .diag-success { text-align: center; padding: 24px 8px; }
+  .diag-success:focus { outline: none; }
+  .diag-success p { margin-top: 10px; color: var(--fx-body); }
+  .diag-success-mark {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--fx-navy); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+  }
+
+  @media (max-width: 640px) {
+    .diag { padding-top: 90px; padding-bottom: 90px; gap: 48px; }
+    .diag-card { padding: 28px 22px; flex-basis: 100%; }
+    .diag-p { font-size: 17px; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('diag-form') as HTMLFormElement | null;
+  const status = document.getElementById('diag-status');
+  const submitBtn = document.getElementById('diag-submit') as HTMLButtonElement | null;
+  const success = document.getElementById('diag-success');
+  const stackBox = document.getElementById('diag-stack');
+  const stackList = document.getElementById('diag-stack-list');
+  const stackField = document.getElementById('diag-stack-field') as HTMLInputElement | null;
+
+  window.addEventListener('soloex:stack', (e) => {
+    const stack = (e as CustomEvent<string[]>).detail;
+    const text = stack.join(', ');
+    if (stackField) stackField.value = text;
+    if (stackList) stackList.textContent = text;
+    if (stackBox) stackBox.hidden = stack.length === 0;
+  });
+
+  if (form && status && submitBtn && success) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const who = (data.get('name') || '').toString().trim() || 'a visitor';
+      data.set('subject', `New Soloex Org Diagnostic request from ${who}`);
+      if (!data.get('stack')) data.set('stack', '(none selected)');
+
+      status.className = 'diag-status';
+      status.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      const label = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+
+      const fail = (msg: string) => {
+        status.className = 'diag-status is-error';
+        status.textContent = msg;
+        submitBtn.disabled = false;
+        submitBtn.textContent = label;
+      };
+
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success !== false) {
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+        } else {
+          fail("Something went wrong sending your request. Please email derek.beitz@soloex.io directly and we'll pick it up from there.");
+        }
+      } catch {
+        fail("Couldn't reach the form service. Please email derek.beitz@soloex.io directly and we'll pick it up from there.");
+      }
+    });
+  }
+</script>

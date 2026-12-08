@@ -44,6 +44,14 @@ This file tracks what shipped at launch and what's queued for after. The post-la
 
 ## Post-launch follow-ups
 
+### Flagship homepage rebuild (branch `homepage-flagship`, December 2026)
+
+- [ ] **Confirm the connection routes** in `src/data/integrations.ts` (`ROUTES`). Every route shows on the "Your integration map" panel.
+- [ ] **Approved client logos.** Drop files in `src/assets/logos/`, add `{ src, alt }` entries in `src/components/home/Testimonials.astro`, flip `SHOW_LOGOS` to `true`.
+- [ ] **Review the restyled About page.** Story, family photo and alt text carried over word for word; confirm it reads right in the new design.
+- [ ] **Confirm Derek's title.** Site keeps "Founder & Technical Lead"; the flagship spec proposed "Co-Founder · Chief Architect".
+- [ ] **Restyle Services, Process, Contact, Privacy, Terms** to the flagship look. They render correctly with the new navy nav and footer but keep the launch body styling.
+
 ### This week - flagged `[week 1]`
 
 These unblock either revenue, credibility, or basic ops hygiene. Worth knocking out in the first seven days.

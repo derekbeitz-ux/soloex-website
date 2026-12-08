@@ -1,0 +1,51 @@
+---
+const inds = [
+  { h: 'Financial services', b: 'Compliance-minded builds on Financial Services Cloud, with pipeline reporting leadership trusts.' },
+  { h: 'Healthcare', b: 'Health Cloud and HubSpot programs for providers, labs and health tech, built with privacy first.' },
+  { h: 'Nonprofits', b: 'Donor, grant and volunteer management on Nonprofit Cloud, wired to Classy, Givebutter and iWave.' },
+  { h: 'Higher education', b: 'Admissions, referral and enrollment reporting on Education Cloud.' },
+  { h: 'Manufacturing', b: 'Through Able Cloud: ERP-connected quoting, MEP center operations and NIST MEIS reporting.' },
+  { h: 'Professional services', b: 'Opportunity to project, with Deltek and NetSuite financials back on the account.' },
+];
+---
+
+<section id="industries" class="ind-band">
+  <div class="fx-wrap ind">
+    <p class="fx-eyebrow">Industries</p>
+    <h2 class="fx-h2 ind-h2">Built for organizations <em>where the CRM runs the business.</em></h2>
+    <ul class="ind-grid">
+      {inds.map((x) => (
+        <li class="ind-cell">
+          <h3 class="ind-h">{x.h}</h3>
+          <p class="ind-b">{x.b}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ind-band { background: var(--fx-navy); color: var(--fx-text-on-navy); }
+  .ind { padding-top: 120px; padding-bottom: 120px; }
+  .ind .fx-eyebrow { color: var(--fx-glow); }
+  .ind-h2 { color: #FFFFFF; margin-bottom: 56px; max-width: 820px; }
+  .ind-h2 em { color: var(--fx-light); }
+  .ind-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(300px, calc((100% - 2px) / 3)), 1fr));
+    gap: 1px;
+    background: rgba(168, 212, 250, 0.14);
+    border: 1px solid rgba(168, 212, 250, 0.14);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .ind-cell { background: var(--fx-navy); padding: 36px 34px 38px; min-height: 180px; }
+  .ind-h { font-family: var(--fx-display); font-size: 28px; font-weight: 400; color: #FFFFFF; margin-bottom: 12px; letter-spacing: 0; }
+  .ind-b { font-size: 15px; line-height: 1.65; color: var(--fx-muted-navy); margin: 0; }
+  @media (max-width: 640px) {
+    .ind { padding-top: 80px; padding-bottom: 80px; }
+    .ind-h2 { margin-bottom: 36px; }
+    .ind-grid { grid-template-columns: 1fr; }
+    .ind-cell { padding: 28px 24px; min-height: 0; }
+  }
+</style>

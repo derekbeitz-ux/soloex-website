@@ -6,18 +6,16 @@ const lastUpdated = 'April 23, 2026';
 const pageDesc = 'Soloex.io terms of service. Governing law is Pennsylvania.';
 ---
 
-<Layout title="Terms of Service - Soloex.io" description={pageDesc}>
+<Layout title="Terms of Service - Soloex.io" description={pageDesc} theme="flagship">
 
-  <section class="section-hero">
-    <div class="container-narrow">
-      <p class="eyebrow">Legal</p>
-      <h1>Terms of Service</h1>
-      <p class="updated">Last updated: {lastUpdated}</p>
-    </div>
-  </section>
+  <div slot="hero" class="fx-wrap fx-page-hero">
+    <p class="fx-eyebrow">Legal</p>
+    <h1 class="fx-h1">Terms of Service</h1>
+    <p class="fx-page-meta">Last updated: {lastUpdated}</p>
+  </div>
 
-  <section class="section-compact">
-    <div class="container-narrow legal-prose">
+  <section class="fx-section">
+    <div class="fx-wrap"><div class="fx-legal">
 
       <p class="lede">These terms govern your use of the Soloex.io website and any services we provide. By using the site or engaging us for services, you agree to these terms.</p>
 
@@ -64,46 +62,7 @@ const pageDesc = 'Soloex.io terms of service. Governing law is Pennsylvania.';
       <h2>Contact</h2>
       <p>Questions about these terms? Email <a href="mailto:operations@soloex.io">operations@soloex.io</a>.</p>
 
-    </div>
+    </div></div>
   </section>
 
 </Layout>
-
-<style>
-  .updated {
-    color: var(--color-text-secondary);
-    font-size: 14px;
-    margin-top: 8px;
-  }
-  .legal-prose h2 {
-    font-size: clamp(22px, 2vw, 26px);
-    margin-top: 40px;
-    margin-bottom: 12px;
-  }
-  .legal-prose h3 {
-    font-size: 17px;
-    font-family: var(--font-sans);
-    font-weight: 500;
-    color: var(--color-ink-700);
-    margin-top: 24px;
-    margin-bottom: 8px;
-  }
-  .legal-prose p,
-  .legal-prose li {
-    color: var(--color-text-primary);
-    font-size: 16px;
-    line-height: 1.7;
-  }
-  .legal-prose p { margin-bottom: 14px; }
-  .legal-prose ul {
-    margin: 0 0 14px;
-    padding-left: 20px;
-    list-style: disc;
-  }
-  .legal-prose ul li { margin-bottom: 6px; }
-  .legal-prose .lede {
-    font-size: 18px;
-    color: var(--color-text-secondary);
-    margin-bottom: 8px;
-  }
-</style>

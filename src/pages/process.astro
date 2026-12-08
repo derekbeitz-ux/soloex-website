@@ -45,22 +45,20 @@ const steps = [
 const pageDesc = 'How Soloex works: kickoff, discovery, scope, build, go live, and ongoing support. Six steps. No surprises.';
 ---
 
-<Layout title="Process - Soloex.io" description={pageDesc} active="process">
+<Layout title="Process - Soloex.io" description={pageDesc} active="process" theme="flagship">
 
-  <section class="section-hero">
-    <div class="container-narrow">
-      <p class="eyebrow">Process</p>
-      <h1>Six steps. No surprises.</h1>
-      <p class="lede">Every engagement follows the same order. The transparency never changes. You always know where you are.</p>
-    </div>
-  </section>
+  <div slot="hero" class="fx-wrap fx-page-hero">
+    <p class="fx-eyebrow">Process</p>
+    <h1 class="fx-h1">Six steps. <em>No surprises.</em></h1>
+    <p class="fx-page-lede">Every engagement follows the same order. The transparency never changes. You always know where you are.</p>
+  </div>
 
-  <section class="section-compact">
-    <div class="container-narrow">
+  <section class="fx-section">
+    <div class="fx-wrap">
       <ol class="steps">
         {steps.map((s) => (
           <li class="step">
-            <div class="step-num">{s.num}</div>
+            <div class="step-num" data-n={s.num.padStart(2, '0')}></div>
             <div class="step-body">
               <h2 class="step-title">{s.title}</h2>
               <p>{s.body}</p>
@@ -82,86 +80,78 @@ const pageDesc = 'How Soloex works: kickoff, discovery, scope, build, go live, a
     </div>
   </section>
 
-  <section class="section-dark final-cta">
-    <div class="container">
-      <h2>The first step is free.</h2>
-      <p class="final-cta-subhead">Thirty minutes. No pressure. Just a conversation about your CRM.</p>
-      <a href={CALENDLY_URL} class="btn btn-light btn-large" target="_blank" rel="noopener">Book a free discovery call</a>
+  <section class="fx-navy fx-cta-band">
+    <div class="fx-wrap fx-cta-inner">
+      <h2 class="fx-h2">The first step is free.</h2>
+      <p class="fx-cta-p">Thirty minutes. No pressure. Just a conversation about your CRM.</p>
+      <div class="fx-cta-row">
+        <a href={CALENDLY_URL} class="fx-btn fx-btn-light" target="_blank" rel="noopener">Book a free discovery call</a>
+        <a href="/#diagnostic" class="fx-btn fx-btn-ghost">Free Org Diagnostic</a>
+      </div>
     </div>
   </section>
 
 </Layout>
 
 <style>
-  .lede {
-    font-size: 19px;
-    color: var(--color-text-secondary);
-    max-width: 540px;
-    margin-top: 18px;
-  }
   .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(320px, calc((100% - 28px) / 2)), 1fr));
+    gap: 28px;
     list-style: none;
     padding: 0;
     margin: 0;
   }
   .step {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--fx-rule);
+    border-radius: 20px;
+    padding: 34px 34px 36px;
   }
+  .step-num::before { content: attr(data-n); }
   .step-num {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--color-ink-700);
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 500;
+    font-family: var(--fx-display);
+    font-size: 46px;
+    font-weight: 200;
+    color: var(--fx-light);
+    line-height: 1;
+    margin-bottom: 30px;
   }
   .step-title {
-    font-size: clamp(22px, 2.4vw, 28px);
-    margin-bottom: 12px;
+    font-family: var(--fx-display);
+    font-weight: 400;
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--fx-navy);
+    margin-bottom: 14px;
   }
-  .step-body p { font-size: 17px; color: var(--color-text-primary); line-height: 1.65; margin-bottom: 12px; }
-  .step-trailing { color: var(--color-text-secondary); }
-  .step-sub { margin: 14px 0 8px; display: flex; flex-direction: column; gap: 10px; }
+  .step-body p { font-size: 16.5px; color: var(--fx-body); line-height: 1.7; font-weight: 300; margin-bottom: 12px; }
+  .step-sub { margin: 16px 0 10px; display: flex; flex-direction: column; gap: 10px; }
   .step-sub-item {
-    padding: 12px 16px;
-    background: var(--color-bg-tinted);
-    border-left: 3px solid var(--color-ink-500);
-    border-radius: 4px;
+    padding: 14px 16px;
+    background: #F1F6FB;
+    border: 1px solid var(--fx-border);
+    border-radius: 14px;
     font-size: 15px;
-    color: var(--color-text-primary);
+    line-height: 1.6;
+    color: var(--fx-ink);
   }
-  .step-sub-item strong { font-weight: 500; color: var(--color-ink-700); }
-  .step-foot {
-    margin-top: 14px;
-    font-family: var(--font-serif);
+  .step-sub-item strong { font-weight: 600; color: var(--fx-blue); }
+  .step-body .step-foot {
+    margin-top: 18px;
+    font-family: var(--fx-display);
     font-style: italic;
-    color: var(--color-text-secondary);
-    font-size: 15px;
-    padding-left: 16px;
-    border-left: 2px solid var(--color-border);
-  }
-
-  .final-cta { text-align: center; padding: 96px 0; }
-  .final-cta h2 { color: #FFFFFF; }
-  .final-cta-subhead {
-    color: var(--color-ink-300);
+    color: var(--fx-blue);
     font-size: 17px;
-    max-width: 480px;
-    margin: 16px auto 28px;
+    line-height: 1.5;
+    padding-left: 16px;
+    border-left: 2px solid var(--fx-light);
   }
 
   @media (max-width: 640px) {
-    .step { grid-template-columns: 48px 1fr; gap: 16px; }
-    .step-num { width: 44px; height: 44px; font-size: 18px; }
+    .steps { grid-template-columns: 1fr; gap: 18px; }
+    .step { padding: 26px 22px 28px; }
+    .step-num { margin-bottom: 20px; }
   }
 </style>
