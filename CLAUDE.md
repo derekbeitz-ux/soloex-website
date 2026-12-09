@@ -23,7 +23,7 @@ For the full brand brief, see `docs/01-creative-brief.md`. For homepage section 
 | Fonts | Newsreader Variable (serif headlines) + Inter Variable (sans body), via `@fontsource-variable` |
 | Images | Astro `<Image>` and `<Picture>` from `astro:assets`. Source files in `src/assets/` so they flow through the optimizer. Never reference images from `public/` unless you explicitly want no optimization. |
 | Forms | Web3Forms (access key in `src/pages/contact.astro`) |
-| Analytics | Cloudflare Web Analytics (cookieless, injected automatically by Cloudflare Pages) plus Salesforce Marketing Cloud Account Engagement (Pardot) tracking in `src/layouts/Layout.astro`, which sets cookies via go.soloex.io. Both are disclosed in `/privacy`. |
+| Analytics | Cloudflare Web Analytics (cookieless, injected automatically by Cloudflare Pages) plus Salesforce Marketing Cloud Account Engagement (Pardot), loaded by `src/components/CookieConsent.astro` only after the visitor clicks Accept in the cookie banner (choice kept in localStorage under `soloex-cookie-choice`). It sets cookies via go.soloex.io. Both are disclosed in `/privacy`. |
 | Hosting | Cloudflare Pages, auto-deploy from `main` |
 | Sitemap | `@astrojs/sitemap` generates at build time |
 
@@ -157,6 +157,8 @@ Tracked in `TODO.md` at the project root. Keep that file current when you finish
 - Selected work is an editorial list (no cards, no numbers) and Path is a diamond-marker timeline, so no two homepage sections share a layout.
 - Founder portraits (homepage Company section and About): the original `derek.jpg` and `kristin.jpg`, cropped in CSS (`.fx-crop-derek`, `.fx-crop-kristin` in `global.css`) so the eyes sit on the same line and the faces match in size. Derek keeps the 4% zoom that hides the black bands in his photo. No other editing.
 - Every "Free Org Diagnostic" link (nav pill, hero, footer, About and Process CTAs) points to `/health-check`. After a visitor changes Build your stack, homepage links to `/health-check` carry `?stack=A,B,C`; the form there shows it in a "Your stack" box and sends it (only names from `integrations.ts` are accepted). The /health-check form also has an "or book a 30-minute call" link and the closing line "Nothing changes in your org. Nothing to pay."
+- The homepage no longer has a form: its closing band (`src/components/home/ClosingCTA.astro`, id `diagnostic`) links to `/health-check#diagnostic` (carrying the stack) and Calendly. `Diagnostic.astro` is used only on /health-check.
+- Footer shows "Privacy policy updated December 9, 2026" until 2027-01-08 (see TODO.md).
 - Privacy policy (2026-12-09) discloses the Account Engagement tracking script and its cookies alongside Cloudflare Web Analytics.
 - Nav has a "Health Check" tab (`/health-check`), highlighted on that page and listed in the phone menu.
 - Hero badge says "HubSpot Certified". The hero has no caption under the chips and no credential strip (removed 2026-12-09). The 30-second film has no page section: "Watch in 30 seconds" opens it in a `<dialog>` popup (`src/components/home/FilmModal.astro`), muted autoplay, closes on X, Esc or backdrop click.

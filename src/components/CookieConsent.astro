@@ -1,0 +1,90 @@
+---
+// Cookie choice banner. Account Engagement (Pardot) tracking loads only
+// after "Accept"; the choice is kept in localStorage and the banner never
+// shows again once made. Cloudflare Web Analytics is cookieless and is not
+// affected.
+---
+
+<div class="cc fx-navy" id="cc" role="region" aria-label="Cookie choice" hidden>
+  <p class="cc-text">With your OK, we use cookies to see which pages you visit so we can improve the site. <a href="/privacy">Privacy policy</a></p>
+  <div class="cc-actions">
+    <button type="button" class="cc-btn cc-decline" data-cc="declined">Decline</button>
+    <button type="button" class="cc-btn cc-accept" data-cc="accepted">Accept</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'soloex-cookie-choice';
+    function loadTracking() {
+      if (window.__soloexPi) return;
+      window.__soloexPi = true;
+      window.piAId = '1128413';
+      window.piCId = '';
+      window.piHostname = 'go.soloex.io';
+      var s = document.createElement('script');
+      s.src = 'https://go.soloex.io/pd.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    var choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
+    if (choice === 'accepted') {
+      if (document.readyState === 'complete') loadTracking();
+      else window.addEventListener('load', loadTracking);
+      return;
+    }
+    if (choice === 'declined') return;
+    var el = document.getElementById('cc');
+    if (!el) return;
+    el.hidden = false;
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cc]');
+      if (!b) return;
+      var v = b.getAttribute('data-cc');
+      try { localStorage.setItem(KEY, v); } catch (err) {}
+      el.hidden = true;
+      if (v === 'accepted') loadTracking();
+    });
+  })();
+</script>
+
+<style>
+  .cc {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: min(760px, calc(100% - 24px));
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 16px 16px 24px;
+    border: 1px solid rgba(168, 212, 250, 0.22);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .cc[hidden] { display: none; }
+  .cc-text { flex: 1; margin: 0; font-size: 14px; line-height: 1.55; color: var(--fx-text-on-navy); }
+  .cc-text a { color: var(--fx-light); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .cc-text a:hover { color: #FFFFFF; }
+  .cc-actions { display: flex; gap: 10px; flex-shrink: 0; }
+  .cc-btn {
+    font: 500 14px/1 var(--font-sans);
+    padding: 12px 22px;
+    border-radius: 40px;
+    cursor: pointer;
+    border: 1px solid rgba(168, 212, 250, 0.35);
+  }
+  .cc-decline { background: transparent; color: #FFFFFF; }
+  .cc-decline:hover { border-color: var(--fx-light); background: rgba(168, 212, 250, 0.08); }
+  .cc-accept { background: #FFFFFF; color: var(--fx-navy); border-color: #FFFFFF; }
+  .cc-accept:hover { background: var(--fx-light); border-color: var(--fx-light); }
+  .cc-btn:focus-visible, .cc-text a:focus-visible { outline: 2px solid var(--fx-light); outline-offset: 3px; }
+
+  @media (max-width: 640px) {
+    .cc { flex-direction: column; align-items: stretch; gap: 14px; bottom: 12px; padding: 16px; }
+    .cc-actions .cc-btn { flex: 1; padding: 13px 16px; }
+  }
+</style>

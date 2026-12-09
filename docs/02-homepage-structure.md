@@ -16,7 +16,7 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 | 8 | Industries (navy) | `src/components/home/Industries.astro` | Six industries. |
 | 9 | Testimonials + logo wall | `src/components/home/Testimonials.astro` | Three Upwork reviews, exact text (J.M. featured). Logo wall hidden behind `SHOW_LOGOS = false`. |
 | 10 | Company / founders | `src/components/home/Founders.astro` | Spec copy plus the husband-and-wife framing, headshots, bios, "Read the full story" link to `/about`. |
-| 11 | Diagnostic CTA + form (navy) | `src/components/home/Diagnostic.astro` | Web3Forms (same key as `/contact`), hidden `stack` field, Calendly "Book a 30-minute call". |
+| 11 | Closing CTA (navy) | `src/components/home/ClosingCTA.astro` | "Start with a free Org Diagnostic.", one line of copy, "Request your diagnostic" button to `/health-check#diagnostic` (carries the Build your stack selection), "Book a 30-minute call" (Calendly). The form itself lives on `/health-check`. |
 | 12 | Footer (navy) | `src/components/Footer.astro` | Shared by every page. |
 
 Systems, categories and connection routes for sections 2 and 6 live in `src/data/integrations.ts` (routes pending Derek's confirmation). Geometry is in `src/lib/nucleus.ts`.

@@ -73,6 +73,7 @@ const SIGNIN_URL = 'https://vault.soloex.io';
     <div class="fx-wrap fx-footer-bar-inner">
       <span>© {year} Soloex.io, LLC · Mechanicsburg, Pennsylvania · Able Cloud, a Soloex.io company</span>
       <span class="fx-footer-legal">
+        <a href="/privacy" class="fx-footer-notice">Privacy policy updated December 9, 2026</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
         <a href={SIGNIN_URL} class="fx-footer-signin">Sign In</a>
@@ -143,7 +144,9 @@ const SIGNIN_URL = 'https://vault.soloex.io';
     font-size: 13px;
     color: #8FA9BE;
   }
-  .fx-footer-legal { display: flex; gap: 22px; }
+  .fx-footer-legal { display: flex; flex-wrap: wrap; gap: 22px; }
+  .fx-footer-legal .fx-footer-notice { color: var(--fx-muted-navy); }
+  @media (max-width: 640px) { .fx-footer-legal .fx-footer-notice { flex-basis: 100%; } }
   .fx-footer-legal a { color: var(--fx-light); font-size: 13px; }
   .fx-footer-legal a:hover { color: #FFFFFF; }
   .fx-footer-legal .fx-footer-signin { font-weight: 500; color: #FFFFFF; }
