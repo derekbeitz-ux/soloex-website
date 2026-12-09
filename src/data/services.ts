@@ -274,8 +274,8 @@ export const SERVICES: Service[] = [
         a: 'Billed in 15-minute increments and invoiced monthly. No minimum term. Prefer a set monthly cost? We offer flat monthly retainers too.',
       },
       {
-        q: 'Can we have a monthly retainer instead?',
-        a: 'Yes. A retainer is hourly from a monthly bucket, with flexible scope and continuous availability.',
+        q: 'How fast do you respond?',
+        a: 'Most requests get a reply the same business day. Urgent issues in a live org go to the front of the line.',
       },
       {
         q: 'Who will we work with?',

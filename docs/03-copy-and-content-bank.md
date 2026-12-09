@@ -437,6 +437,6 @@ Source of truth: `src/data/services.ts`. The launch-era Implement / Migrate / Op
   5. Three FAQs (shared `Faq.astro` accordion).
   6. "Other services": the other five plus Pricing and Work.
   7. The "Work with us directly." closing band.
-- All copy lives in `src/data/services.ts`. Confirmed by Derek 2026-12-09: support is billed in 15-minute increments and invoiced monthly; Derek leads every account and some work goes to certified consultants he vets and oversees. The Automotive Cloud beta is not mentioned on the service pages.
+- All copy lives in `src/data/services.ts`. Confirmed by Derek 2026-12-09: support is billed in 15-minute increments and invoiced monthly; Derek leads every account and some work goes to certified consultants he vets and oversees. The Automotive Cloud beta is not mentioned on the service pages. Ongoing support FAQs: billing, "How fast do you respond?" (same business day for most requests; urgent live-org issues first), and "Who will we work with?".
 - Closing band (`src/components/WorkDirect.astro`): "Work with us directly." / "No account managers, no handoff to a junior. A free 30-minute call, then a written scope with hours and dates before anything starts." Button: "Book a call".
 
