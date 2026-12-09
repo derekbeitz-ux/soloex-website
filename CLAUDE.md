@@ -8,7 +8,7 @@ Operating guide for AI coding assistants working in this repository. Read this e
 
 Soloex.io is a Salesforce and HubSpot consultancy for companies in CRM distress. Co-founders: Derek Beitz (technical lead) and Kristin Beitz (operations). Women-owned, WBENC certified. Mechanicsburg, PA.
 
-This repository is the marketing website. Seven pages: Home, Services, About, Process, Contact, Privacy, Terms. It is a public conversion surface; every change is reader-facing.
+This repository is the marketing website. Eight pages: Home, Services, About, Process, Contact, Privacy, Terms, and Health Check (`/health-check`, the free Org Diagnostic). It is a public conversion surface; every change is reader-facing.
 
 For the full brand brief, see `docs/01-creative-brief.md`. For homepage section structure, `docs/02-homepage-structure.md`. For the copy bank (reusable content, founder story, testimonials), `docs/03-copy-and-content-bank.md`. **Treat the docs directory as the source of truth for content.** When you change copy in a page, update the matching section in `/docs`.
 
@@ -153,6 +153,8 @@ Tracked in `TODO.md` at the project root. Keep that file current when you finish
 - Homepage rebuilt from the Concept E / Flagship spec as components in `src/components/home/`. Interactive nucleus + Build your stack share `src/data/integrations.ts` and `src/lib/nucleus.ts`.
 - New navy Nav + Footer shared by every page. Every page now uses `<Layout theme="flagship">` (page color `--fx-page`, no 40px grid) with a navy hero passed into the `hero` slot. Shared inner-page classes (`.fx-page-hero`, `.fx-section`, `.fx-cta-band`, `.fx-legal`) live in `global.css`. Services, Process, Contact, Privacy and Terms were restyled with their copy unchanged.
 - Hero fits above the fold at 1280x720 and up, 1024x768, 390x844 and 375x667: the nucleus is sized by viewport height. Under 640px wide and at 861-1100px it switches to a compact nucleus of 12 systems (`COMPACT_SET` in `src/lib/nucleus.ts`, two per category) on one ring with 11px+ pill text. On short laptops the full 28-pill ring spreads horizontally (`--k`) so pills don't overlap.
+- `/health-check` (added 2026-12-09): the free Org Diagnostic landing page. Its form is the homepage `Diagnostic.astro` with `withStack={false}` and its own heading/intro slots; requests carry a hidden `source` field ("Homepage" or "Health check page"). Upwork reviews now live in `src/data/testimonials.ts`.
+- Selected work is an editorial list (no cards, no numbers) and Path is a diamond-marker timeline, so no two homepage sections share a layout.
 - Hero badge says "HubSpot Certified". The hero has no caption under the chips and no credential strip (removed 2026-12-09). The 30-second film has no page section: "Watch in 30 seconds" opens it in a `<dialog>` popup (`src/components/home/FilmModal.astro`), muted autoplay, closes on X, Esc or backdrop click.
 - Flagship tokens are the `--fx-*` custom properties in `global.css`. Newsreader italics now self-hosted (`wght-italic.css`).
 - Logo mark is `src/assets/brand/soloex-mark.png` (also `public/brand/`). Favicon set, apple-touch icon and `og-flagship.png` generated from it and from the hero.

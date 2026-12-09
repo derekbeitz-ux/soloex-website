@@ -1,9 +1,9 @@
 ---
 const path = [
-  { n: '01', k: 'Week one', h: 'Diagnose', b: 'A confidential review of your org, your data and the people who use it.' },
-  { n: '02', k: 'Week two', h: 'Blueprint', b: 'A written scope with an hour estimate and a date on every line.' },
-  { n: '03', k: 'Build', h: 'Execute', b: 'Built and tested in a sandbox, released with your team in the room.' },
-  { n: '04', k: 'Ongoing', h: 'Steward', b: 'We stay on as your architect so the system grows with the company.' },
+  { k: 'Week one', h: 'Diagnose', b: 'A confidential review of your org, your data and the people who use it.' },
+  { k: 'Week two', h: 'Blueprint', b: 'A written scope with an hour estimate and a date on every line.' },
+  { k: 'Build', h: 'Execute', b: 'Built and tested in a sandbox, released with your team in the room.' },
+  { k: 'Ongoing', h: 'Steward', b: 'We stay on as your architect so the system grows with the company.' },
 ];
 ---
 
@@ -12,12 +12,15 @@ const path = [
     <h2 class="fx-h2">It starts with a diagnosis, <em>not a proposal.</em></h2>
     <p class="fx-lede path-lede">Every line of every scope carries an hour estimate and a date before we build anything.</p>
   </div>
-  <ol class="path-grid">
+  <ol class="tl">
     {path.map((p) => (
-      <li class="path-card">
-        <div class="path-top"><span class="path-n" data-n={p.n}></span><span class="path-k">{p.k}</span></div>
-        <h3 class="path-h">{p.h}</h3>
-        <p class="path-b">{p.b}</p>
+      <li class="tl-step">
+        <div class="tl-top">
+          <h3 class="tl-h">{p.h}</h3>
+          <p class="tl-k">{p.k}</p>
+        </div>
+        <span class="tl-mark" aria-hidden="true"></span>
+        <p class="tl-b">{p.b}</p>
       </li>
     ))}
   </ol>
@@ -26,22 +29,113 @@ const path = [
 
 <style>
   .path { padding-top: 120px; padding-bottom: 120px; }
-  .path-head { margin-bottom: 64px; }
+  .path-head { margin-bottom: 72px; }
   .path-lede { max-width: 360px; }
-  .path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
-  .path-card { background: #FFFFFF; border: 1px solid var(--fx-rule); border-radius: 20px; padding: 32px 30px 34px; }
-  .path-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
-  .path-n::before { content: attr(data-n); }
-  .path-n { font-family: var(--fx-display); font-size: 46px; font-weight: 200; color: var(--fx-light); line-height: 1; }
-  .path-k { font-size: 12px; letter-spacing: 0.2em; color: var(--fx-label); font-weight: 500; text-transform: uppercase; }
-  .path-h { font-family: var(--fx-display); font-size: 28px; font-weight: 400; color: var(--fx-navy); margin-bottom: 12px; letter-spacing: 0; }
-  .path-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-body); margin: 0; }
-  .path-more { margin-top: 36px; font-size: 15px; }
+
+  /* Horizontal timeline: one thin line, a diamond per step. Rows are shared
+     across steps (subgrid) so every marker sits on the same line. */
+  .tl {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto 22px auto;
+    column-gap: 40px;
+  }
+  .tl::before {
+    content: '';
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-self: center;
+    height: 1px;
+    background: var(--fx-border);
+  }
+  .tl-step {
+    grid-row: 1 / span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+  /* Explicit columns: the line occupies row 2 across the grid, so auto
+     placement would push steps into new columns. */
+  .tl-step:nth-child(1) { grid-column: 1; }
+  .tl-step:nth-child(2) { grid-column: 2; }
+  .tl-step:nth-child(3) { grid-column: 3; }
+  .tl-step:nth-child(4) { grid-column: 4; }
+  .tl-top { padding-bottom: 22px; }
+  .tl-h {
+    font-family: var(--fx-display);
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--fx-navy);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .tl-k {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--fx-label);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin: 10px 0 0;
+  }
+  .tl-mark {
+    grid-row: 2;
+    align-self: center;
+    justify-self: start;
+    width: 11px;
+    height: 11px;
+    background: var(--fx-navy);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 5px var(--fx-page);
+    position: relative;
+    z-index: 1;
+  }
+  .tl-step:first-child .tl-mark { background: var(--fx-blue); }
+  .tl-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-body); margin: 0; padding-top: 22px; max-width: 280px; }
+
+  .path-more { margin-top: 56px; font-size: 15px; }
   .path-more a { color: var(--fx-blue); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Tablet: two rows of two, each with its own line. */
+  @media (max-width: 960px) {
+    .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 22px auto auto 22px auto; row-gap: 0; }
+    .tl::before { grid-row: 2; }
+    .tl::after {
+      content: '';
+      grid-row: 5;
+      grid-column: 1 / -1;
+      align-self: center;
+      height: 1px;
+      background: var(--fx-border);
+    }
+    .tl-step:nth-child(odd) { grid-column: 1; }
+    .tl-step:nth-child(even) { grid-column: 2; }
+    .tl-step:nth-child(n + 3) { grid-row: 4 / span 3; }
+    .tl-step:nth-child(n + 3) .tl-top { padding-top: 48px; }
+  }
+
+  /* Phones: runs vertically down the left. */
   @media (max-width: 640px) {
     .path { padding-top: 80px; padding-bottom: 80px; }
-    .path-head { margin-bottom: 40px; }
-    .path-grid { gap: 18px; }
-    .path-top { margin-bottom: 24px; }
+    .path-head { margin-bottom: 44px; }
+    .tl { display: block; padding-left: 34px; }
+    .tl::before {
+      position: absolute;
+      left: 5px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      height: auto;
+      align-self: stretch;
+      margin: 0;
+    }
+    .tl::after { display: none; }
+    .tl-step { display: block; position: relative; padding-bottom: 36px; }
+    .tl-step:last-child { padding-bottom: 0; }
+    .tl-step:nth-child(n + 3) .tl-top { padding-top: 0; }
+    .tl-top { padding-bottom: 8px; }
+    .tl-h { font-size: 26px; }
+    .tl-mark { position: absolute; left: -34px; top: 10px; }
+    .tl-b { padding-top: 4px; max-width: none; }
+    .path-more { margin-top: 40px; }
   }
 </style>

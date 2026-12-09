@@ -1,19 +1,25 @@
 ---
-// Exact copy from the launch homepage (docs/03-copy-and-content-bank.md).
+// Label and body: exact copy from the launch homepage
+// (docs/03-copy-and-content-bank.md). Headline: a short outcome drawn
+// from that same copy.
 const projects = [
   {
+    headline: 'Salesforce to HubSpot in six weeks.',
     eyebrow: 'Healthcare migration · Australia',
     body: "Moved a women's health company from Salesforce to HubSpot. Six weeks, end to end.",
   },
   {
+    headline: 'An admissions CRM, rebuilt from the ground up.',
     eyebrow: 'University CRM rebuild · United Kingdom',
     body: "Rebuilt a university's admissions CRM on Sales Cloud from the ground up.",
   },
   {
+    headline: 'A whole university, in one system.',
     eyebrow: 'University implementation · Michigan',
     body: 'Full operation on Education Cloud and Marketing Cloud Account Engagement - open enrollments, transcript intake, tuition tracking, all in one system.',
   },
   {
+    headline: 'Six tools down to one.',
     eyebrow: 'Tech stack consolidation · Washington',
     body: 'Consolidated a startup from six tools into Marketing Cloud Account Engagement. Top and middle of funnel streamlined. Budget freed up for additional BDRs.',
   },
@@ -23,14 +29,14 @@ const projects = [
 <section id="work" class="fx-wrap work">
   <p class="fx-eyebrow">Selected work</p>
   <h2 class="fx-h2 work-h2">Projects that moved <em>the number.</em></h2>
-  <ul class="work-grid">
-    {projects.map((p, i) => (
-      <li class="work-card">
-        <div class="work-top">
-          <span class="work-n" data-n={String(i + 1).padStart(2, '0')}></span>
-          <span class="work-eyebrow">{p.eyebrow}</span>
+  <ul class="work-list">
+    {projects.map((p) => (
+      <li class="work-row">
+        <h3 class="work-headline">{p.headline}</h3>
+        <div class="work-detail">
+          <p class="work-eyebrow">{p.eyebrow}</p>
+          <p class="work-body">{p.body}</p>
         </div>
-        <p class="work-body">{p.body}</p>
       </li>
     ))}
   </ul>
@@ -38,24 +44,59 @@ const projects = [
 
 <style>
   .work { padding-top: 120px; padding-bottom: 0; }
-  .work-h2 { margin-bottom: 56px; }
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(300px, calc((100% - 28px) / 2)), 1fr)); gap: 28px; }
-  .work-card {
-    background: #FFFFFF;
-    border: 1px solid var(--fx-rule);
-    border-radius: 20px;
-    padding: 32px 32px 36px;
+  .work-h2 { margin-bottom: 48px; }
+  .work-list { border-bottom: 1px solid var(--fx-border); }
+  .work-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: baseline;
+    padding: 40px 0 42px;
+    border-top: 1px solid var(--fx-border);
+    position: relative;
   }
-  .work-top { display: flex; align-items: baseline; gap: 18px; margin-bottom: 26px; flex-wrap: wrap; }
-  .work-n::before { content: attr(data-n); }
-  .work-n { font-family: var(--fx-display); font-size: 46px; font-weight: 200; color: var(--fx-light); line-height: 1; }
-  .work-eyebrow { font-size: 12px; letter-spacing: 0.2em; color: var(--fx-blue); font-weight: 600; text-transform: uppercase; }
-  .work-body { font-family: var(--fx-display); font-size: 24px; line-height: 1.4; color: var(--fx-navy); font-weight: 300; margin: 0; }
+  .work-headline {
+    font-family: var(--fx-display);
+    font-weight: 300;
+    font-size: clamp(30px, 3.1vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--fx-navy);
+    transition: color 0.3s, transform 0.3s;
+  }
+  .work-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--fx-blue);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .work-body { font-size: 16.5px; line-height: 1.65; color: var(--fx-body); font-weight: 300; margin: 0; }
+
+  /* Subtle desktop hover: the rule turns blue and the headline nudges right. */
+  .work-row::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: -1px;
+    height: 1px;
+    background: var(--fx-blue);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.45s ease;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .work-row:hover::before { transform: scaleX(1); }
+    .work-row:hover .work-headline { color: var(--fx-blue); transform: translateX(6px); }
+  }
+
+  @media (max-width: 760px) {
+    .work-row { grid-template-columns: 1fr; gap: 14px; padding: 30px 0 32px; }
+  }
   @media (max-width: 640px) {
     .work { padding-top: 80px; }
-    .work-h2 { margin-bottom: 36px; }
-    .work-grid { grid-template-columns: 1fr; gap: 18px; }
-    .work-card { padding: 26px 22px 28px; }
-    .work-body { font-size: 20px; }
+    .work-h2 { margin-bottom: 32px; }
+    .work-headline { font-size: 27px; }
+    .work-body { font-size: 16px; }
   }
 </style>

@@ -11,8 +11,8 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 | 3 | Big numbers | `src/components/home/Numbers.astro` | 100+, 40+, 5.0, 2. |
 | 4 | Build your stack | `src/components/home/BuildStack.astro` | 42 toggle chips in 6 groups; personal integration map; selection flows into the diagnostic form. |
 | 5 | Capabilities (tabs) | `src/components/home/Capabilities.astro` | Architecture, Migration, Integration, Stewardship. |
-| 6 | Selected work | `src/components/home/SelectedWork.astro` | The four launch case studies, exact copy. |
-| 7 | Path | `src/components/home/Path.astro` | Diagnose, Blueprint, Execute, Steward. |
+| 6 | Selected work | `src/components/home/SelectedWork.astro` | The four launch case studies as an editorial list: full-width rows, thin rules, a short outcome headline on the left, the original label and sentence (exact copy) on the right. No cards, no numbers. |
+| 7 | Path | `src/components/home/Path.astro` | Diagnose, Blueprint, Execute, Steward as a horizontal timeline (one line, diamond markers; name and timing above, description below). Two rows of two on tablets, vertical down the left on phones. |
 | 8 | Industries (navy) | `src/components/home/Industries.astro` | Six industries. |
 | 9 | Testimonials + logo wall | `src/components/home/Testimonials.astro` | Three Upwork reviews, exact text (J.M. featured). Logo wall hidden behind `SHOW_LOGOS = false`. |
 | 10 | Company / founders | `src/components/home/Founders.astro` | Spec copy plus the husband-and-wife framing, headshots, bios, "Read the full story" link to `/about`. |
