@@ -438,8 +438,9 @@ html.theme-flagship {
 .fx-blink { animation: fx-pulse 2.4s ease-in-out infinite; }
 
 /* Portrait frame: clips + slightly zooms so source-photo edge slivers never show. */
-.fx-portrait { border-radius: 20px; overflow: hidden; background: #E6EDF3; aspect-ratio: 4 / 5; }
-.fx-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transform: scale(1.04); display: block; }
+/* Founder portraits are pre-framed 4:5 files (src/assets/*-portrait.jpg, made by scripts/portraits.swift): eyes on one line, same head size. No CSS repositioning. */
+.fx-portrait { border-radius: 20px; overflow: hidden; background: #1B4F80; aspect-ratio: 4 / 5; }
+.fx-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---- Flagship inner pages (About, Services, Process, Contact, legal) ---- */
 .fx-page-hero { padding-top: 56px; padding-bottom: 96px; }
