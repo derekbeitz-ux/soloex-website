@@ -438,9 +438,16 @@ html.theme-flagship {
 .fx-blink { animation: fx-pulse 2.4s ease-in-out infinite; }
 
 /* Portrait frame: clips + slightly zooms so source-photo edge slivers never show. */
-/* Founder portraits (src/assets/derek-beitz.jpg, kristin-beitz.jpg) are already cropped and aligned at 4:5. Show them as-is: no recrop, zoom or object-position. */
-.fx-portrait { border-radius: 20px; overflow: hidden; background: #E6EDF3; aspect-ratio: 4 / 5; }
+/* Founder portraits: the original photos, cropped in CSS so both pairs of
+   eyes sit 33% down the frame and the faces match in size (measured with
+   face landmarks). Derek keeps the launch site's 4% zoom (125% x 1.04),
+   which hides the black bands at the top and bottom of derek.jpg. */
+.fx-portrait { position: relative; border-radius: 20px; overflow: hidden; background: #E6EDF3; aspect-ratio: 4 / 5; }
 .fx-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fx-portrait img.fx-crop-derek,
+.fx-portrait img.fx-crop-kristin { position: absolute; max-width: none; height: auto; object-fit: fill; }
+.fx-portrait img.fx-crop-derek { width: 130%; left: -15%; top: -2%; }
+.fx-portrait img.fx-crop-kristin { width: 129.3%; left: -14.65%; top: 0; }
 
 /* ---- Flagship inner pages (About, Services, Process, Contact, legal) ---- */
 .fx-page-hero { padding-top: 56px; padding-bottom: 96px; }

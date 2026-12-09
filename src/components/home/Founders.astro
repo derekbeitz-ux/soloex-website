@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import derekImg from '../../assets/derek-beitz.jpg';
-import kristinImg from '../../assets/kristin-beitz.jpg';
+import derekImg from '../../assets/derek.jpg';
+import kristinImg from '../../assets/kristin.jpg';
 
 const LINKEDIN_DEREK = 'https://www.linkedin.com/in/derekbeitz/';
 
@@ -12,6 +12,7 @@ const founders = [
     name: 'Derek Beitz',
     title: 'Founder & Technical Lead',
     img: derekImg,
+    crop: 'fx-crop-derek',
     alt: 'Derek Beitz, founder of Soloex',
     bio: "Certified across Salesforce and HubSpot. Former consultant at a Summit-tier Salesforce Partner. Member of Salesforce's Automotive Cloud beta program.",
     link: LINKEDIN_DEREK,
@@ -20,6 +21,7 @@ const founders = [
     name: 'Kristin Beitz',
     title: 'Co-founder & Operations',
     img: kristinImg,
+    crop: 'fx-crop-kristin',
     alt: 'Kristin Beitz, co-founder of Soloex',
     bio: 'Runs operations, books, and billing - everything that lets Derek stay in the technical work. Women-owned, WBENC certified.',
     link: null,
@@ -50,12 +52,11 @@ const founders = [
           <div class="fx-portrait"><Image
             src={f.img}
             alt={f.alt}
-            width={440}
-            height={550}
-            densities={[1, 1.5]}
+            width={560}
+            densities={[1, 1.5, 2]}
             loading="lazy"
             decoding="async"
-            class="founder-img"
+            class:list={['founder-img', f.crop]}
           /></div>
           <h3 class="founder-name">{f.name}</h3>
           <div class="founder-title">{f.title}</div>
@@ -90,15 +91,6 @@ const founders = [
   .founders-story { display: inline-block; margin-top: 28px; font-size: 15px; font-weight: 500; color: var(--fx-blue); }
 
   .founders-grid { flex: 1.2 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-  .founder :global(.founder-img) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 20px;
-    background: #E6EDF3;
-    display: block;
-  }
   .founder-name { font-family: var(--fx-display); font-size: 26px; font-weight: 400; color: var(--fx-navy); margin-top: 18px; letter-spacing: 0; }
   .founder-title { font-size: 14px; color: var(--fx-label); margin-top: 4px; }
   .founder-bio { font-size: 15px; line-height: 1.65; color: var(--fx-body); margin-top: 12px; }
