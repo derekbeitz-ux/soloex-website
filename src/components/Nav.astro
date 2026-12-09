@@ -36,7 +36,7 @@ const navItems = [
       {navItems.map((item) => (
         <a href={item.href} class="fx-nav-link" aria-current={item.current ? 'page' : undefined}>{item.name}</a>
       ))}
-      <a href="/#diagnostic" class="fx-nav-cta">Free Org Diagnostic</a>
+      <a href={active === 'health-check' ? '#diagnostic' : '/health-check'} class="fx-nav-cta">Free Org Diagnostic</a>
     </div>
   </div>
 </nav>

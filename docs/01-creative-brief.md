@@ -349,9 +349,9 @@ Three 5-star testimonials from Upwork are locked in for launch. Full quotes and 
 
 | Item | Decision |
 |---|---|
-| Privacy Policy | Required. Covers contact form data, Cloudflare Web Analytics (cookieless), optional follow-up marketing emails with opt-out. To be generated at build time. |
+| Privacy Policy | Required. Covers contact form data, Cloudflare Web Analytics (cookieless), Account Engagement (Pardot) visit tracking and its cookies, optional follow-up marketing emails with opt-out. To be generated at build time. |
 | Terms of Service | Standard services terms. Governing law: Pennsylvania. To be generated at build time. |
-| Cookie banner | Not required at launch (Cloudflare Web Analytics is cookieless). |
+| Cookie banner | Not added at launch. Note: the Account Engagement (Pardot) script added in April 2026 sets tracking cookies; it is disclosed in the privacy policy. Whether to add a consent banner is an open decision. |
 | Accessibility target | Default high standards — WCAG 2.1 AA in practice. Keyboard navigation, color contrast, image alt text, semantic HTML. No formal audit. |
 
 ### 14.1 Marketing email compliance note

@@ -259,9 +259,10 @@ const faqs = [
     </div>
   </section>
 
-  <Diagnostic withStack={false} source="Health check page">
+  <Diagnostic withStack={false} stackFromUrl inlineCall source="Health check page">
     <h2 slot="heading" class="fx-h1 diag-h2">Request your<br /><em>diagnostic.</em></h2>
     <p slot="intro" class="diag-p">Tell us which platform you run and what's bothering you. We'll reply within one business day to set up read-only access, and the report follows within 5 business days.</p>
+    <p slot="aside" class="hc-closing">Nothing changes in your org. Nothing to pay.</p>
   </Diagnostic>
 </Layout>
 
@@ -421,5 +422,13 @@ const faqs = [
     .cmp tbody th { letter-spacing: 0.12em; font-size: 11px; }
     .faq-item summary { font-size: 19px; }
     .faq-item p { padding-right: 8px; }
+  }
+  :global(.hc-closing) {
+    margin-top: 36px;
+    font-family: var(--fx-display);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--fx-light);
   }
 </style>

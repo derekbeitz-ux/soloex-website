@@ -99,7 +99,7 @@ These unblock either revenue, credibility, or basic ops hygiene. Worth knocking 
 Listed here so future-Derek (or future-Claude) doesn't treat them as oversights:
 
 - **Dark mode.** Brand is light-theme by design (creative brief §3.1).
-- **Cookie banner.** Cloudflare Web Analytics is cookieless; no other trackers. Not legally required.
+- **Cookie banner.** Cloudflare Web Analytics is cookieless, but the Account Engagement (Pardot) script sets tracking cookies (disclosed in /privacy since 2026-12-09). Decide whether to add a consent banner, and confirm the cookie expiry setting in Account Engagement.
 - **Blog / CMS.** Astro can gain a content collection later if blogging becomes strategic. Not at launch.
 - **Newsletter signup in footer.** Deferred per creative brief §11.2 until there's actually a newsletter to sign up for.
 - **Instagram, Twitter/X, YouTube icons.** No active accounts yet. Add when there's a reason to.
