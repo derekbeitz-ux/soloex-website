@@ -429,6 +429,14 @@ Page hero: "Clear pricing. No guessing." / "You see the number before any work s
 Source of truth: `src/data/services.ts`. The launch-era Implement / Migrate / Optimize copy was retired; its facts (what's included, migration sources such as Zoho, Marketo and Eloqua, Zapier and Make.com) carried into the new pages.
 
 - `/services` hub: H1 "What we build." Lede: "Six kinds of work, one senior team. The person who scopes it is the person who builds it."
-- Six pages: Salesforce implementation, HubSpot implementation, Integrations, Migrations, Marketing automation, Ongoing support. Each has a hero, "What's included", "A good fit if", a pricing line from `src/data/pricing.ts`, links to the other five, and the shared closing band.
+- Six pages: Salesforce implementation, HubSpot implementation, Integrations, Migrations, Marketing automation, Ongoing support. One template (`src/pages/services/[slug].astro`), in this order:
+  1. Hero: H1 with one italic accent word, two-line subhead, "Book a call" (Calendly) and "Free Org Diagnostic" (/health-check).
+  2. "What's included": 5 to 7 bullets. Integrations adds a static nucleus graphic (`src/components/NucleusStatic.astro`) and the full systems list from `src/data/integrations.ts`. Migrations adds the three paths (HubSpot to Salesforce, Salesforce to HubSpot, Pardot to HubSpot). Marketing automation adds the two platforms (Account Engagement, HubSpot Marketing Hub). Ongoing support adds the rate card from `src/data/pricing.ts`.
+  3. "How it works": Call, Written scope, Build and test in a sandbox, Go live and handover (`STEPS`).
+  4. One related case study from `src/data/work.ts`, word for word.
+  5. Three FAQs (shared `Faq.astro` accordion).
+  6. "Other services": the other five plus Pricing and Work.
+  7. The "Work with us directly." closing band.
+- All copy lives in `src/data/services.ts`. Open questions for Derek are marked `TODO(Derek)` there.
 - Closing band (`src/components/WorkDirect.astro`): "Work with us directly." / "No account managers, no handoff to a junior. A free 30-minute call, then a written scope with hours and dates before anything starts." Button: "Book a call".
 
