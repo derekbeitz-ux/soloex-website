@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import mark from '../assets/brand/soloex-mark.png';
+import { SERVICES } from '../data/services';
 
 interface Props {
   active?: 'services' | 'process' | 'about' | 'contact' | 'health-check' | 'pricing' | null;
@@ -10,14 +11,15 @@ interface Props {
 
 const { active = null, bare = false } = Astro.props;
 
-// Section links point at homepage anchors so they work from every page.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const servicesCurrent = active === 'services';
+
 const navItems = [
-  { name: 'Platform', href: '/#platform' },
-  { name: 'Capabilities', href: '/#capabilities' },
-  { name: 'Industries', href: '/#industries' },
-  { name: 'Company', href: active === 'about' ? '/about' : '/#founders', current: active === 'about' },
-  { name: 'Health Check', href: '/health-check', current: active === 'health-check' },
+  { name: 'Work', href: '/#work', current: false },
   { name: 'Pricing', href: '/pricing', current: active === 'pricing' },
+  { name: 'Health Check', href: '/health-check', current: active === 'health-check' },
+  { name: 'About', href: '/about', current: active === 'about' },
+  { name: 'Contact', href: '/contact', current: active === 'contact' },
 ];
 ---
 
@@ -34,6 +36,17 @@ const navItems = [
     </button>
 
     <div class="fx-nav-menu" id="fx-nav-menu">
+      <div class="fx-nav-dd" data-dd>
+        <button type="button" class:list={['fx-nav-link', 'fx-nav-dd-btn', { 'is-current': servicesCurrent }]} aria-expanded="false" aria-controls="fx-nav-dd-panel" data-dd-btn>
+          Services<span class="fx-nav-dd-chev" aria-hidden="true"></span>
+        </button>
+        <ul class="fx-nav-dd-panel" id="fx-nav-dd-panel" role="list" data-dd-panel>
+          {SERVICES.map((sv) => (
+            <li><a href={`/services/${sv.slug}`} aria-current={path === `/services/${sv.slug}` ? 'page' : undefined}>{sv.name}</a></li>
+          ))}
+          <li class="fx-nav-dd-all"><a href="/services" aria-current={path === '/services' ? 'page' : undefined}>All services <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
       {navItems.map((item) => (
         <a href={item.href} class="fx-nav-link" aria-current={item.current ? 'page' : undefined}>{item.name}</a>
       ))}
@@ -76,6 +89,59 @@ const navItems = [
   }
   .fx-nav-link { color: var(--fx-muted-navy); text-decoration: none; }
   .fx-nav-link:hover, .fx-nav-link[aria-current='page'] { color: #FFFFFF; }
+  .fx-nav-link[aria-current='page'], .fx-nav-dd-btn.is-current { color: #FFFFFF; }
+
+  /* Services dropdown */
+  .fx-nav-dd { position: relative; }
+  .fx-nav-dd-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .fx-nav-dd-btn:hover, .fx-nav-dd-btn[aria-expanded='true'] { color: #FFFFFF; }
+  .fx-nav-dd-chev {
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s;
+  }
+  .fx-nav-dd-btn[aria-expanded='true'] .fx-nav-dd-chev { transform: translateY(1px) rotate(-135deg); }
+  .fx-nav-dd-panel {
+    display: none;
+    list-style: none;
+    margin: 0;
+    position: absolute;
+    top: calc(100% + 18px);
+    left: -22px;
+    min-width: 280px;
+    padding: 10px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    z-index: 60;
+  }
+  .fx-nav-dd-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }
+  .fx-nav-dd.is-open .fx-nav-dd-panel { display: block; }
+  .fx-nav-dd-panel a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: var(--fx-navy);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .fx-nav-dd-panel a:hover, .fx-nav-dd-panel a:focus-visible { background: #EEF4FA; color: var(--fx-blue); }
+  .fx-nav-dd-panel a[aria-current='page'] { color: var(--fx-blue); font-weight: 500; }
+  .fx-nav-dd-all { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--fx-border); }
+  .fx-nav-dd-all a { font-weight: 500; color: var(--fx-blue); }
+
   .fx-nav-cta {
     color: var(--fx-navy);
     background: #FFFFFF;
@@ -148,6 +214,22 @@ const navItems = [
     }
     .fx-nav-menu.is-open { display: flex; }
     .fx-nav-link { padding: 12px 0; font-size: 16px; border-bottom: 1px solid rgba(168, 212, 250, 0.12); }
+    .fx-nav-dd-btn { width: 100%; justify-content: space-between; text-align: left; }
+    .fx-nav-dd-panel {
+      position: static;
+      min-width: 0;
+      padding: 4px 0 10px 16px;
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+      border-bottom: 1px solid rgba(168, 212, 250, 0.12);
+    }
+    .fx-nav-dd-panel::before { display: none; }
+    .fx-nav-dd-panel a { color: var(--fx-muted-navy); padding: 10px 0; font-size: 15px; border-radius: 0; }
+    .fx-nav-dd-panel a:hover, .fx-nav-dd-panel a:focus-visible { background: none; color: #FFFFFF; }
+    .fx-nav-dd-panel a[aria-current='page'] { color: #FFFFFF; }
+    .fx-nav-dd-all { border-top: 0; margin-top: 0; padding-top: 0; }
+    .fx-nav-dd-all a { color: var(--fx-light); }
     .fx-nav-cta { margin-top: 12px; text-align: center; padding: 14px 22px; }
   }
 </style>
@@ -155,15 +237,60 @@ const navItems = [
 <script>
   const toggle = document.getElementById('fx-nav-toggle');
   const menu = document.getElementById('fx-nav-menu');
+  const dd = document.querySelector<HTMLElement>('[data-dd]');
+  const ddBtn = dd?.querySelector<HTMLButtonElement>('[data-dd-btn]');
+  const mobile = window.matchMedia('(max-width: 860px)');
+  let byHover = false;
+  let pinned = false;
+  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const setDd = (open: boolean) => {
+    if (!dd || !ddBtn) return;
+    if (!open) { byHover = false; pinned = false; }
+    dd.classList.toggle('is-open', open);
+    ddBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  if (dd && ddBtn) {
+    // Desktop with a mouse: hover opens it too. A click right after a hover
+    // keeps it open (pins it) instead of closing it again.
+    let t: number | undefined;
+    ddBtn.addEventListener('click', () => {
+      const open = dd.classList.contains('is-open');
+      if (open && byHover && !pinned) { pinned = true; return; }
+      pinned = !open;
+      byHover = false;
+      setDd(!open);
+    });
+    dd.addEventListener('mouseenter', () => {
+      if (!hover.matches || mobile.matches) return;
+      clearTimeout(t);
+      if (!dd.classList.contains('is-open')) { byHover = true; pinned = false; setDd(true); }
+    });
+    dd.addEventListener('mouseleave', () => {
+      if (!hover.matches || mobile.matches || pinned) return;
+      t = window.setTimeout(() => { byHover = false; setDd(false); }, 150);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dd.classList.contains('is-open')) { setDd(false); ddBtn.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!mobile.matches && !dd.contains(e.target as Node)) setDd(false); });
+    dd.addEventListener('focusout', (e) => {
+      if (!mobile.matches && !dd.contains(e.relatedTarget as Node)) setDd(false);
+    });
+  }
+
   if (toggle && menu) {
     toggle.addEventListener('click', () => {
       const open = menu.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
+      if (!open) setDd(false);
     });
     menu.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) {
         menu.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
+        setDd(false);
       }
     });
   }

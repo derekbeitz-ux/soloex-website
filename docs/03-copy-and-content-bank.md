@@ -324,14 +324,10 @@ We don't aggressively close the relationship. Call when you need us. Tweak a wor
 **Description:** *Salesforce and HubSpot consultancy. Women-owned, WBENC certified.*
 
 ### 13.2 Column 2 · Services
-- Implement
-- Migrate
-- Optimize
+- Salesforce implementation, HubSpot implementation, Integrations, Migrations, Marketing automation, Ongoing support, All services (from `src/data/services.ts`, updated 2026-12-09)
 
 ### 13.3 Column 3 · Company
-- About
-- Process
-- Contact
+- Work, Pricing, Health Check, About, Contact, Process, Book a 30-minute call (updated 2026-12-09)
 
 ### 13.4 Column 4 · Get in Touch
 - derek.beitz@soloex.io
@@ -425,4 +421,14 @@ Source of truth for the numbers: `src/data/pricing.ts` (rendered on `/pricing`, 
 | Ongoing support | $175/hour, $150/hour for nonprofits | - |
 
 Page hero: "Clear pricing. No guessing." / "You see the number before any work starts. Every scope is in writing, with hours and dates on every line."
+
+---
+
+## Services (rebuilt 2026-12-09)
+
+Source of truth: `src/data/services.ts`. The launch-era Implement / Migrate / Optimize copy was retired; its facts (what's included, migration sources such as Zoho, Marketo and Eloqua, Zapier and Make.com) carried into the new pages.
+
+- `/services` hub: H1 "What we build." Lede: "Six kinds of work, one senior team. The person who scopes it is the person who builds it."
+- Six pages: Salesforce implementation, HubSpot implementation, Integrations, Migrations, Marketing automation, Ongoing support. Each has a hero, "What's included", "A good fit if", a pricing line from `src/data/pricing.ts`, links to the other five, and the shared closing band.
+- Closing band (`src/components/WorkDirect.astro`): "Work with us directly." / "No account managers, no handoff to a junior. A free 30-minute call, then a written scope with hours and dates before anything starts." Button: "Book a call".
 

@@ -1,4 +1,5 @@
 ---
+import { SERVICES } from '../data/services';
 import { Image } from 'astro:assets';
 import mark from '../assets/brand/soloex-mark.png';
 
@@ -32,20 +33,20 @@ const SIGNIN_URL = 'https://vault.soloex.io';
     <div class="fx-footer-col">
       <h2 class="fx-footer-heading">Services</h2>
       <ul>
-        <li><a href="/services#implement">Implement</a></li>
-        <li><a href="/services#migrate">Migrate</a></li>
-        <li><a href="/services#optimize">Optimize</a></li>
-        <li><a href="/process">Process</a></li>
-        <li><a href="/pricing">Pricing</a></li>
+        {SERVICES.map((sv) => <li><a href={`/services/${sv.slug}`}>{sv.name}</a></li>)}
+        <li><a href="/services">All services</a></li>
       </ul>
     </div>
 
     <div class="fx-footer-col">
       <h2 class="fx-footer-heading">Company</h2>
       <ul>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/health-check">Health Check</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li><a href="/health-check">Free Org Diagnostic</a></li>
+        <li><a href="/process">Process</a></li>
         <li><a href={CALENDLY_URL} target="_blank" rel="noopener">Book a 30-minute call</a></li>
       </ul>
     </div>
