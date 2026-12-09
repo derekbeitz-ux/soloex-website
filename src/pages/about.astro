@@ -60,12 +60,11 @@ const pageDesc = 'Soloex is a Salesforce and HubSpot consultancy founded by Dere
           <div class="fx-portrait"><Image
             src={derekImg}
             alt="Derek Beitz, founder of Soloex"
-            width={440}
-            height={550}
-            densities={[1, 1.5]}
+            width={560}
+            densities={[1, 1.5, 2]}
             loading="lazy"
             decoding="async"
-            class="ab-person-img"
+            class="ab-person-img fx-crop-derek"
           /></div>
           <h3 class="ab-person-name">Derek Beitz</h3>
           <div class="ab-person-title">Founder &amp; Technical Lead</div>
@@ -76,12 +75,11 @@ const pageDesc = 'Soloex is a Salesforce and HubSpot consultancy founded by Dere
           <div class="fx-portrait"><Image
             src={kristinImg}
             alt="Kristin Beitz, co-founder of Soloex"
-            width={440}
-            height={550}
-            densities={[1, 1.5]}
+            width={560}
+            densities={[1, 1.5, 2]}
             loading="lazy"
             decoding="async"
-            class="ab-person-img"
+            class="ab-person-img fx-crop-kristin"
           /></div>
           <h3 class="ab-person-name">Kristin Beitz</h3>
           <div class="ab-person-title">Co-founder &amp; Operations</div>
@@ -155,7 +153,7 @@ const pageDesc = 'Soloex is a Salesforce and HubSpot consultancy founded by Dere
       <p class="ab-cta-p">Free 30-minute call. Tell us what's broken.</p>
       <div class="ab-cta-row">
         <a href={CALENDLY_URL} class="fx-btn fx-btn-light" target="_blank" rel="noopener">Fix my CRM →</a>
-        <a href="/#diagnostic" class="fx-btn fx-btn-ghost">Free Org Diagnostic</a>
+        <a href="/health-check" class="fx-btn fx-btn-ghost">Free Org Diagnostic</a>
       </div>
       <a href={LINKEDIN_CO} target="_blank" rel="noopener" class="ab-cta-link">Soloex on LinkedIn →</a>
     </div>
@@ -204,16 +202,6 @@ const pageDesc = 'Soloex is a Salesforce and HubSpot consultancy founded by Dere
   .ab-team { padding-top: 120px; padding-bottom: 120px; }
   .ab-team-h2 { margin-bottom: 56px; }
   .ab-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; max-width: 880px; }
-  .ab-person :global(.ab-person-img) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 22%;
-    border-radius: 20px;
-    background: #E6EDF3;
-    display: block;
-  }
   .ab-person-name { font-family: var(--fx-display); font-size: 28px; font-weight: 400; color: var(--fx-navy); margin-top: 20px; letter-spacing: 0; }
   .ab-person-title { font-size: 14px; color: var(--fx-label); margin-top: 4px; }
   .ab-person-bio { font-size: 15.5px; line-height: 1.7; color: var(--fx-body); margin-top: 14px; }

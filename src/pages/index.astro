@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/home/Hero.astro';
-import Film from '../components/home/Film.astro';
 import Numbers from '../components/home/Numbers.astro';
 import BuildStack from '../components/home/BuildStack.astro';
 import Capabilities from '../components/home/Capabilities.astro';
@@ -10,7 +9,7 @@ import Path from '../components/home/Path.astro';
 import Industries from '../components/home/Industries.astro';
 import Testimonials from '../components/home/Testimonials.astro';
 import Founders from '../components/home/Founders.astro';
-import Diagnostic from '../components/home/Diagnostic.astro';
+import ClosingCTA from '../components/home/ClosingCTA.astro';
 
 const title = 'Soloex.io - Salesforce and HubSpot as one source of truth';
 const description =
@@ -19,7 +18,6 @@ const description =
 
 <Layout title={title} description={description} theme="flagship" ogImage="/og-flagship.png">
   <Hero slot="hero" />
-  <Film />
   <Numbers />
   <BuildStack />
   <Capabilities />
@@ -28,5 +26,5 @@ const description =
   <Industries />
   <Testimonials />
   <Founders />
-  <Diagnostic />
+  <ClosingCTA />
 </Layout>

@@ -6,20 +6,18 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 
 | # | Section | Component | Notes |
 |---|---|---|---|
-| 1 | Nav (navy) | `src/components/Nav.astro` | Shared by every page. Platform, Capabilities, Industries, Company, "Free Org Diagnostic" pill. |
-| 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" 28 systems, 7 category chips, auto-tour every 3.4s until the visitor clicks. |
-| 3 | Credential strip | `Hero.astro` | Salesforce Partner, HubSpot Certified, WBENC, 5.0 rating, 100+ implementations. |
-| 4 | Film | `src/components/home/Film.astro` | 30-second film, `public/media/`. |
-| 5 | Big numbers | `src/components/home/Numbers.astro` | 100+, 40+, 5.0, 2. |
-| 6 | Build your stack | `src/components/home/BuildStack.astro` | 42 toggle chips in 6 groups; personal integration map; selection flows into the diagnostic form. |
-| 7 | Capabilities (tabs) | `src/components/home/Capabilities.astro` | Architecture, Migration, Integration, Stewardship. |
-| 8 | Selected work | `src/components/home/SelectedWork.astro` | The four launch case studies, exact copy. |
-| 9 | Path | `src/components/home/Path.astro` | Diagnose, Blueprint, Execute, Steward. |
-| 10 | Industries (navy) | `src/components/home/Industries.astro` | Six industries. |
-| 11 | Testimonials + logo wall | `src/components/home/Testimonials.astro` | Three Upwork reviews, exact text (J.M. featured). Logo wall hidden behind `SHOW_LOGOS = false`. |
-| 12 | Company / founders | `src/components/home/Founders.astro` | Spec copy plus the husband-and-wife framing, headshots, bios, "Read the full story" link to `/about`. |
-| 13 | Diagnostic CTA + form (navy) | `src/components/home/Diagnostic.astro` | Web3Forms (same key as `/contact`), hidden `stack` field, Calendly "Book a 30-minute call". |
-| 14 | Footer (navy) | `src/components/Footer.astro` | Shared by every page. |
+| 1 | Nav (navy) | `src/components/Nav.astro` | Shared by every page. Platform, Capabilities, Industries, Company, Health Check (`/health-check`, highlighted on that page), "Free Org Diagnostic" pill. |
+| 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" 28 systems (12 on phones and at 861-1100px), 7 category chips, auto-tour every 3.4s until the visitor clicks. Fits above the fold. "Watch in 30 seconds" opens the 30-second film (`public/media/`) in a popup (`FilmModal.astro`). No caption or credential strip. |
+| 3 | Big numbers | `src/components/home/Numbers.astro` | 100+, 40+, 5.0, 2. |
+| 4 | Build your stack | `src/components/home/BuildStack.astro` | 42 toggle chips in 6 groups; personal integration map; selection flows into the diagnostic form. |
+| 5 | Capabilities (tabs) | `src/components/home/Capabilities.astro` | Architecture, Migration, Integration, Stewardship. |
+| 6 | Selected work | `src/components/home/SelectedWork.astro` | The four launch case studies as an editorial list: full-width rows, thin rules, a short outcome headline on the left, the original label and sentence (exact copy) on the right. No cards, no numbers. |
+| 7 | Path | `src/components/home/Path.astro` | Diagnose, Blueprint, Execute, Steward as a horizontal timeline (one line, diamond markers; name and timing above, description below). Two rows of two on tablets, vertical down the left on phones. |
+| 8 | Industries (navy) | `src/components/home/Industries.astro` | Six industries. |
+| 9 | Testimonials + logo wall | `src/components/home/Testimonials.astro` | Three Upwork reviews, exact text (J.M. featured). Logo wall hidden behind `SHOW_LOGOS = false`. |
+| 10 | Company / founders | `src/components/home/Founders.astro` | Spec copy plus the husband-and-wife framing, headshots, bios, "Read the full story" link to `/about`. |
+| 11 | Closing CTA (navy) | `src/components/home/ClosingCTA.astro` | "Start with a free Org Diagnostic.", one line of copy, "Request your diagnostic" button to `/health-check#diagnostic` (carries the Build your stack selection), "Book a 30-minute call" (Calendly). The form itself lives on `/health-check`. |
+| 12 | Footer (navy) | `src/components/Footer.astro` | Shared by every page. |
 
 Systems, categories and connection routes for sections 2 and 6 live in `src/data/integrations.ts` (routes pending Derek's confirmation). Geometry is in `src/lib/nucleus.ts`.
 

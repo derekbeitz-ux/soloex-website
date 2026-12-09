@@ -51,7 +51,7 @@ const stack = DEFAULT_STACK;
         <div class="sx-empty" data-empty hidden={stack.length > 0}>Tap a system on the left to add it to your map.</div>
       </div>
       <p class="sx-line" data-line>{stackLine(stack)}</p>
-      <a href="#diagnostic" class="fx-btn fx-btn-light sx-cta">Send me my integration plan</a>
+      <a href="/health-check#diagnostic" class="fx-btn fx-btn-light sx-cta">Send me my integration plan</a>
     </div>
   </div>
 </section>
@@ -207,6 +207,19 @@ const stack = DEFAULT_STACK;
       empty.hidden = stack.length > 0;
       mapBox.toggleAttribute('data-many', stack.length > 9);
       window.dispatchEvent(new CustomEvent('soloex:stack', { detail: [...stack] }));
+      carryStack();
+    };
+
+    // Once the visitor has picked systems, every link to /health-check on
+    // this page carries the selection (?stack=A,B,C) so the form there can
+    // show it. The preselected demo stack is not carried until they change it.
+    const carryStack = () => {
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="/health-check"]').forEach((a) => {
+        const url = new URL(a.getAttribute('href')!, location.origin);
+        if (stack.length) url.searchParams.set('stack', stack.join(','));
+        else url.searchParams.delete('stack');
+        a.setAttribute('href', url.pathname + url.search + url.hash);
+      });
     };
 
     // Functional updates: always derive the next stack from the current one,

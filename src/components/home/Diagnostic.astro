@@ -1,24 +1,40 @@
 ---
 import { Image } from 'astro:assets';
 import mark from '../../assets/brand/soloex-mark.png';
-import { DEFAULT_STACK } from '../../data/integrations';
+import { DEFAULT_STACK, STACK_GROUPS } from '../../data/integrations';
 
 // Same Web3Forms endpoint + key as /contact.
 const WEB3FORMS_ACCESS_KEY = '2ba36613-31a0-4e13-9bcd-7f15de4edba2';
 const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
-const stack = DEFAULT_STACK.join(', ');
+interface Props {
+  /** Show the "Your stack" box and send the stack field (homepage only). */
+  withStack?: boolean;
+  /** Which page the request came from; sent with the form. */
+  source?: string;
+  /** Read the stack from ?stack= (set by Build your stack on the homepage) and show the box only if there is one. */
+  stackFromUrl?: boolean;
+  /** Put an "or book a 30-minute call" link under the submit button. */
+  inlineCall?: boolean;
+}
+const { withStack = true, source = 'Homepage', stackFromUrl = false, inlineCall = false } = Astro.props;
+const showStack = withStack || stackFromUrl;
+const stack = withStack ? DEFAULT_STACK.join(', ') : '';
+// Only names from our own list are accepted from the URL.
+const allowed = stackFromUrl ? JSON.stringify(STACK_GROUPS.flatMap(([, list]) => list)) : undefined;
 ---
 
 <section id="diagnostic" class="fx-navy diag-band">
   <div class="fx-wrap diag">
     <div class="diag-copy">
       <Image src={mark} alt="" width={144} height={144} class="diag-mark" loading="lazy" />
-      <h2 class="fx-h1 diag-h2">Start with a free<br /><em>Org Diagnostic.</em></h2>
-      <p class="diag-p">We review your Salesforce or HubSpot environment and send back a branded report: what's broken, what it's costing you, and the hours and dates to fix it. Yours to keep, whether you hire us or not.</p>
-      <div class="diag-call">
-        <span>Rather talk it through first?</span>
-        <a href={CALENDLY_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-ghost diag-call-btn">Book a 30-minute call</a>
-      </div>
+      <slot name="heading"><h2 class="fx-h1 diag-h2">Start with a free<br /><em>Org Diagnostic.</em></h2></slot>
+      <slot name="intro"><p class="diag-p">We review your Salesforce or HubSpot environment and send back a branded report: what's broken, what it's costing you, and the hours and dates to fix it. Yours to keep, whether you hire us or not.</p></slot>
+      <slot name="aside">
+        <div class="diag-call">
+          <span>Rather talk it through first?</span>
+          <a href={CALENDLY_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-ghost diag-call-btn">Book a 30-minute call</a>
+        </div>
+      </slot>
     </div>
 
     <div class="diag-card" id="diag-card">
@@ -27,12 +43,15 @@ const stack = DEFAULT_STACK.join(', ');
         <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
         <input type="hidden" name="subject" value="New Soloex Org Diagnostic request" />
         <input type="hidden" name="from_name" value="Soloex.io Org Diagnostic form" />
-        <input type="hidden" name="stack" id="diag-stack-field" value={stack} />
+        <input type="hidden" name="source" value={source} />
+        {showStack && <input type="hidden" name="stack" id="diag-stack-field" value={stack} />}
         <input type="checkbox" name="botcheck" class="diag-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-        <div class="diag-stack" id="diag-stack" hidden={stack.length === 0}>
-          <span class="diag-stack-k">Your stack:</span> <span id="diag-stack-list">{stack}</span>
-        </div>
+        {showStack && (
+          <div class="diag-stack" id="diag-stack" hidden={stack.length === 0} data-allowed={allowed}>
+            <span class="diag-stack-k">Your stack:</span> <span id="diag-stack-list">{stack}</span>
+          </div>
+        )}
 
         <label class="diag-label">Name<input type="text" name="name" required autocomplete="name" /></label>
         <label class="diag-label">Work email<input type="email" name="email" required autocomplete="email" /></label>
@@ -45,6 +64,7 @@ const stack = DEFAULT_STACK.join(', ');
         </label>
         <label class="diag-label">What should we know?<textarea name="message" rows="3"></textarea></label>
         <button type="submit" class="fx-btn fx-btn-dark diag-submit" id="diag-submit">Request my diagnostic</button>
+        {inlineCall && <p class="diag-or">or <a href={CALENDLY_URL} target="_blank" rel="noopener">book a 30-minute call</a></p>}
         <p class="diag-status" id="diag-status" role="status" aria-live="polite"></p>
         <p class="diag-note">Derek reads every request personally.</p>
         <p class="diag-privacy">By submitting, you agree to our <a href="/privacy">privacy policy</a>.</p>
@@ -65,9 +85,9 @@ const stack = DEFAULT_STACK.join(', ');
 <style>
   .diag { padding-top: 130px; padding-bottom: 130px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
   .diag-copy { flex: 1 1 460px; min-width: 0; }
+  .diag-copy :global(.diag-h2) { font-size: clamp(48px, 5.6vw, 86px); }
+  .diag-copy :global(.diag-p) { font-size: 18px; line-height: 1.7; color: var(--fx-muted-navy); margin: 30px 0 0; max-width: 500px; font-weight: 300; }
   .diag-copy :global(.diag-mark) { width: 72px; height: 72px; display: block; margin-bottom: 36px; }
-  .diag-h2 { font-size: clamp(48px, 5.6vw, 86px); }
-  .diag-p { font-size: 18px; line-height: 1.7; color: var(--fx-muted-navy); margin: 30px 0 0; max-width: 500px; font-weight: 300; }
   .diag-call { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; font-size: 15px; color: var(--fx-muted-navy); }
   .diag-call-btn { padding: 13px 22px; font-size: 14px; }
 
@@ -118,6 +138,8 @@ const stack = DEFAULT_STACK.join(', ');
   .diag-status:empty { display: none; }
   .diag-status { font-size: 14px; color: var(--fx-body); }
   .diag-status.is-error { color: #B42318; background: rgba(180, 35, 24, 0.06); border: 1px solid rgba(180, 35, 24, 0.2); padding: 10px 12px; border-radius: 10px; }
+  .diag-or { font-size: 14px; color: var(--fx-body); text-align: center; margin-top: -6px; }
+  .diag-or a { color: var(--fx-blue); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
   .diag-note { font-size: 13px; color: var(--fx-label); text-align: center; }
   .diag-note a { color: var(--fx-blue); font-weight: 500; }
   .diag-privacy { font-size: 12px; color: var(--fx-label); text-align: center; margin-top: -10px; }
@@ -136,7 +158,7 @@ const stack = DEFAULT_STACK.join(', ');
   @media (max-width: 640px) {
     .diag { padding-top: 90px; padding-bottom: 90px; gap: 48px; }
     .diag-card { padding: 28px 22px; flex-basis: 100%; }
-    .diag-p { font-size: 17px; }
+    .diag-copy :global(.diag-p) { font-size: 17px; }
   }
 </style>
 
@@ -149,13 +171,21 @@ const stack = DEFAULT_STACK.join(', ');
   const stackList = document.getElementById('diag-stack-list');
   const stackField = document.getElementById('diag-stack-field') as HTMLInputElement | null;
 
-  window.addEventListener('soloex:stack', (e) => {
-    const stack = (e as CustomEvent<string[]>).detail;
+  const showStack = (stack: string[]) => {
     const text = stack.join(', ');
     if (stackField) stackField.value = text;
     if (stackList) stackList.textContent = text;
     if (stackBox) stackBox.hidden = stack.length === 0;
-  });
+  };
+  window.addEventListener('soloex:stack', (e) => showStack((e as CustomEvent<string[]>).detail));
+
+  // /health-check: pick up the selection carried from Build your stack.
+  if (stackBox?.dataset.allowed) {
+    const allowed: string[] = JSON.parse(stackBox.dataset.allowed);
+    const raw = new URLSearchParams(location.search).get('stack') || '';
+    const picked = [...new Set(raw.split(',').map((s) => s.trim()))].filter((s) => allowed.includes(s));
+    showStack(picked);
+  }
 
   if (form && status && submitBtn && success) {
     form.addEventListener('submit', async (e) => {
@@ -163,7 +193,7 @@ const stack = DEFAULT_STACK.join(', ');
       const data = new FormData(form);
       const who = (data.get('name') || '').toString().trim() || 'a visitor';
       data.set('subject', `New Soloex Org Diagnostic request from ${who}`);
-      if (!data.get('stack')) data.set('stack', '(none selected)');
+      if (stackField && !data.get('stack')) data.set('stack', '(none selected)');
 
       status.className = 'diag-status';
       status.textContent = 'Sending...';

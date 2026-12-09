@@ -1,0 +1,434 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Diagnostic from '../components/home/Diagnostic.astro';
+import { TESTIMONIALS } from '../data/testimonials';
+
+const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
+const review = TESTIMONIALS.find((t) => t.initials === 'J.M.')!;
+
+const title = 'Free Org Diagnostic - a Salesforce and HubSpot health check | Soloex.io';
+const description =
+  'A written health check of your Salesforce or HubSpot org. Free, read-only, with a report in 5 business days and a 30-minute walkthrough of the findings.';
+
+const fits = [
+  {
+    h: 'You inherited an org nobody documented',
+    b: "The admin who built it has moved on. Fields, flows and permissions keep piling up, and nobody is sure what's safe to touch.",
+  },
+  {
+    h: "Reports don't match what sales says",
+    b: 'Pipeline looks one way on the dashboard and another in the Monday meeting. Somewhere between the two, the data stopped being trusted.',
+  },
+  {
+    h: "You're about to migrate or merge orgs",
+    b: "Before anything moves, you need to know what's in there: what's used, what's broken and what can be left behind.",
+  },
+];
+
+const steps = [
+  { k: 'Today', h: 'Request it', b: "Tell us which platform you run and what's bothering you. It takes two minutes." },
+  {
+    k: 'Day one',
+    h: 'We get read-only access',
+    b: "You create a read-only user for us. We look, we don't touch. Nothing in your org is edited, deleted or deployed.",
+  },
+  {
+    k: 'Within 5 business days',
+    h: 'Your written report',
+    b: 'A branded, written report: what we found, why it matters and what it would take to fix.',
+  },
+  {
+    k: 'After delivery',
+    h: 'A 30-minute walkthrough',
+    b: "We take you through the findings and answer every question. The report is yours to keep, whether you hire us or not.",
+  },
+];
+
+const coverage = [
+  {
+    platform: 'Salesforce',
+    items: [
+      ['Automation and flow map', 'Every flow, workflow rule and trigger, what fires it and where they overlap.'],
+      ['Data model and field usage', 'Objects, relationships and how many of your fields are actually filled in.'],
+      ['Duplicates and data quality', 'Duplicate accounts, contacts and leads, and records with missing or conflicting values.'],
+      ['Users, profiles and permissions', 'Who can see and edit what, and which licenses are paid for but unused.'],
+      ['Integrations and sync errors', "Connected apps, sync jobs and the errors they've been quietly logging."],
+      ['Reports and dashboards', 'Which ones are used, which are stale and which disagree with each other.'],
+    ],
+  },
+  {
+    platform: 'HubSpot',
+    items: [
+      ['Automation and workflow map', 'Workflows, sequences and enrollment triggers, and where they collide.'],
+      ['Data model and property usage', 'Objects, associations and properties, including the ones nobody fills in.'],
+      ['Duplicates and data quality', 'Duplicate contacts and companies, and records missing owners or lifecycle stages.'],
+      ['Users, teams and permissions', 'Seats, teams and permission sets, and who has more access than they need.'],
+      ['Integrations and sync errors', 'Connected apps and sync health, including the Salesforce connector if you run both.'],
+      ['Reports and dashboards', 'What is driving decisions, and whether the numbers behind it hold up.'],
+    ],
+  },
+];
+
+const stats = [
+  { v: '100+', k: 'Salesforce and HubSpot implementations' },
+  { v: '5.0', k: 'Client rating on Upwork' },
+  { v: '2', k: 'Platforms, Salesforce and HubSpot, one senior team' },
+];
+
+const compare = [
+  ['Goal', "Find out what's wrong and what it would take to fix", 'Fix it, test it and hand it back to your team'],
+  ['Time', '5 business days', 'Scoped to the hour, with a date on every line'],
+  ['Output', 'Written report and a 30-minute walkthrough', 'The fixes, built in a sandbox, released and documented'],
+  ['Price', 'Free', 'Quoted per project'],
+];
+
+const faqs = [
+  {
+    q: 'Is it really free?',
+    a: "Yes. No card, no contract and no catch. The diagnostic is how we show you the way we work. Some turn into projects and some don't, and both are fine with us.",
+  },
+  {
+    q: 'Do you need admin access?',
+    a: 'No. We ask for a read-only user and send you the exact permissions to give it. You can deactivate it the day the report arrives.',
+  },
+  {
+    q: 'Will you change anything?',
+    a: "No. We read, we don't write. Nothing in your org is edited, deleted or deployed during the diagnostic.",
+  },
+  {
+    q: 'Do we have to hire you to fix it?',
+    a: 'No. The report is yours. Hand it to your own admin, another partner or us. The fix list is written so anyone qualified can work from it.',
+  },
+  {
+    q: 'Is our org too small?',
+    a: "Rarely. A smaller org gets a shorter report. If we find nothing worth fixing, we'll tell you that too.",
+  },
+  {
+    q: 'HubSpot too, or just Salesforce?',
+    a: 'Both, and orgs that run both side by side. If Salesforce and HubSpot are syncing, we check the connector and where the two disagree.',
+  },
+];
+---
+
+<Layout title={title} description={description} active="health-check" theme="flagship">
+  <div slot="hero" class="fx-wrap fx-page-hero hc-hero">
+    <p class="fx-eyebrow">Salesforce and HubSpot health check</p>
+    <h1 class="fx-h1">The free <em>Org Diagnostic.</em></h1>
+    <p class="fx-page-lede">A written health check of your Salesforce or HubSpot org. Free, read-only, with the report in your inbox within 5 business days.</p>
+    <div class="hc-hero-ctas">
+      <a href="#diagnostic" class="fx-btn fx-btn-light">Request your diagnostic</a>
+      <a href={CALENDLY_URL} target="_blank" rel="noopener" class="hc-call">or book a 30-minute call</a>
+    </div>
+  </div>
+
+  <!-- Who it's for: three cards -->
+  <section class="fx-section" aria-labelledby="fit-h">
+    <div class="fx-wrap">
+      <p class="fx-eyebrow">Who it's for</p>
+      <h2 class="fx-h2 hc-h2" id="fit-h">For orgs that <em>stopped making sense.</em></h2>
+      <ul class="fit-grid">
+        {fits.map((f) => (
+          <li class="fit-card">
+            <h3 class="fit-h">{f.h}</h3>
+            <p class="fit-b">{f.b}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works: navy band, four panes divided by hairlines -->
+  <section class="fx-navy steps-band" aria-labelledby="steps-h">
+    <div class="fx-wrap steps-inner">
+      <div class="steps-head">
+        <p class="fx-eyebrow">How it works</p>
+        <h2 class="fx-h2" id="steps-h">Four steps. <em>Nothing in your org changes.</em></h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <p class="step-k"><span class="step-i">Step {i + 1}</span><span aria-hidden="true"> · </span>{s.k}</p>
+            <h3 class="step-h">{s.h}</h3>
+            <p class="step-b">{s.b}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- What the report covers: two columns -->
+  <section class="fx-section" aria-labelledby="cover-h">
+    <div class="fx-wrap">
+      <div class="fx-head-row cover-head">
+        <div>
+          <p class="fx-eyebrow">What the report covers</p>
+          <h2 class="fx-h2" id="cover-h">Every corner of the org, <em>in plain English.</em></h2>
+        </div>
+        <p class="fx-lede">The same depth on either platform. If you run both, you get both.</p>
+      </div>
+      <div class="cover-cols">
+        {coverage.map((c) => (
+          <div class="cover-col">
+            <h3 class="cover-platform">{c.platform}</h3>
+            <dl class="cover-list">
+              {c.items.map(([t, d]) => (
+                <div class="cover-item">
+                  <dt>{t}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <div class="cover-fix">
+        <h3 class="cover-fix-h">Prioritized fix list with hour estimates and dates</h3>
+        <p>Every finding ranked by impact, with an hour estimate and a target date. Work from it with us, with your own admin or with anyone else.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof: review + three stats -->
+  <section class="fx-section fx-band-white" aria-labelledby="proof-h">
+    <div class="fx-wrap proof">
+      <h2 class="sr-only" id="proof-h">What clients say</h2>
+      <figure class="proof-quote">
+        <div class="proof-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>"{review.quote}"</p></blockquote>
+        <figcaption>{review.initials} · {review.role} · Verified on Upwork</figcaption>
+      </figure>
+      <ul class="proof-stats">
+        {stats.map((s) => (
+          <li>
+            <span class="proof-v">{s.v}</span>
+            <span class="proof-k">{s.k}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Diagnostic vs. full engagement -->
+  <section class="fx-section" aria-labelledby="cmp-h">
+    <div class="fx-wrap">
+      <p class="fx-eyebrow">Diagnostic or full engagement</p>
+      <h2 class="fx-h2 hc-h2" id="cmp-h">Start small. <em>Decide later.</em></h2>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption class="sr-only">Free Org Diagnostic compared with full remediation</caption>
+          <colgroup><col class="cmp-c1" /><col class="cmp-c2" /><col class="cmp-c3" /></colgroup>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="cmp-free">Free Org Diagnostic</th>
+              <th scope="col">Full remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.map(([row, a, b]) => (
+              <tr>
+                <th scope="row">{row}</th>
+                <td class="cmp-free">{a}</td>
+                <td>{b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="fx-section fx-band-white" aria-labelledby="faq-h">
+    <div class="fx-wrap faq-wrap">
+      <div>
+        <p class="fx-eyebrow">FAQ</p>
+        <h2 class="fx-h2" id="faq-h">Questions we <em>hear first.</em></h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>
+              <span>{f.q}</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Diagnostic withStack={false} stackFromUrl inlineCall source="Health check page">
+    <h2 slot="heading" class="fx-h1 diag-h2">Request your<br /><em>diagnostic.</em></h2>
+    <p slot="intro" class="diag-p">Tell us which platform you run and what's bothering you. We'll reply within one business day to set up read-only access, and the report follows within 5 business days.</p>
+    <p slot="aside" class="hc-closing">Nothing changes in your org. Nothing to pay.</p>
+  </Diagnostic>
+</Layout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .hc-h2 { margin-bottom: 48px; }
+
+  /* Hero */
+  .hc-hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 40px; }
+  .hc-call { color: var(--fx-light); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+  .hc-call:hover { color: #FFFFFF; }
+
+  /* Who it's for */
+  .fit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .fit-card {
+    background: #FFFFFF;
+    border: 1px solid var(--fx-rule);
+    border-radius: 20px;
+    padding: 32px 30px 34px;
+    border-top: 3px solid var(--fx-mid);
+  }
+  .fit-h { font-family: var(--fx-display); font-size: 25px; font-weight: 400; line-height: 1.2; color: var(--fx-navy); letter-spacing: -0.01em; }
+  .fit-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-body); margin: 14px 0 0; }
+
+  /* How it works */
+  .steps-inner { padding-top: 110px; padding-bottom: 110px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(168, 212, 250, 0.18); border-left: 1px solid rgba(168, 212, 250, 0.18); }
+  .step { padding: 32px 30px 36px; border-right: 1px solid rgba(168, 212, 250, 0.18); border-bottom: 1px solid rgba(168, 212, 250, 0.18); }
+  .step-k { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fx-muted-navy); margin: 0 0 18px; }
+  .step-i { color: var(--fx-glow); font-weight: 600; }
+  .step-h { font-family: var(--fx-display); font-size: 26px; font-weight: 400; color: #FFFFFF; line-height: 1.2; letter-spacing: 0; }
+  .step-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-muted-navy); margin: 12px 0 0; }
+
+  /* Coverage */
+  .cover-head { margin-bottom: 52px; }
+  .cover-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .cover-col { background: #FFFFFF; border: 1px solid var(--fx-rule); border-radius: 20px; padding: 30px 32px 10px; }
+  .cover-platform {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--fx-blue);
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--fx-rule);
+  }
+  .cover-item { padding: 18px 0 20px; border-bottom: 1px solid var(--fx-rule); }
+  .cover-item:last-child { border-bottom: 0; }
+  .cover-item dt { font-weight: 600; font-size: 16px; color: var(--fx-navy); }
+  .cover-item dd { margin: 5px 0 0; font-size: 15px; line-height: 1.6; color: var(--fx-body); }
+  .cover-fix {
+    margin-top: 28px;
+    background: var(--fx-navy);
+    color: var(--fx-text-on-navy);
+    border-radius: 20px;
+    padding: 30px 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 12px 48px;
+    align-items: baseline;
+  }
+  .cover-fix-h { font-family: var(--fx-display); font-size: 26px; font-weight: 400; line-height: 1.2; color: #FFFFFF; }
+  .cover-fix p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--fx-muted-navy); }
+
+  /* Proof */
+  .proof { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .proof-stars { color: var(--fx-mid); letter-spacing: 0.15em; font-size: 15px; }
+  .proof-quote blockquote p {
+    font-family: var(--fx-display);
+    font-weight: 300;
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.35;
+    color: var(--fx-navy);
+    margin: 18px 0 0;
+  }
+  .proof-quote figcaption { margin-top: 22px; font-size: 14px; color: var(--fx-label); }
+  .proof-stats li { display: flex; align-items: baseline; gap: 22px; padding: 22px 0; border-top: 1px solid var(--fx-rule); }
+  .proof-stats li:last-child { border-bottom: 1px solid var(--fx-rule); }
+  .proof-v { font-family: var(--fx-display); font-weight: 200; font-size: 56px; line-height: 1; color: var(--fx-navy); min-width: 112px; letter-spacing: -0.03em; }
+  .proof-k { font-size: 15px; line-height: 1.5; color: var(--fx-body); }
+
+  /* Comparison */
+  .cmp-wrap { overflow-x: auto; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 16px; table-layout: fixed; }
+  .cmp-c1 { width: 18%; }
+  .cmp-c2, .cmp-c3 { width: 41%; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 20px 24px; border-bottom: 1px solid var(--fx-border); line-height: 1.55; }
+  .cmp thead th { font-family: var(--fx-display); font-weight: 400; font-size: 24px; color: var(--fx-navy); padding-top: 26px; border-bottom-color: var(--fx-navy); }
+  .cmp tbody th { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); font-weight: 600; padding-top: 24px; }
+  .cmp td { color: var(--fx-ink); }
+  .cmp .cmp-free { background: #FFFFFF; }
+  .cmp thead .cmp-free { border-radius: 16px 16px 0 0; }
+  .cmp tbody tr:last-child .cmp-free { border-radius: 0 0 16px 16px; font-weight: 600; color: var(--fx-blue); }
+  .cmp tbody tr:last-child td, .cmp tbody tr:last-child th { border-bottom: 0; }
+
+  /* FAQ */
+  .faq-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+  .faq { border-top: 1px solid var(--fx-border); }
+  .faq-item { border-bottom: 1px solid var(--fx-border); }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    font-family: var(--fx-display);
+    font-size: 22px;
+    color: var(--fx-navy);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:focus-visible { outline: 2px solid var(--fx-blue); outline-offset: 4px; border-radius: 4px; }
+  .faq-icon { position: relative; flex: none; width: 14px; height: 14px; }
+  .faq-icon::before, .faq-icon::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 14px; height: 1.5px;
+    background: var(--fx-blue);
+    transition: transform 0.25s;
+  }
+  .faq-icon::after { transform: rotate(90deg); }
+  .faq-item[open] .faq-icon::after { transform: rotate(0deg); }
+  .faq-item p { margin: 0; padding: 0 40px 24px 0; font-size: 16px; line-height: 1.7; color: var(--fx-body); }
+
+  @media (max-width: 960px) {
+    .steps-inner, .faq-wrap, .proof { grid-template-columns: 1fr; gap: 40px; }
+    .cover-cols { grid-template-columns: 1fr; }
+    .cover-fix { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hc-h2 { margin-bottom: 32px; }
+    .hc-hero-ctas .fx-btn { width: 100%; }
+    .hc-hero-ctas { gap: 16px; justify-content: center; }
+    .steps-inner { padding-top: 80px; padding-bottom: 80px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { padding: 26px 22px 28px; }
+    .cover-col { padding: 24px 22px 6px; }
+    .cover-fix { padding: 26px 22px; }
+    .proof-v { font-size: 46px; min-width: 92px; }
+    .cmp { font-size: 14.5px; }
+    .cmp th, .cmp td { padding: 16px 10px; }
+    .cmp-c1 { width: 22%; }
+    .cmp-c2, .cmp-c3 { width: 39%; }
+    .cmp thead th { font-size: 18px; }
+    .cmp tbody th { letter-spacing: 0.12em; font-size: 11px; }
+    .faq-item summary { font-size: 19px; }
+    .faq-item p { padding-right: 8px; }
+  }
+  :global(.hc-closing) {
+    margin-top: 36px;
+    font-family: var(--fx-display);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--fx-light);
+  }
+</style>

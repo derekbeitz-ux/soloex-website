@@ -1,0 +1,145 @@
+---
+/**
+ * 30-second film in a modal dialog. Opened by any link with [data-film-open]
+ * (the hero's "Watch in 30 seconds"). The link points at the mp4 itself, so
+ * without JavaScript it still plays the film.
+ *
+ * Native <dialog> + showModal(): focus moves into the dialog and is trapped,
+ * the page behind is inert, and Esc closes it. Clicking the dimmed backdrop
+ * or the X also closes it. Closing pauses and rewinds the video, and focus
+ * returns to the link that opened it.
+ */
+const SRC = '/media/how-it-works-30s.mp4';
+const POSTER = '/media/how-it-works-poster.webp';
+---
+
+<dialog class="film-dlg" aria-label="How Soloex works, a 30-second film" data-film>
+  <div class="film-box">
+    <button type="button" class="film-close" aria-label="Close video" data-film-close>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"></path>
+      </svg>
+    </button>
+    <video
+      class="film-video"
+      data-src={SRC}
+      poster={POSTER}
+      controls
+      muted
+      playsinline
+      preload="none"
+      width="1920"
+      height="1080"
+    ></video>
+  </div>
+</dialog>
+
+<style>
+  .film-dlg {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+  .film-dlg[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .film-dlg::backdrop {
+    background: rgba(5, 26, 43, 0.86);
+    backdrop-filter: blur(4px);
+  }
+  .film-box {
+    position: relative;
+    /* 16:9, as large as fits with room for the close button above. */
+    width: min(92vw, 1200px, calc((100svh - 140px) * 16 / 9));
+  }
+  .film-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    background: #000000;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
+  }
+  .film-close {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 14px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(168, 212, 250, 0.35);
+    background: rgba(5, 26, 43, 0.6);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .film-close:hover { border-color: var(--fx-light); background: rgba(12, 42, 68, 0.9); }
+  .film-close:focus-visible { outline: 2px solid var(--fx-glow); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .film-dlg[open] .film-box { animation: film-in 0.25s ease-out; }
+    @keyframes film-in {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (max-width: 640px) {
+    .film-video { border-radius: 10px; }
+  }
+
+  :global(html:has(dialog.film-dlg[open])) { overflow: hidden; }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-film]');
+  const video = dlg?.querySelector<HTMLVideoElement>('video');
+
+  if (dlg && video && typeof dlg.showModal === 'function') {
+    let opener: HTMLElement | null = null;
+
+    const open = (from: HTMLElement) => {
+      opener = from;
+      if (!video.getAttribute('src')) video.src = video.dataset.src!;
+      dlg.showModal();
+      dlg.querySelector<HTMLButtonElement>('[data-film-close]')?.focus();
+      video.muted = true;
+      video.currentTime = 0;
+      video.play().catch(() => {
+        /* Autoplay refused: the controls are showing, so the viewer can press play. */
+      });
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-film-open]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        open(el);
+      }),
+    );
+
+    dlg.querySelector('[data-film-close]')?.addEventListener('click', () => dlg.close());
+
+    // The dialog fills the screen; a click that lands on it (not on the video
+    // box) is a click on the dimmed area outside the film.
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+
+    // Esc fires 'cancel' then 'close'; X and backdrop call close(). All end here.
+    dlg.addEventListener('close', () => {
+      video.pause();
+      video.currentTime = 0;
+      opener?.focus();
+    });
+  }
+</script>

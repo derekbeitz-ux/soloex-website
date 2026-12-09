@@ -46,6 +46,7 @@ This file tracks what shipped at launch and what's queued for after. The post-la
 
 ### Flagship homepage rebuild (branch `homepage-flagship`, December 2026)
 
+- [ ] **2027-01-08: remove the footer notice** "Privacy policy updated December 9, 2026" (`src/components/Footer.astro`, class `fx-footer-notice`). The privacy policy promises material changes are flagged for at least 30 days.
 - [ ] **Confirm the connection routes** in `src/data/integrations.ts` (`ROUTES`). Every route shows on the "Your integration map" panel.
 - [ ] **Approved client logos.** Drop files in `src/assets/logos/`, add `{ src, alt }` entries in `src/components/home/Testimonials.astro`, flip `SHOW_LOGOS` to `true`.
 - [ ] **Review the restyled About page.** Story, family photo and alt text carried over word for word; confirm it reads right in the new design.
@@ -99,7 +100,7 @@ These unblock either revenue, credibility, or basic ops hygiene. Worth knocking 
 Listed here so future-Derek (or future-Claude) doesn't treat them as oversights:
 
 - **Dark mode.** Brand is light-theme by design (creative brief §3.1).
-- **Cookie banner.** Cloudflare Web Analytics is cookieless; no other trackers. Not legally required.
+- **Cookie banner.** Added 2026-12-09 (`src/components/CookieConsent.astro`): Account Engagement loads only after Accept; the choice is kept in localStorage. Cloudflare Web Analytics is cookieless and loads regardless.
 - **Blog / CMS.** Astro can gain a content collection later if blogging becomes strategic. Not at launch.
 - **Newsletter signup in footer.** Deferred per creative brief §11.2 until there's actually a newsletter to sign up for.
 - **Instagram, Twitter/X, YouTube icons.** No active accounts yet. Add when there's a reason to.

@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const lastUpdated = 'April 23, 2026';
+const lastUpdated = 'December 9, 2026';
 
 const pageDesc = 'Soloex.io privacy policy. What we collect, how we use it, your choices, and how to get in touch.';
 ---
@@ -28,8 +28,9 @@ const pageDesc = 'Soloex.io privacy policy. What we collect, how we use it, your
       <h3>Contact form and email</h3>
       <p>When you fill out our contact form or email us directly, we collect the information you choose to provide - typically your name, email address, company name (if given), and the content of your message. This is voluntary and entirely up to you.</p>
 
-      <h3>Website analytics</h3>
-      <p>We use Cloudflare Web Analytics to understand how our website is used. Cloudflare Web Analytics is cookieless and privacy-first - it does not use client-side state, does not track visitors across sites, and does not fingerprint devices. It collects aggregated metrics such as page views, referrers, and country-level location. No cookies are set on your device for analytics, and no personal information is collected.</p>
+      <h3>Website analytics and visit tracking</h3>
+      <p>We use Cloudflare Web Analytics to understand how our website is used. Cloudflare Web Analytics is cookieless and privacy-first - it does not use client-side state, does not track visitors across sites, and does not fingerprint devices. It collects aggregated metrics such as page views, referrers, and country-level location. Cloudflare Web Analytics sets no cookies on your device and collects no personal information.</p>
+      <p>We also use Salesforce Marketing Cloud Account Engagement (formerly called Pardot) to see how visitors use our site. Its tracking script loads from go.soloex.io, a web address of ours that points to Salesforce. The script sets cookies in your browser that give it a random visitor ID, then records which of our pages that browser views, when, and the page it came from. On its own, this ID does not tell us who you are. If you later become a contact in our Account Engagement account, for example by clicking a tracked link in an email we send you, your earlier visits from the same browser can be linked to your contact record.</p>
 
       <h2>How we use your information</h2>
       <p>We use the information you provide to:</p>
@@ -37,7 +38,7 @@ const pageDesc = 'Soloex.io privacy policy. What we collect, how we use it, your
         <li>Reply to your inquiry and continue the conversation you started</li>
         <li>Schedule and prepare for a discovery call</li>
         <li>Send you occasional follow-up emails related to the inquiry you made</li>
-        <li>Improve how our website communicates with visitors (aggregated analytics only)</li>
+        <li>Improve how our website communicates with visitors (using the analytics and visit tracking described above)</li>
       </ul>
 
       <h2>Marketing and follow-up emails</h2>
@@ -45,13 +46,19 @@ const pageDesc = 'Soloex.io privacy policy. What we collect, how we use it, your
       <p>Every follow-up email from us will include a way to opt out. At any time, you can reply to any email from us with "unsubscribe" or "stop" and we will not reach out again. You can also email <a href="mailto:operations@soloex.io">operations@soloex.io</a> to be removed from any list we maintain.</p>
 
       <h2>Cookies</h2>
-      <p>Our site does not set cookies for tracking or advertising. Cloudflare Web Analytics is cookieless. If our hosting provider sets a security-related cookie (for example, to protect against abuse), it is used only for that purpose and is not shared with us or third parties.</p>
+      <p>Our site uses two kinds of cookies:</p>
+      <ul>
+        <li><strong>Visit tracking cookies</strong> - set by the Account Engagement script described above, including a visitor ID cookie whose name starts with "visitor_id". They let us recognize your browser when it comes back to our site and see which pages it views. We do not use them for advertising.</li>
+        <li><strong>Security cookies</strong> - if our hosting provider sets a security-related cookie (for example, to protect against abuse), it is used only for that purpose and is not shared with us or third parties.</li>
+      </ul>
+      <p>Visit tracking only runs if you choose "Accept" in the cookie banner at the bottom of our site. Cloudflare Web Analytics is cookieless. You can block or delete cookies in your browser settings at any time. Blocking cookies from go.soloex.io stops the visit tracking and does not affect how the site works.</p>
 
       <h2>How we share your information</h2>
       <p>We do not sell your personal information. We do not share it with advertisers. We use a small number of service providers to run the business - for example, our email provider and our form-handling service - and your information passes through them only for the purpose of delivering your message to us.</p>
       <p>Services we currently use include:</p>
       <ul>
         <li><strong>Cloudflare</strong> - hosting and analytics</li>
+        <li><strong>Salesforce (Marketing Cloud Account Engagement)</strong> - website visit tracking</li>
         <li><strong>Web3Forms</strong> - contact form delivery</li>
         <li><strong>Google Workspace</strong> - email hosting</li>
         <li><strong>Calendly</strong> - scheduling discovery calls</li>
