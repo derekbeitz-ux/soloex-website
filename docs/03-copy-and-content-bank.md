@@ -411,3 +411,18 @@ When writing new copy, match the tone of these samples:
 
 **Sage + bold hybrid (homepage voice):**
 > *Your CRM is probably broken for one of three reasons: someone built it wrong, you outgrew it, or your stack is fighting itself. Whichever it is — we've fixed it before.*
+
+---
+
+## Pricing (added 2026-12-09)
+
+Source of truth for the numbers: `src/data/pricing.ts` (rendered on `/pricing`, `/health-check` and `/services`). Change prices there, then update this table.
+
+| Plan | Price | Subtext |
+|---|---|---|
+| Org Diagnostic | Free | Read-only. Nothing to pay. |
+| Project work (Fixed quote) | From $2,500 | Quoted per project. |
+| Ongoing support | $175/hour, $150/hour for nonprofits | - |
+
+Page hero: "Clear pricing. No guessing." / "You see the number before any work starts. Every scope is in writing, with hours and dates on every line."
+

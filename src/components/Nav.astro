@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import mark from '../assets/brand/soloex-mark.png';
 
 interface Props {
-  active?: 'services' | 'process' | 'about' | 'contact' | 'health-check' | null;
+  active?: 'services' | 'process' | 'about' | 'contact' | 'health-check' | 'pricing' | null;
   /** Render without its own navy background (when it sits inside a navy hero shell). */
   bare?: boolean;
 }
@@ -17,6 +17,7 @@ const navItems = [
   { name: 'Industries', href: '/#industries' },
   { name: 'Company', href: active === 'about' ? '/about' : '/#founders', current: active === 'about' },
   { name: 'Health Check', href: '/health-check', current: active === 'health-check' },
+  { name: 'Pricing', href: '/pricing', current: active === 'pricing' },
 ];
 ---
 
@@ -120,6 +121,10 @@ const navItems = [
   @media (min-width: 861px) and (max-width: 1100px) {
     .fx-nav-menu { gap: 22px; }
     .fx-nav-cta { padding: 12px 18px; }
+  }
+  @media (min-width: 861px) and (max-width: 1000px) {
+    .fx-nav-menu { gap: 14px; font-size: 13.5px; }
+    .fx-nav-cta { padding: 11px 14px; }
   }
   /* Short laptop screens: give the hero the height. */
   @media (min-width: 861px) and (max-height: 920px) {

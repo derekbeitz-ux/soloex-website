@@ -1,0 +1,36 @@
+---
+import PricingGrid from './PricingGrid.astro';
+
+interface Props {
+  /** Render as a page section with its own heading and a "See full pricing" link (used on /health-check and /services). */
+  section?: boolean;
+  /** Section background: page colour (default) or white band. */
+  band?: 'page' | 'white';
+}
+const { section = false, band = 'page' } = Astro.props;
+const headingId = 'pricing-h';
+---
+
+{section ? (
+  <section class:list={['fx-section', 'pr-section', { 'fx-band-white': band === 'white' }]} aria-labelledby={headingId}>
+    <div class="fx-wrap">
+      <div class="fx-head-row pr-head">
+        <div>
+          <p class="fx-eyebrow">Pricing</p>
+          <h2 class="fx-h2" id={headingId}>Clear pricing. <em>No guessing.</em></h2>
+        </div>
+        <a href="/pricing" class="pr-more">See full pricing <span aria-hidden="true">→</span></a>
+      </div>
+      <PricingGrid level={3} />
+    </div>
+  </section>
+) : (
+  <PricingGrid level={2} />
+)}
+
+<style>
+  .pr-head { margin-bottom: 48px; align-items: end; }
+  .pr-more { color: var(--fx-blue); font-weight: 500; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .pr-more:hover { color: var(--fx-navy); }
+  @media (max-width: 640px) { .pr-head { margin-bottom: 32px; } }
+</style>

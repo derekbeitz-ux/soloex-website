@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Diagnostic from '../components/home/Diagnostic.astro';
+import Faq from '../components/Faq.astro';
+import PricingCards from '../components/PricingCards.astro';
 import { TESTIMONIALS } from '../data/testimonials';
 
 const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
@@ -239,25 +241,12 @@ const faqs = [
   </section>
 
   <!-- FAQ -->
-  <section class="fx-section fx-band-white" aria-labelledby="faq-h">
-    <div class="fx-wrap faq-wrap">
-      <div>
-        <p class="fx-eyebrow">FAQ</p>
-        <h2 class="fx-h2" id="faq-h">Questions we <em>hear first.</em></h2>
-      </div>
-      <div class="faq">
-        {faqs.map((f) => (
-          <details class="faq-item">
-            <summary>
-              <span>{f.q}</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Faq items={faqs}>
+    <Fragment slot="heading">Questions we <em>hear first.</em></Fragment>
+  </Faq>
+
+  <!-- Pricing (shared with /pricing and /services) -->
+  <PricingCards section />
 
   <Diagnostic withStack={false} stackFromUrl inlineCall source="Health check page">
     <h2 slot="heading" class="fx-h1 diag-h2">Request your<br /><em>diagnostic.</em></h2>
@@ -368,39 +357,8 @@ const faqs = [
   .cmp tbody tr:last-child .cmp-free { border-radius: 0 0 16px 16px; font-weight: 600; color: var(--fx-blue); }
   .cmp tbody tr:last-child td, .cmp tbody tr:last-child th { border-bottom: 0; }
 
-  /* FAQ */
-  .faq-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
-  .faq { border-top: 1px solid var(--fx-border); }
-  .faq-item { border-bottom: 1px solid var(--fx-border); }
-  .faq-item summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 22px 0;
-    font-family: var(--fx-display);
-    font-size: 22px;
-    color: var(--fx-navy);
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary:focus-visible { outline: 2px solid var(--fx-blue); outline-offset: 4px; border-radius: 4px; }
-  .faq-icon { position: relative; flex: none; width: 14px; height: 14px; }
-  .faq-icon::before, .faq-icon::after {
-    content: '';
-    position: absolute;
-    left: 0; top: 6px;
-    width: 14px; height: 1.5px;
-    background: var(--fx-blue);
-    transition: transform 0.25s;
-  }
-  .faq-icon::after { transform: rotate(90deg); }
-  .faq-item[open] .faq-icon::after { transform: rotate(0deg); }
-  .faq-item p { margin: 0; padding: 0 40px 24px 0; font-size: 16px; line-height: 1.7; color: var(--fx-body); }
-
   @media (max-width: 960px) {
-    .steps-inner, .faq-wrap, .proof { grid-template-columns: 1fr; gap: 40px; }
+    .steps-inner, .proof { grid-template-columns: 1fr; gap: 40px; }
     .cover-cols { grid-template-columns: 1fr; }
     .cover-fix { grid-template-columns: 1fr; }
   }
@@ -420,8 +378,6 @@ const faqs = [
     .cmp-c2, .cmp-c3 { width: 39%; }
     .cmp thead th { font-size: 18px; }
     .cmp tbody th { letter-spacing: 0.12em; font-size: 11px; }
-    .faq-item summary { font-size: 19px; }
-    .faq-item p { padding-right: 8px; }
   }
   :global(.hc-closing) {
     margin-top: 36px;

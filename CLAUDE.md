@@ -8,7 +8,7 @@ Operating guide for AI coding assistants working in this repository. Read this e
 
 Soloex.io is a Salesforce and HubSpot consultancy for companies in CRM distress. Co-founders: Derek Beitz (technical lead) and Kristin Beitz (operations). Women-owned, WBENC certified. Mechanicsburg, PA.
 
-This repository is the marketing website. Eight pages: Home, Services, About, Process, Contact, Privacy, Terms, and Health Check (`/health-check`, the free Org Diagnostic). It is a public conversion surface; every change is reader-facing.
+This repository is the marketing website. Nine pages: Home, Services, About, Process, Contact, Privacy, Terms, Health Check (`/health-check`, the free Org Diagnostic) and Pricing (`/pricing`). It is a public conversion surface; every change is reader-facing.
 
 For the full brand brief, see `docs/01-creative-brief.md`. For homepage section structure, `docs/02-homepage-structure.md`. For the copy bank (reusable content, founder story, testimonials), `docs/03-copy-and-content-bank.md`. **Treat the docs directory as the source of truth for content.** When you change copy in a page, update the matching section in `/docs`.
 
@@ -160,6 +160,8 @@ Tracked in `TODO.md` at the project root. Keep that file current when you finish
 - The homepage no longer has a form: its closing band (`src/components/home/ClosingCTA.astro`, id `diagnostic`) links to `/health-check#diagnostic` (carrying the stack) and Calendly. `Diagnostic.astro` is used only on /health-check.
 - Footer shows "Privacy policy updated December 9, 2026" until 2027-01-08 (see TODO.md).
 - Privacy policy (2026-12-09) discloses the Account Engagement tracking script and its cookies alongside Cloudflare Web Analytics.
+- `/pricing` (added 2026-12-09): three plans (free Org Diagnostic, project work from $2,500 fixed quote, ongoing support $175/hour or $150/hour for nonprofits) plus a 4-question FAQ. Prices live only in `src/data/pricing.ts`; cards render through `src/components/PricingGrid.astro`, and `PricingCards.astro section` adds the same cards with a "See full pricing" link near the bottom of /health-check and /services. The FAQ accordion is shared (`src/components/Faq.astro`) by /health-check and /pricing. Labels such as "Fixed quote" are written in sentence case and uppercased in CSS only (no ALL CAPS in copy).
+- Nav has "Health Check" and "Pricing" tabs (each highlighted on its page, both in the phone menu); Pricing is also in the footer's Services column. Menu spacing tightens at 861-1100px and again at 861-1000px so it stays on one line.
 - Nav has a "Health Check" tab (`/health-check`), highlighted on that page and listed in the phone menu.
 - Hero badge says "HubSpot Certified". The hero has no caption under the chips and no credential strip (removed 2026-12-09). The 30-second film has no page section: "Watch in 30 seconds" opens it in a `<dialog>` popup (`src/components/home/FilmModal.astro`), muted autoplay, closes on X, Esc or backdrop click.
 - Flagship tokens are the `--fx-*` custom properties in `global.css`. Newsreader italics now self-hosted (`wght-italic.css`).
