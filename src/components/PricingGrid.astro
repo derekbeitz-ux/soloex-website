@@ -1,0 +1,103 @@
+---
+// The three pricing cards. Prices live in src/data/pricing.ts.
+import { PLANS } from '../data/pricing';
+interface Props { level?: 2 | 3; }
+const { level = 2 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
+---
+
+<ul class="pr-grid" role="list">
+  {PLANS.map((p) => (
+    <li class:list={['pr-card', { 'pr-featured fx-navy': p.featured }]}>
+      <div class="pr-top">
+        <H class="pr-name">{p.name}</H>
+        {p.badge && <span class="pr-badge">{p.badge}</span>}
+      </div>
+      <p class="pr-price">
+        {p.prefix && <span class="pr-prefix">{p.prefix}</span>}
+        <span class="pr-amount">{p.price}</span>{p.unit && <span class="pr-unit">{p.unit}</span>}
+      </p>
+      {p.altPrice && <p class="pr-alt">{p.altPrice}</p>}
+      {p.note && <p class="pr-note">{p.note}</p>}
+      <ul class="pr-list" role="list">
+        {p.features.map((f) => <li>{f}</li>)}
+      </ul>
+      <a href={p.cta.href} class:list={['fx-btn', 'pr-btn', p.featured ? 'fx-btn-light' : 'fx-btn-dark']} {...(p.cta.external ? { target: '_blank', rel: 'noopener' } : {})}>{p.cta.label}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .pr-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .pr-card {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid var(--fx-border);
+    border-radius: 24px;
+    padding: 36px 32px 32px;
+    color: var(--fx-ink);
+  }
+  .pr-featured {
+    background: var(--fx-navy);
+    border-color: var(--fx-navy);
+    box-shadow: 0 30px 80px rgba(5, 26, 43, 0.28);
+    color: var(--fx-text-on-navy);
+  }
+  .pr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+  .pr-name { font-family: var(--fx-display); font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: 0; color: var(--fx-navy); margin: 0; }
+  .pr-featured .pr-name { color: #FFFFFF; }
+  .pr-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fx-navy);
+    background: var(--fx-light);
+    border-radius: 30px;
+    padding: 6px 11px;
+    white-space: nowrap;
+  }
+  .pr-price { margin: 26px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+  .pr-prefix { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); }
+  .pr-featured .pr-prefix { color: var(--fx-muted-navy); }
+  .pr-amount { font-family: var(--fx-display); font-size: 56px; line-height: 1; color: var(--fx-navy); letter-spacing: -0.02em; }
+  .pr-featured .pr-amount { color: #FFFFFF; }
+  .pr-unit { font-size: 17px; color: var(--fx-body); margin-left: -4px; }
+  .pr-alt {
+    margin: 14px 0 0;
+    align-self: flex-start;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--fx-blue);
+    background: #EEF4FA;
+    border-radius: 10px;
+    padding: 7px 12px;
+  }
+  .pr-note { margin: 12px 0 0; font-size: 15px; color: var(--fx-body); }
+  .pr-featured .pr-note { color: var(--fx-muted-navy); }
+  .pr-list { list-style: none; margin: 26px 0 30px; padding: 24px 0 0; border-top: 1px solid var(--fx-border); display: flex; flex-direction: column; gap: 13px; }
+  .pr-featured .pr-list { border-top-color: rgba(168, 212, 250, 0.2); }
+  .pr-list li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.55; color: var(--fx-body); }
+  .pr-featured .pr-list li { color: var(--fx-text-on-navy); }
+  .pr-list li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    background: var(--fx-blue);
+    transform: rotate(45deg);
+  }
+  .pr-featured .pr-list li::before { background: var(--fx-light); }
+  .pr-btn { margin-top: auto; width: 100%; justify-content: center; text-align: center; }
+
+  @media (max-width: 960px) {
+    .pr-grid { grid-template-columns: 1fr; max-width: 560px; }
+  }
+  @media (max-width: 640px) {
+    .pr-card { padding: 28px 22px 24px; }
+    .pr-amount { font-size: 48px; }
+  }
+</style>

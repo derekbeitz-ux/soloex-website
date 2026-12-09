@@ -1,181 +1,69 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PricingCards from '../components/PricingCards.astro';
+import WorkDirect from '../components/WorkDirect.astro';
+import { SERVICES } from '../data/services';
 
-const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
-
-const pageDesc = 'Salesforce and HubSpot implementation, migration, and optimization. Scoped, architected, and delivered by the person who will actually build it - not a sales pitch.';
+const title = 'Services - Salesforce and HubSpot | Soloex.io';
+const pageDesc =
+  'Salesforce and HubSpot implementation, integrations, migrations, marketing automation and ongoing support, from a senior team that builds what it scopes.';
 ---
 
-<Layout title="Services - Implement, Migrate, Optimize | Soloex.io" description={pageDesc} active="services" theme="flagship">
-
+<Layout title={title} description={pageDesc} active="services" theme="flagship">
   <div slot="hero" class="fx-wrap fx-page-hero">
     <p class="fx-eyebrow">Services</p>
-    <h1 class="fx-h1">Three ways we <em>fix CRMs.</em></h1>
-    <p class="fx-page-lede">Whether you're starting fresh, switching platforms, or cleaning up an inherited mess - we've done it 100+ times.</p>
+    <h1 class="fx-h1">What we <em>build.</em></h1>
+    <p class="fx-page-lede">Six kinds of work, one senior team. The person who scopes it is the person who builds it.</p>
   </div>
 
-  <section id="implement" class="fx-section">
+  <section class="fx-section" aria-label="Our services">
     <div class="fx-wrap">
-      <div class="service-block">
-        <div class="service-side">
-          <div class="service-num" data-n="01"></div>
-          <h2 class="service-h2">Implement</h2>
-          <div class="service-sub">Start fresh. Build right.</div>
-        </div>
-        <div class="service-main">
-          <p class="service-lead">Full Salesforce or HubSpot implementation from the ground up - scoped, architected, delivered. No abandoned half-builds. No "we'll figure it out in production."</p>
-          <h3>What's included</h3>
-          <ul class="bullets">
-            <li>Discovery and requirements gathering</li>
-            <li>Solution architecture and data model design</li>
-            <li>Full build in Salesforce or HubSpot</li>
-            <li>Custom workflows and automations</li>
-            <li>Reports and dashboards</li>
-            <li>User training and documentation</li>
-            <li>Go-live support</li>
-          </ul>
-          <h3>Best fit for</h3>
-          <p>Companies standing up a CRM for the first time, or replacing a spreadsheet-and-email operation with a real system.</p>
-          <a href={CALENDLY_URL} class="fx-btn fx-btn-dark service-cta" target="_blank" rel="noopener">Book a free discovery call</a>
-        </div>
-      </div>
+      <ul class="svc-grid" role="list">
+        {SERVICES.map((s) => (
+          <li id={s.legacyId}>
+            <a href={`/services/${s.slug}`} class="svc-card">
+              <h2 class="svc-name">{s.name}</h2>
+              <p class="svc-short">{s.short}</p>
+              <span class="svc-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section id="migrate" class="fx-section fx-band-white">
-    <div class="fx-wrap">
-      <div class="service-block">
-        <div class="service-side">
-          <div class="service-num" data-n="02"></div>
-          <h2 class="service-h2">Migrate</h2>
-          <div class="service-sub">Out of the old. Into what works.</div>
-        </div>
-        <div class="service-main">
-          <p class="service-lead">Platform switches, data migrations, consolidation. Salesforce ↔ HubSpot, or from Zoho, Marketo, Eloqua, and other systems. Zero data loss. Minimal downtime.</p>
-          <h3>What's included</h3>
-          <ul class="bullets">
-            <li>Source-system audit and field mapping</li>
-            <li>Data cleanup before migration (not after)</li>
-            <li>Historical record preservation</li>
-            <li>Automation and workflow recreation in the new platform</li>
-            <li>Integration re-wiring</li>
-            <li>Phased cutover plan with rollback</li>
-            <li>Post-migration validation</li>
-          </ul>
-          <h3>Best fit for</h3>
-          <p>Teams outgrowing their current tool, consolidating after an acquisition, or moving off a legacy system.</p>
-          <a href={CALENDLY_URL} class="fx-btn fx-btn-dark service-cta" target="_blank" rel="noopener">Book a free discovery call</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PricingCards section band="white" />
 
-  <section id="optimize" class="fx-section">
-    <div class="fx-wrap">
-      <div class="service-block">
-        <div class="service-side">
-          <div class="service-num" data-n="03"></div>
-          <h2 class="service-h2">Optimize</h2>
-          <div class="service-sub">Fix what's broken. Keep what works.</div>
-        </div>
-        <div class="service-main">
-          <p class="service-lead">CRM audits, workflow cleanup, reports and dashboards, admin support, and ongoing optimization. Make the system you already have do what it was supposed to do.</p>
-          <h3>What's included</h3>
-          <ul class="bullets">
-            <li>CRM audit with prioritized recommendations</li>
-            <li>Data cleanup and de-duplication</li>
-            <li>Workflow and automation redesign</li>
-            <li>Reports and dashboards</li>
-            <li>Integration fixes (Zapier, Make.com, native)</li>
-            <li>Admin support - milestone or retainer</li>
-            <li>Team training</li>
-          </ul>
-          <h3>Best fit for</h3>
-          <p>Organizations whose CRM technically works but isn't delivering - slow reports, stale data, teams building workarounds.</p>
-          <a href={CALENDLY_URL} class="fx-btn fx-btn-dark service-cta" target="_blank" rel="noopener">Book a free discovery call</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="fx-navy fx-cta-band">
-    <div class="fx-wrap fx-cta-inner">
-      <h2 class="fx-h2">Not sure which one you need?</h2>
-      <p class="fx-cta-p">That's what the free 30-minute call is for. Tell us what's broken and we'll tell you honestly which path makes sense.</p>
-      <div class="fx-cta-row">
-        <a href={CALENDLY_URL} class="fx-btn fx-btn-light" target="_blank" rel="noopener">Fix my CRM →</a>
-      </div>
-    </div>
-  </section>
-
+  <WorkDirect />
 </Layout>
 
 <style>
-  .service-block {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) 2fr;
-    gap: 64px;
-    align-items: start;
-  }
-  .service-side { position: sticky; top: 40px; }
-  .service-num::before { content: attr(data-n); }
-  .service-num {
-    font-family: var(--fx-display);
-    font-size: 46px;
-    font-weight: 200;
-    color: var(--fx-light);
-    line-height: 1;
-    margin-bottom: 22px;
-  }
-  .service-h2 {
-    font-family: var(--fx-display);
-    font-weight: 300;
-    font-size: clamp(40px, 4.4vw, 60px);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: var(--fx-navy);
-  }
-  .service-sub {
-    font-family: var(--fx-display);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 22px;
-    color: var(--fx-blue);
-    margin-top: 12px;
-  }
-  .service-lead {
-    font-family: var(--fx-display);
-    font-weight: 300;
-    font-size: 26px;
-    line-height: 1.4;
-    color: var(--fx-navy);
-    margin-bottom: 36px;
-  }
-  .service-main h3 {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    color: var(--fx-blue);
-    font-weight: 600;
-    margin: 32px 0 14px;
-  }
-  .service-main p { font-size: 16.5px; line-height: 1.7; color: var(--fx-body); font-weight: 300; }
-  .bullets { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-  .bullets li {
-    border: 1px solid var(--fx-border);
+  .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .svc-grid li { display: flex; scroll-margin-top: 24px; }
+  .svc-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 34px 32px 30px;
     background: #FFFFFF;
-    border-radius: 30px;
-    padding: 9px 16px;
-    font-size: 14.5px;
+    border: 1px solid var(--fx-border);
+    border-radius: 24px;
+    text-decoration: none;
     color: var(--fx-ink);
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
   }
-  .fx-band-white .bullets li { background: var(--fx-page); }
-  .service-main :global(.service-cta) { margin-top: 32px; }
-
-  @media (max-width: 900px) {
-    .service-block { grid-template-columns: 1fr; gap: 28px; }
-    .service-side { position: static; }
-    .service-lead { font-size: 22px; }
+  .svc-name { font-family: var(--fx-display); font-weight: 400; font-size: 27px; line-height: 1.2; letter-spacing: 0; color: var(--fx-navy); margin: 0; }
+  .svc-short { margin: 0; font-size: 16px; line-height: 1.65; color: var(--fx-body); }
+  .svc-arrow { margin-top: auto; padding-top: 12px; font-size: 22px; color: var(--fx-blue); transition: transform 0.25s; }
+  .svc-card:hover { border-color: var(--fx-blue); box-shadow: 0 20px 50px rgba(5, 26, 43, 0.1); }
+  .svc-card:hover .svc-arrow { transform: translateX(6px); }
+  .svc-card:focus-visible { outline: 2px solid var(--fx-blue); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .svc-card, .svc-arrow { transition: none; } }
+  @media (max-width: 960px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .svc-grid { grid-template-columns: 1fr; gap: 16px; }
+    .svc-card { padding: 26px 22px 22px; }
+    .svc-name { font-size: 24px; }
   }
 </style>

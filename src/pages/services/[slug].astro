@@ -1,0 +1,258 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WorkDirect from '../../components/WorkDirect.astro';
+import Faq from '../../components/Faq.astro';
+import NucleusStatic from '../../components/NucleusStatic.astro';
+import { SERVICES, STEPS, MIGRATION_PATHS, MARKETING_PLATFORMS, type Service } from '../../data/services';
+import { PLANS, CALENDLY_URL } from '../../data/pricing';
+import { PROJECTS } from '../../data/work';
+import { STACK_GROUPS } from '../../data/integrations';
+import { TESTIMONIALS } from '../../data/testimonials';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const work = s.caseStudy !== undefined ? PROJECTS[s.caseStudy] : undefined;
+const review = s.review !== undefined ? TESTIMONIALS[s.review] : undefined;
+const support = PLANS[2];
+const others = SERVICES.filter((o) => o.slug !== s.slug);
+---
+
+<Layout title={s.title} description={s.description} active="services" theme="flagship">
+  <!-- 1. Hero -->
+  <div slot="hero" class="fx-wrap fx-page-hero">
+    <p class="fx-eyebrow"><a href="/services" class="sp-crumb">Services</a></p>
+    <h1 class="fx-h1">{s.h1[0]}<em>{s.h1[1]}</em>{s.h1[2]}</h1>
+    <p class="fx-page-lede">{s.lede}</p>
+    <div class="sp-hero-ctas">
+      <a href={CALENDLY_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-light">Book a call</a>
+      <a href="/health-check" class="fx-btn fx-btn-ghost">Free Org Diagnostic</a>
+    </div>
+  </div>
+
+  <!-- 2. What's included -->
+  <section class="fx-section" aria-labelledby="sp-inc-h">
+    <div class:list={['fx-wrap', 'sp-two', { 'sp-two-graphic': s.extra === 'integrations' || s.extra === 'support' }]}>
+      <div>
+        <p class="fx-eyebrow">What's included</p>
+        <h2 class="fx-h2 sp-inc-h" id="sp-inc-h">The work, <em>line by line.</em></h2>
+        <ul class="sp-list" role="list">
+          {s.included.map((i) => <li>{i}</li>)}
+        </ul>
+      </div>
+      {s.extra === 'integrations' && <NucleusStatic />}
+      {s.extra === 'support' && (
+        <div class="sp-rate">
+          <p class="sp-rate-k">{support.name}</p>
+          <p class="sp-rate-amount">{support.price}<span class="sp-rate-unit">{support.unit}</span></p>
+          {support.altPrice && <p class="sp-rate-alt">{support.altPrice}</p>}
+          <ul class="sp-rate-list" role="list">
+            <li>No minimum term</li>
+            <li>Flat monthly retainers available</li>
+          </ul>
+          <a href="/pricing" class="sp-link">See full pricing <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </div>
+
+    {s.extra === 'integrations' && (
+      <div class="fx-wrap sp-systems">
+        <h3 class="sp-sub-h">Systems we connect</h3>
+        <div class="sp-groups">
+          {STACK_GROUPS.map(([g, list]) => (
+            <div class="sp-group">
+              <p class="sp-group-k">{g}</p>
+              <ul class="sp-chips" role="list">{list.map((n) => <li>{n}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {s.extra === 'migrations' && (
+      <div class="fx-wrap sp-extra">
+        <h3 class="sp-sub-h">Migration paths</h3>
+        <ul class="sp-cards" role="list">
+          {MIGRATION_PATHS.map((m) => (
+            <li class="sp-card">
+              <p class="sp-path">{m.from} <span class="sp-path-arrow" aria-label="to">→</span> {m.to}</p>
+              <p class="sp-card-p">{m.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {s.extra === 'marketing' && (
+      <div class="fx-wrap sp-extra">
+        <h3 class="sp-sub-h">The two platforms we work in</h3>
+        <ul class="sp-cards sp-cards-2" role="list">
+          {MARKETING_PLATFORMS.map((m) => (
+            <li class="sp-card">
+              <p class="sp-path">{m.name}</p>
+              <p class="sp-card-p">{m.text}</p>
+              <ul class="sp-mini" role="list">{m.items.map((i) => <li>{i}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <!-- 3. How it works -->
+  <section class="fx-section fx-band-white" aria-labelledby="sp-how-h">
+    <div class="fx-wrap">
+      <p class="fx-eyebrow">How it works</p>
+      <h2 class="fx-h2 sp-how-h" id="sp-how-h">Four steps, <em>in writing.</em></h2>
+      <ol class="sp-steps">
+        {STEPS.map((st, i) => (
+          <li class="sp-step">
+            <p class="sp-step-k">Step {i + 1}</p>
+            <h3 class="sp-step-h">{st.name}</h3>
+            <p class="sp-step-p">{st.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Related case study, or a client review where no case study fits -->
+  {work && (
+    <section class="fx-section" aria-labelledby="sp-work-h">
+      <div class="fx-wrap sp-work">
+        <p class="fx-eyebrow">Related work</p>
+        <h2 class="sp-work-h" id="sp-work-h">{work.headline}</h2>
+        <p class="sp-work-k">{work.eyebrow}</p>
+        <p class="sp-work-p">{work.body}</p>
+        <a href="/#work" class="sp-link">See all our work <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  )}
+  {review && (
+    <section class="fx-section" aria-labelledby="sp-work-h">
+      <div class="fx-wrap sp-work">
+        <h2 class="fx-h2" id="sp-work-h">What clients <em>say.</em></h2>
+        <figure class="sp-review">
+          <div class="sp-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote><p>{review.quote}</p></blockquote>
+          <figcaption class="sp-review-attr">{review.initials} · {review.role} · Verified on Upwork</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
+  <!-- 5. FAQ -->
+  <Faq items={s.faqs} id="sp-faq-h">
+    <Fragment slot="heading">Good <em>questions.</em></Fragment>
+  </Faq>
+
+  <!-- 6. Other services -->
+  <section class="fx-section sp-others-band" aria-labelledby="sp-others-h">
+    <div class="fx-wrap">
+      <h2 class="sp-others-h" id="sp-others-h">Other services</h2>
+      <ul class="sp-others" role="list">
+        {others.map((o) => <li><a href={`/services/${o.slug}`}>{o.name} <span aria-hidden="true">→</span></a></li>)}
+        <li><a href="/pricing" class="sp-others-alt">Pricing <span aria-hidden="true">→</span></a></li>
+        <li><a href="/#work" class="sp-others-alt">Work <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Closing band -->
+  <WorkDirect />
+</Layout>
+
+<style>
+  .sp-crumb { color: inherit; text-decoration: none; }
+  .sp-crumb:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .fx-page-lede { max-width: 640px; }
+  .sp-hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 40px; }
+
+  .sp-link { display: inline-block; margin-top: 22px; color: var(--fx-blue); font-weight: 500; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+  .sp-link:hover { color: var(--fx-navy); }
+
+  /* 2. Included */
+  .sp-two > div:first-child { max-width: 760px; }
+  .sp-two-graphic > div:first-child { max-width: none; }
+  .sp-two-graphic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .sp-inc-h { margin-bottom: 36px; }
+  .sp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fx-border); }
+  .sp-list li { position: relative; padding: 17px 0 17px 30px; border-bottom: 1px solid var(--fx-border); font-size: 17px; line-height: 1.55; color: var(--fx-ink); }
+  .sp-list li::before { content: ''; position: absolute; left: 4px; top: 25px; width: 8px; height: 8px; background: var(--fx-blue); transform: rotate(45deg); }
+  .sp-sub-h { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); margin: 0 0 22px; }
+  .sp-systems, .sp-extra { margin-top: 72px; }
+  .sp-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+  .sp-group-k { font-size: 14px; font-weight: 600; color: var(--fx-navy); margin: 0 0 10px; }
+  .sp-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .sp-chips li { font-size: 13px; color: var(--fx-ink); background: #FFFFFF; border: 1px solid var(--fx-border); border-radius: 30px; padding: 6px 12px; }
+  .sp-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .sp-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-card { background: #FFFFFF; border: 1px solid var(--fx-border); border-radius: 20px; padding: 28px 28px 30px; }
+  .sp-path { margin: 0; font-family: var(--fx-display); font-size: 24px; line-height: 1.25; color: var(--fx-navy); }
+  .sp-path-arrow { color: var(--fx-blue); }
+  .sp-card-p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: var(--fx-body); }
+  .sp-mini { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--fx-border); display: flex; flex-direction: column; gap: 9px; }
+  .sp-mini li { position: relative; padding-left: 20px; font-size: 15px; color: var(--fx-ink); }
+  .sp-mini li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; background: var(--fx-blue); transform: rotate(45deg); }
+
+  .sp-rate { background: var(--fx-navy); color: var(--fx-text-on-navy); border-radius: 28px; padding: 40px; }
+  .sp-rate-k { margin: 0; font-family: var(--fx-display); font-size: 24px; color: #FFFFFF; }
+  .sp-rate-amount { margin: 18px 0 0; font-family: var(--fx-display); font-size: 72px; line-height: 1; color: #FFFFFF; letter-spacing: -0.02em; }
+  .sp-rate-unit { font-family: var(--font-sans); font-size: 20px; color: var(--fx-muted-navy); margin-left: 6px; letter-spacing: 0; }
+  .sp-rate-alt { display: inline-block; margin: 18px 0 0; font-size: 16px; font-weight: 600; color: var(--fx-navy); background: var(--fx-light); border-radius: 10px; padding: 8px 14px; }
+  .sp-rate-list { list-style: none; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(168, 212, 250, 0.2); display: flex; flex-direction: column; gap: 10px; }
+  .sp-rate-list li { position: relative; padding-left: 22px; font-size: 16px; }
+  .sp-rate-list li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 7px; height: 7px; background: var(--fx-light); transform: rotate(45deg); }
+  .sp-rate .sp-link { color: var(--fx-light); }
+  .sp-rate .sp-link:hover { color: #FFFFFF; }
+
+  /* 3. How it works: four columns divided by hairlines */
+  .sp-how-h { margin-bottom: 44px; }
+  .sp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--fx-navy); }
+  .sp-step { padding: 26px 28px 8px 0; }
+  .sp-step + .sp-step { padding-left: 28px; border-left: 1px solid var(--fx-border); }
+  .sp-step-k { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-blue); }
+  .sp-step-h { margin: 12px 0 0; font-family: var(--fx-display); font-weight: 400; font-size: 23px; line-height: 1.25; letter-spacing: 0; color: var(--fx-navy); }
+  .sp-step-p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: var(--fx-body); }
+
+  /* 4. Case study */
+  .sp-work > * { max-width: 860px; }
+  .sp-work-h { margin: 6px 0 0; font-family: var(--fx-display); font-weight: 400; font-size: clamp(34px, 4vw, 54px); line-height: 1.12; letter-spacing: -0.015em; color: var(--fx-navy); }
+  .sp-work-k { margin: 26px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-blue); }
+  .sp-work-p { margin: 10px 0 0; font-size: 18px; line-height: 1.65; color: var(--fx-body); max-width: 640px; }
+
+  .sp-review { margin: 36px 0 0; }
+  .sp-stars { color: var(--fx-mid); letter-spacing: 0.15em; font-size: 15px; }
+  .sp-review blockquote { margin: 16px 0 0; }
+  .sp-review blockquote p { margin: 0; font-family: var(--fx-display); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.35; color: var(--fx-navy); letter-spacing: -0.01em; }
+  .sp-review-attr { margin-top: 22px; font-size: 14px; color: var(--fx-label); }
+
+  /* 6. Other services */
+  .sp-others-band { border-top: 1px solid var(--fx-rule); }
+  .sp-others-h { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); margin: 0 0 22px; }
+  .sp-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .sp-others a { display: inline-block; padding: 11px 18px; border: 1px solid var(--fx-border); border-radius: 40px; background: #FFFFFF; color: var(--fx-navy); text-decoration: none; font-size: 15px; }
+  .sp-others a:hover { border-color: var(--fx-blue); color: var(--fx-blue); }
+  .sp-others .sp-others-alt { background: transparent; border-style: dashed; }
+
+  @media (max-width: 960px) {
+    .sp-two-graphic { grid-template-columns: 1fr; gap: 48px; }
+    .sp-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-cards, .sp-cards-2 { grid-template-columns: 1fr; }
+    .sp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-step:nth-child(3) { padding-left: 0; border-left: 0; }
+    .sp-step:nth-child(n + 3) { border-top: 1px solid var(--fx-border); margin-top: 8px; }
+  }
+  @media (max-width: 640px) {
+    .sp-hero-ctas .fx-btn { width: 100%; }
+    .sp-list li { font-size: 16px; }
+    .sp-groups { grid-template-columns: 1fr; }
+    .sp-steps { grid-template-columns: 1fr; }
+    .sp-step, .sp-step + .sp-step { padding: 22px 0 14px; border-left: 0; }
+    .sp-step + .sp-step { border-top: 1px solid var(--fx-border); }
+    .sp-rate { padding: 30px 24px; }
+    .sp-rate-amount { font-size: 60px; }
+    .sp-card { padding: 24px 22px 26px; }
+  }
+</style>

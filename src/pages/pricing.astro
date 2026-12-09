@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PricingCards from '../components/PricingCards.astro';
+import Faq from '../components/Faq.astro';
+
+const title = 'Pricing - Salesforce and HubSpot consulting | Soloex.io';
+const description =
+  'Clear pricing for Salesforce and HubSpot work: a free Org Diagnostic, fixed-quote projects from $2,500, and ongoing support at $175/hour ($150/hour for nonprofits).';
+
+const faqs = [
+  {
+    q: "What's included in a project quote?",
+    a: "Everything it takes to get the work live: discovery, the build, testing in a sandbox, the release and documentation your team can use. The quote lists every task with its hours and a date, so you can see exactly what you're paying for. If the scope changes, you get the new number in writing before any extra work starts.",
+  },
+  {
+    q: 'Do you offer retainers?',
+    a: 'Yes. If you want steady help every month, we can agree a flat monthly retainer instead of billing by the hour. We size it around the work you expect and put it in writing.',
+  },
+  {
+    q: 'Do you work with nonprofits?',
+    a: 'Yes. Ongoing support is $150 an hour for nonprofits instead of $175. Project quotes work the same way for everyone: a written scope with hours and dates on every line.',
+  },
+  {
+    q: 'Is the diagnostic really free?',
+    a: "Yes. No card, no contract and no obligation to hire us. We review your org read-only, send a written report within 5 business days and walk you through it. The report is yours to keep.",
+  },
+];
+---
+
+<Layout title={title} description={description} active="pricing" theme="flagship">
+  <div slot="hero" class="fx-wrap fx-page-hero">
+    <p class="fx-eyebrow">Pricing</p>
+    <h1 class="fx-h1">Clear pricing. <em>No guessing.</em></h1>
+    <p class="fx-page-lede">You see the number before any work starts. Every scope is in writing, with hours and dates on every line.</p>
+  </div>
+
+  <section class="fx-section pricing-cards" aria-label="Plans">
+    <div class="fx-wrap">
+      <PricingCards />
+    </div>
+  </section>
+
+  <Faq items={faqs} id="pricing-faq-h">
+    <Fragment slot="heading">Before you <em>ask.</em></Fragment>
+  </Faq>
+</Layout>
+
+<style>
+  @media (max-width: 960px) {
+    .pricing-cards :global(.pr-grid) { margin: 0 auto; }
+  }
+</style>

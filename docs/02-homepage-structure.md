@@ -6,7 +6,7 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 
 | # | Section | Component | Notes |
 |---|---|---|---|
-| 1 | Nav (navy) | `src/components/Nav.astro` | Shared by every page. Platform, Capabilities, Industries, Company, Health Check (`/health-check`, highlighted on that page), "Free Org Diagnostic" pill. |
+| 1 | Nav (navy) | `src/components/Nav.astro` | Shared by every page. Services (dropdown of the six service pages), Work (`/#work`), Pricing, Health Check, About, Contact, each highlighted on its page, "Free Org Diagnostic" pill. |
 | 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" 28 systems (12 on phones and at 861-1100px), 7 category chips, auto-tour every 3.4s until the visitor clicks. Fits above the fold. "Watch in 30 seconds" opens the 30-second film (`public/media/`) in a popup (`FilmModal.astro`). No caption or credential strip. |
 | 3 | Big numbers | `src/components/home/Numbers.astro` | 100+, 40+, 5.0, 2. |
 | 4 | Build your stack | `src/components/home/BuildStack.astro` | 42 toggle chips in 6 groups; personal integration map; selection flows into the diagnostic form. |
