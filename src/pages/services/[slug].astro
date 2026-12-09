@@ -7,12 +7,14 @@ import { SERVICES, STEPS, MIGRATION_PATHS, MARKETING_PLATFORMS, type Service } f
 import { PLANS, CALENDLY_URL } from '../../data/pricing';
 import { PROJECTS } from '../../data/work';
 import { STACK_GROUPS } from '../../data/integrations';
+import { TESTIMONIALS } from '../../data/testimonials';
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
-const work = PROJECTS[s.caseStudy];
+const work = s.caseStudy !== undefined ? PROJECTS[s.caseStudy] : undefined;
+const review = s.review !== undefined ? TESTIMONIALS[s.review] : undefined;
 const support = PLANS[2];
 const others = SERVICES.filter((o) => o.slug !== s.slug);
 ---
@@ -115,16 +117,30 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
     </div>
   </section>
 
-  <!-- 4. Related case study -->
-  <section class="fx-section" aria-labelledby="sp-work-h">
-    <div class="fx-wrap sp-work">
-      <p class="fx-eyebrow">Related work</p>
-      <h2 class="sp-work-h" id="sp-work-h">{work.headline}</h2>
-      <p class="sp-work-k">{work.eyebrow}</p>
-      <p class="sp-work-p">{work.body}</p>
-      <a href="/#work" class="sp-link">See all our work <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <!-- 4. Related case study, or a client review where no case study fits -->
+  {work && (
+    <section class="fx-section" aria-labelledby="sp-work-h">
+      <div class="fx-wrap sp-work">
+        <p class="fx-eyebrow">Related work</p>
+        <h2 class="sp-work-h" id="sp-work-h">{work.headline}</h2>
+        <p class="sp-work-k">{work.eyebrow}</p>
+        <p class="sp-work-p">{work.body}</p>
+        <a href="/#work" class="sp-link">See all our work <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  )}
+  {review && (
+    <section class="fx-section" aria-labelledby="sp-work-h">
+      <div class="fx-wrap sp-work">
+        <h2 class="fx-h2" id="sp-work-h">What clients <em>say.</em></h2>
+        <figure class="sp-review">
+          <div class="sp-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote><p>{review.quote}</p></blockquote>
+          <figcaption class="sp-review-attr">{review.initials} · {review.role} · Verified on Upwork</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
 
   <!-- 5. FAQ -->
   <Faq items={s.faqs} id="sp-faq-h">
@@ -205,6 +221,12 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
   .sp-work-h { margin: 6px 0 0; font-family: var(--fx-display); font-weight: 400; font-size: clamp(34px, 4vw, 54px); line-height: 1.12; letter-spacing: -0.015em; color: var(--fx-navy); }
   .sp-work-k { margin: 26px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-blue); }
   .sp-work-p { margin: 10px 0 0; font-size: 18px; line-height: 1.65; color: var(--fx-body); max-width: 640px; }
+
+  .sp-review { margin: 36px 0 0; }
+  .sp-stars { color: var(--fx-mid); letter-spacing: 0.15em; font-size: 15px; }
+  .sp-review blockquote { margin: 16px 0 0; }
+  .sp-review blockquote p { margin: 0; font-family: var(--fx-display); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.35; color: var(--fx-navy); letter-spacing: -0.01em; }
+  .sp-review-attr { margin-top: 22px; font-size: 14px; color: var(--fx-label); }
 
   /* 6. Other services */
   .sp-others-band { border-top: 1px solid var(--fx-rule); }

@@ -25,7 +25,9 @@ export interface Service {
   /** 5 to 7 short bullets. */
   included: string[];
   /** Closest case study: index into PROJECTS in src/data/work.ts. */
-  caseStudy: number;
+  caseStudy?: number;
+  /** Shown instead of a case study: index into TESTIMONIALS in src/data/testimonials.ts. */
+  review?: number;
   faqs: [Faq, Faq, Faq];
   /** Extra block shown with "What's included". */
   extra?: 'integrations' | 'migrations' | 'marketing' | 'support';
@@ -97,7 +99,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'Which Salesforce clouds do you work with?',
-        a: "Sales Cloud, Service Cloud, Marketing Cloud Growth, Marketing Cloud Account Engagement, Financial Services Cloud, Health Cloud and Education Cloud. Derek is also a member of Salesforce's Automotive Cloud beta program.",
+        a: "Sales Cloud, Service Cloud, Marketing Cloud Growth, Marketing Cloud Account Engagement, Financial Services Cloud, Health Cloud and Education Cloud.",
       },
       {
         q: 'Can you finish a build someone else started?',
@@ -263,14 +265,13 @@ export const SERVICES: Service[] = [
       'A second opinion before you build or buy',
       'Backup for your own admin when the work piles up',
     ],
-    // TODO(Derek): none of our published case studies is a support engagement.
-    // Using the closest (a full university operation). Swap in a support story when you have one.
-    caseStudy: 2,
+    // No published case study is a support engagement, so this page shows
+    // the Upwork review that best fits ongoing work (S.R., Founder).
+    review: 1,
     faqs: [
       {
         q: 'How is support billed?',
-        // TODO(Derek): add the billing increment and invoicing schedule (e.g. "billed in 15-minute increments, invoiced monthly").
-        a: '$175 an hour, or $150 an hour for nonprofits. There is no minimum term.',
+        a: 'Billed in 15-minute increments and invoiced monthly. No minimum term. Prefer a set monthly cost? We offer flat monthly retainers too.',
       },
       {
         q: 'Can we have a monthly retainer instead?',
@@ -278,8 +279,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Who will we work with?',
-        // TODO(Derek): confirm this answer, or name who else on the team may do support work.
-        a: 'Derek. You get a direct line to him, not a ticket queue.',
+        a: 'Derek leads every account and is your direct line. Some work goes to certified consultants he vets and oversees. No ticket queue, no handoff to a stranger.',
       },
     ],
     extra: 'support',
