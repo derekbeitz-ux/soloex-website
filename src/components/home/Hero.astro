@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import mark from '../../assets/brand/soloex-mark.png';
 import { CATEGORIES } from '../../data/integrations';
+import FilmModal from './FilmModal.astro';
 import {
   HERO_LINES,
   HERO_POINTS,
@@ -18,15 +19,6 @@ import {
 } from '../../lib/nucleus';
 
 const sel = 'all' as const;
-const cap = CATEGORIES[0];
-
-const creds = [
-  { a: 'Certified Salesforce Partner', b: 'Sales, Service, Account Engagement' },
-  { a: 'HubSpot Certified', b: 'Marketing, Sales, Service, CMS' },
-  { a: 'WBENC Certified', b: 'Women-owned business' },
-  { a: '5.0 client rating', b: 'Top Rated Plus on Upwork' },
-  { a: '100+ implementations', b: 'End to end, both platforms' },
-];
 ---
 
 <div class="fx-wrap hero" id="top">
@@ -36,7 +28,7 @@ const creds = [
     <p class="hero-p">Soloex architects Salesforce and HubSpot as the nucleus of your business, then wires in everything else: your ERP, contracts, payments, phones and events. 100+ implementations. One senior team.</p>
     <div class="hero-ctas">
       <a href="#diagnostic" class="fx-btn fx-btn-light">Start with a free Org Diagnostic</a>
-      <a href="#film" class="fx-btn fx-btn-ghost">
+      <a href="/media/how-it-works-30s.mp4" class="fx-btn fx-btn-ghost" data-film-open aria-haspopup="dialog">
         <svg width="11" height="13" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 L11 7 L1 13 Z" fill="#FFFFFF"></path></svg>
         Watch in 30 seconds
       </a>
@@ -98,30 +90,19 @@ const creds = [
         <button type="button" class="nx-chip" data-idx={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>
       ))}
     </div>
-
-    <div class="nx-caption" aria-live="off" data-caption>
-      <div class="nx-cap-title" data-cap-title>{cap.title}</div>
-      <div class="nx-cap-text" data-cap-text>{cap.text}</div>
-    </div>
   </div>
 </div>
 
-<div class="creds">
-  <ul class="fx-wrap creds-grid">
-    {creds.map((c) => (
-      <li class="cred"><div class="cred-a">{c.a}</div>{c.b}</li>
-    ))}
-  </ul>
-</div>
+<FilmModal />
 
 <style>
-  /* The whole hero (nav + copy + nucleus + chips + caption + credential strip)
-     fits in one viewport. --nav and --creds are the measured heights of the
-     nav bar and credential strip; --below is chips + caption under the map. */
+  /* The whole hero (nav + copy + nucleus + chips) fills one viewport.
+     --nav is the measured nav height; --below is the chip rows under the map. */
   .hero {
     --nav: 98px;
-    --creds: calc(2 * clamp(12px, 1.8svh, 22px) + 62px);
-    --below: 170px;
+    --below: 96px;
+    min-height: calc(100svh - var(--nav));
+    box-sizing: border-box;
     --pad-t: clamp(4px, 1.6svh, 28px);
     --pad-b: clamp(14px, 2.6svh, 40px);
     padding-top: var(--pad-t);
@@ -163,7 +144,7 @@ const creds = [
   /* ---- nucleus ---- */
   .nx {
     position: relative;
-    width: min(100%, calc(100svh - var(--nav) - var(--creds) - var(--pad-t) - var(--pad-b) - var(--below)));
+    width: min(100%, calc(100svh - var(--nav) - var(--pad-t) - var(--pad-b) - var(--below)));
     min-width: 300px;
     margin: 0 auto;
     aspect-ratio: 1 / 1;
@@ -283,35 +264,15 @@ const creds = [
     font-weight: 600;
   }
 
-  .nx-caption { margin: 10px auto 0; max-width: 560px; min-height: 64px; text-align: center; }
-  .nx-cap-title {
-    font-size: 11px;
-    letter-spacing: 0.24em;
-    color: var(--fx-glow);
-    font-weight: 500;
-    text-transform: uppercase;
-  }
-  .nx-cap-text {
-    font-family: var(--fx-display);
-    font-size: clamp(15.5px, 2svh, 18px);
-    line-height: 1.35;
-    color: var(--fx-text-on-navy);
-    margin-top: 5px;
-  }
 
-  /* ---- credential strip ---- */
-  .creds { border-top: 1px solid rgba(168, 212, 250, 0.12); }
-  .creds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  .cred { padding: clamp(12px, 1.8svh, 22px) 20px clamp(12px, 1.8svh, 22px) 0; font-size: 13.5px; line-height: 1.4; color: var(--fx-muted-navy); }
-  .cred-a { color: #FFFFFF; font-weight: 500; margin-bottom: 2px; }
 
   /* Nav is 78px tall on short desktop screens (see Nav.astro). */
   @media (min-width: 861px) and (max-height: 920px) {
     .hero { --nav: 78px; }
-    .nx { --k: 1.2; }
+    .nx { --k: 1; }
   }
   @media (min-width: 861px) and (max-height: 800px) {
-    .nx { --k: 1.48; }
+    .nx { --k: 1.18; }
   }
 
   /* Stacked layout (tablet + phone): copy, then nucleus. */
@@ -342,11 +303,6 @@ const creds = [
       scroll-padding: 0 20px;
     }
     .nx-chips::-webkit-scrollbar { display: none; }
-    .nx-cap-title { display: none; }
-    .nx-caption { margin-top: 8px; min-height: 42px; }
-    .nx-cap-text { font-size: 15px; margin-top: 0; }
-    .creds-grid { grid-template-columns: 1fr 1fr; }
-    .cred { padding: 14px 12px 14px 0; font-size: 13px; }
   }
 
   /* ---- Compact nucleus: 12 systems on one ring (phones, and 1024-wide
@@ -357,7 +313,7 @@ const creds = [
       width: 100%;
       min-width: 0;
       aspect-ratio: auto;
-      height: calc(var(--u) * 192px);
+      height: calc(var(--u) * 172px);
     }
     .nx-hl, .nx-pill:not([data-m]) { display: none; }
     .nx .nx-ml {
@@ -395,12 +351,9 @@ const creds = [
   }
   @media (min-width: 861px) and (max-width: 1100px) {
     .nx { --u: 1.42; }
-    .nx-cap-title { display: none; }
     .hero { gap: 40px; }
     .hero-copy { flex-basis: 380px; }
     .hero-map { flex-basis: 420px; }
-    .creds-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .cred { padding-right: 14px; font-size: 13px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -418,9 +371,6 @@ const creds = [
     const mlines = Array.from(root.querySelectorAll<HTMLElement>('.nx-ml'));
     const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('.nx-pill'));
     const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.nx-chip'));
-    const caption = root.querySelector<HTMLElement>('[data-caption]')!;
-    const capTitle = root.querySelector<HTMLElement>('[data-cap-title]')!;
-    const capText = root.querySelector<HTMLElement>('[data-cap-text]')!;
 
     let state = { sel: 0, user: false };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -449,8 +399,6 @@ const creds = [
         if (pills[i]) pills[i].dataset.state = heroPillState(p, cat.id);
       });
       chips.forEach((c, i) => c.setAttribute('aria-pressed', String(i === state.sel)));
-      capTitle.textContent = cat.title;
-      capText.textContent = cat.text;
     };
 
     const setState = (fn: (s: typeof state) => typeof state) => {
@@ -459,7 +407,6 @@ const creds = [
     };
 
     const pick = (idx: number) => {
-      caption.setAttribute('aria-live', 'polite');
       setState(() => ({ sel: idx, user: true }));
     };
 
