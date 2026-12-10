@@ -60,7 +60,7 @@ const sel = 'all' as const;
 
       <div aria-hidden="true">
         {DESK.map((d, set) => (
-          <div class="nx-layer nx-hlayer" data-set={set} data-on={set === 1 ? '' : undefined}>
+          <div class="nx-layer nx-hlayer" data-set={set} >
             {d.lines.map((l, i) => {
               const ca = d.pts[l.a].sys.cat;
               const cb = l.b < 0 ? null : d.pts[l.b].sys.cat;
@@ -70,7 +70,7 @@ const sel = 'all' as const;
           </div>
         ))}
         {COMP.map((d, set) => (
-          <div class="nx-layer nx-clayer" data-cset={set} data-on={set === 1 ? '' : undefined}>
+          <div class="nx-layer nx-clayer" data-cset={set} >
             {d.lines.map((l, i) => {
               const ca = d.pts[l.a].sys.cat;
               const cb = l.b < 0 ? null : d.pts[l.b].sys.cat;
@@ -89,8 +89,23 @@ const sel = 'all' as const;
 
       <svg viewBox="0 0 100 100" class="nx-svg nx-svg-top nx-r3" aria-hidden="true"><g><circle cx="50" cy="33" r="0.8" fill="#7CC4FF"></circle><circle cx="50" cy="67" r="0.55" fill="#479DE7"></circle></g></svg>
 
+      <!-- "All systems": every system at once. Laid out by the script from
+           measured label sizes (src/lib/constellation.ts); hidden until then.
+           Screen readers get the sr-only list below; keyboards use the chips. -->
+      <div class="nx-layer nx-cons" data-cons data-on data-pending aria-hidden="true">
+        <div class="nx-cons-in">
+          <svg class="nx-cons-lines" data-cons-lines></svg>
+          {SYSTEMS.map((x) => (
+            <button type="button" class="nx-cp" data-cat={x.cat} tabindex="-1">
+              <span class="nx-cp-dot"></span>
+              <span class="nx-cp-tag"><span class="nx-cp-name">{x.short}</span><span class="nx-cp-route">{x.route}</span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       {DESK.map((d, set) => (
-        <div class="nx-layer nx-hlayer nx-pills" data-set={set} data-on={set === 1 ? '' : undefined}>
+        <div class="nx-layer nx-hlayer nx-pills" data-set={set} >
           {d.pts.map((p) => {
             const o = pillOffset(p);
             return (
@@ -100,17 +115,17 @@ const sel = 'all' as const;
                 data-cat={p.sys.cat}
                 data-state={pillState(p.sys.cat, sel)}
                 data-hi={isHighlight(p.sys) ? '' : undefined}
-                aria-label={`${p.sys.label}: show this category`}
+                aria-label={`${p.sys.name}, ${p.sys.route}`}
                 style={`${heroPointStyle(p)};--tx:${o.tx.toFixed(2)}%;--ty:${o.ty.toFixed(2)}%`}
               >
-                <span class="fx-blink nx-pill-dot" aria-hidden="true"></span>{p.sys.label}
+                <span class="fx-blink nx-pill-dot" aria-hidden="true"></span><span class="nx-pill-name">{p.sys.name}</span><span class="nx-pill-route">{p.sys.route}</span>
               </button>
             );
           })}
         </div>
       ))}
       {COMP.map((d, set) => (
-        <div class="nx-layer nx-clayer nx-pills" data-cset={set} data-on={set === 1 ? '' : undefined}>
+        <div class="nx-layer nx-clayer nx-pills" data-cset={set} >
           {d.pts.map((p) => (
             <button
               type="button"
@@ -119,10 +134,10 @@ const sel = 'all' as const;
               data-cat={p.sys.cat}
               data-state={pillState(p.sys.cat, sel)}
               data-hi={isHighlight(p.sys) ? '' : undefined}
-              aria-label={`${p.sys.label}: show this category`}
+              aria-label={`${p.sys.name}, ${p.sys.route}`}
               style={compactPointStyle(p)}
             >
-              <span class="fx-blink nx-pill-dot" aria-hidden="true"></span>{p.sys.short}
+              <span class="fx-blink nx-pill-dot" aria-hidden="true"></span><span class="nx-pill-name">{p.sys.short}</span><span class="nx-pill-route">{p.sys.route}</span>
             </button>
           ))}
         </div>
@@ -252,7 +267,7 @@ const sel = 'all' as const;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     font-size: 12px;
     letter-spacing: 0.04em;
     color: var(--fx-muted-navy);
@@ -313,6 +328,105 @@ const sel = 'all' as const;
   .nx-pill[data-state='dim'] { opacity: 0.32; }
   .nx-pill:hover { border-color: var(--fx-light); }
   .nx-pill:focus-visible { opacity: 1; z-index: 3; outline: 2px solid var(--fx-glow); outline-offset: 2px; }
+  .nx-pill-route {
+    display: block;
+    padding-left: 14px;
+    font-size: max(11px, 0.86em);
+    font-weight: 400;
+    line-height: 1.25;
+    color: #8FB8DA;
+  }
+  .nx-pill[data-state='lit'] .nx-pill-route { color: #DCEBF7; }
+
+  /* ---- "All systems" constellation ---- */
+  .nx-cons { z-index: 1; }
+  .nx-cons[data-pending] { opacity: 0; }
+  .nx-cons-in {
+    position: absolute;
+    inset: 0;
+    animation: nx-drift 28s ease-in-out infinite alternate;
+  }
+  @keyframes nx-drift {
+    from { transform: rotate(-1.4deg); }
+    to { transform: rotate(1.4deg); }
+  }
+  .nx-cons-lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .nx-cons-lines line { stroke: #1B3A55; stroke-width: 1; opacity: 0.75; transition: opacity 0.6s, stroke 0.6s; }
+  .nx-cons-lines line[data-k='spoke'] { stroke: #1E4563; opacity: 0.22; }
+  .nx-cons[data-spot] .nx-cons-lines line { opacity: 0.3; }
+  .nx-cons[data-spot] .nx-cons-lines line[data-k='spoke'] { opacity: 0.12; }
+  .nx-cons[data-spot] .nx-cons-lines line[data-lit][data-k='ring'] { stroke: #2E7FC2; opacity: 0.9; }
+  .nx-cons[data-spot] .nx-cons-lines line[data-lit][data-k='spoke'] { stroke: #7CC4FF; opacity: 0.95; stroke-width: 1.3; }
+  .nx-cp {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(calc(var(--x, 0) * 1px - 50%), calc(var(--y, 0) * 1px - 50%));
+    pointer-events: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: opacity 0.6s;
+  }
+  .nx-cp-tag {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 1px 5px;
+    border-radius: 20px;
+    background: #06192A;
+    border: 1px solid #23415B;
+    color: #C9D9E6;
+    transition: background 0.4s, border-color 0.4s, color 0.4s, transform 0.25s;
+  }
+  .nx-cp-route { display: none; font-weight: 400; color: #8FB8DA; }
+  .nx-cp-route::before { content: ' · '; }
+  .nx-cp-dot { display: none; }
+  .nx-cons[data-spot] .nx-cp:not([data-lit]) { opacity: 0.35; }
+  .nx-cp[data-lit] .nx-cp-tag { background: var(--fx-blue); border-color: var(--fx-light); color: #FFFFFF; }
+  .nx-cp[data-lit] .nx-cp-route { color: #DCEBF7; }
+  /* Pill mode hover: enlarge and show the route. */
+  .nx-cons[data-mode='pill'] .nx-cp:hover { z-index: 5; opacity: 1; }
+  .nx-cons[data-mode='pill'] .nx-cp:hover .nx-cp-tag { transform: scale(1.15); border-color: var(--fx-light); color: #FFFFFF; }
+  .nx-cp:hover .nx-cp-route { display: inline; }
+  /* Dot mode: every system is a dot; names show for the spotlit category
+     (and on hover), at positions that don't overlap. */
+  .nx-cons[data-mode='dot'] .nx-cp { width: 22px; height: 22px; }
+  .nx-cons[data-mode='dot'] .nx-cp-dot {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--fx-mid);
+    box-shadow: 0 0 6px rgba(71, 157, 231, 0.5);
+  }
+  .nx-cons[data-mode='dot'] .nx-cp[data-lit] .nx-cp-dot { background: var(--fx-light); box-shadow: 0 0 10px var(--fx-glow); }
+  .nx-cons[data-mode='dot'] .nx-cp-tag {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(calc(var(--lx, 0) * 1px - 50%), calc(var(--ly, 0) * 1px - 50%));
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s, visibility 0s linear 0.5s;
+  }
+  .nx-cons[data-mode='dot'] .nx-cp[data-lit] .nx-cp-tag,
+  .nx-cons[data-mode='dot'] .nx-cp:hover .nx-cp-tag {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.5s, visibility 0s;
+  }
+  .nx-cons[data-mode='dot'] .nx-cp:hover { z-index: 5; }
+  .nx-cons[data-mode='dot'] .nx-cp[data-lit]:not(:hover) .nx-cp-route { display: none; }
+
   .nx-pill-dot {
     display: inline-block;
     width: 6px; height: 6px;
@@ -420,7 +534,11 @@ const sel = 'all' as const;
       transform-origin: 0 50%;
       font-size: calc(var(--u) * 11px);
       padding: 0.28em 0.7em 0.28em 0.6em;
+      /* Never past the screen edge: long routes wrap instead. */
+      max-width: calc(50% + 14px - max(var(--mx) * 1px, var(--mx) * -1px) * var(--u));
+      white-space: normal;
     }
+
     .nx .nx-pill[data-m][style*='--mtx:-100%'] { transform-origin: 100% 50%; }
     .nx .nx-pill-dot { width: 5px; height: 5px; margin-right: 6px; vertical-align: 1px; }
     .nx-core {
@@ -451,7 +569,7 @@ const sel = 'all' as const;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .nx-r1, .nx-r2, .nx-r3 { animation: none; }
+    .nx-r1, .nx-r2, .nx-r3, .nx-cons-in { animation: none; }
     .nx-layer { transition: none; }
   }
 </style>
@@ -459,16 +577,26 @@ const sel = 'all' as const;
 <script>
   import { CATEGORIES, type CategoryId, type SystemCat } from '../../data/integrations';
   import { CYCLE_CATS, HERO_SET_CAT, COMPACT_SET_CAT, lineLook, pillState } from '../../lib/nucleus';
+  import { layoutPills, layoutDots, type Box, type Node } from '../../lib/constellation';
 
-  // "All systems" (the default) cycles through the categories in chip order,
-  // one ring every 5.5s (a category with more systems than fit one ring gets
-  // two). The category on screen gets a subtle outline on its chip.
-  // A category chip (or one of its pills) locks the orb on that category.
-  // "All systems" clears the lock, jumps to the next category and restarts
-  // the timer. Reduced motion: no cycling; "All systems" shows the common set.
-  const CYCLE_MS = 5500;
+  // "All systems" (the default): every system at once in a constellation that
+  // drifts slowly. Every 4s the spotlight moves to the next category in chip
+  // order: its systems brighten with full-strength lines to the nucleus, the
+  // rest dim, and its chip gets a subtle outline.
+  // A category chip (or any of its systems) locks the orb on that category:
+  // only its systems, as full pills with routes. "All systems" brings the
+  // constellation back and restarts the spotlight on the next category.
+  // Reduced motion: the full constellation, no drift, no spotlight.
+  const SPOT_MS = 4000;
+  const NS = 'http://www.w3.org/2000/svg';
   const root = document.querySelector<HTMLElement>('[data-nucleus]');
   if (root) {
+    const nx = root.querySelector<HTMLElement>('.nx')!;
+    const core = root.querySelector<HTMLElement>('.nx-core')!;
+    const ringSvg = root.querySelector<SVGElement>('.nx-r1')!;
+    const cons = root.querySelector<HTMLElement>('[data-cons]')!;
+    const svg = root.querySelector<SVGSVGElement>('[data-cons-lines]')!;
+    const cps = Array.from(root.querySelectorAll<HTMLButtonElement>('.nx-cp'));
     const hLayers = Array.from(root.querySelectorAll<HTMLElement>('.nx-hlayer'));
     const cLayers = Array.from(root.querySelectorAll<HTMLElement>('.nx-clayer'));
     const lines = Array.from(root.querySelectorAll<HTMLElement>('.nx-line[data-kind]'));
@@ -478,44 +606,145 @@ const sel = 'all' as const;
     // Same query as the compact-ring CSS.
     const compact = window.matchMedia('(max-width: 639px), (min-width: 861px) and (max-width: 1100px)');
 
-    const partsOf = (map: (SystemCat | null)[], cat: SystemCat) =>
-      map.flatMap((c, i) => (c === cat ? [i] : []));
+    /* ---------- constellation layout ---------- */
+    let consLines: SVGLineElement[] = [];
+    const layout = () => {
+      cons.dataset.mode = 'pill'; // measure labels at pill size
+      const sizes = cps.map((el) => {
+        const t = el.querySelector<HTMLElement>('.nx-cp-tag')!;
+        return [t.offsetWidth, t.offsetHeight];
+      });
+      const n = nx.getBoundingClientRect();
+      const c = core.getBoundingClientRect();
+      const cx = c.left + c.width / 2 - n.left;
+      const cy = c.top + c.height / 2 - n.top;
+      // Keep clear of the core and its glow ring.
+      const coreR = Math.max(c.width / 2, ringSvg.getBoundingClientRect().width * 0.235) + 4;
 
-    // cat: index into CYCLE_CATS; part: which ring of that category.
-    let state = { locked: null as SystemCat | null, cat: 0, part: 0 };
-    const visibleParts = () => partsOf(compact.matches ? COMPACT_SET_CAT : HERO_SET_CAT, CYCLE_CATS[state.cat]).length;
+      // The free area around the orb, all inside the first screen: below the
+      // nav (or the hero copy, when it sits above), beside the copy, above the
+      // "90+ systems" line and the chips.
+      const nav = document.querySelector('.fx-nav')?.getBoundingClientRect();
+      const copy = document.querySelector('.hero-copy')!.getBoundingClientRect();
+      const beside = copy.right <= n.left + 10;
+      const vw = document.documentElement.clientWidth;
+      const below = ['.nx-count', '.nx-chips']
+        .map((s) => root.querySelector(s)!.getBoundingClientRect())
+        .filter((r) => r.height > 0)
+        .map((r) => r.top);
+      const area = {
+        left: beside ? copy.right + 18 : 10,
+        right: vw - 10,
+        top: Math.max(nav ? nav.bottom + 8 : 0, beside ? 0 : copy.bottom + 10),
+        bottom: Math.min(...below) - 8,
+      };
+      const inset = (m: number): Box => ({
+        left: area.left - n.left + m,
+        right: area.right - n.left - m,
+        top: area.top - n.top + m,
+        bottom: area.bottom - n.top - m,
+      });
+      const fresh = (): Node[] =>
+        cps.map((el, i) => ({ cat: el.dataset.cat as SystemCat, w: sizes[i][0], h: sizes[i][1], x: 0, y: 0, ring: 0, ang: 0, lx: 0, ly: 0 }));
+
+      // Pills where all 95 fit at 11px without overlaps; dots otherwise.
+      let res = compact.matches ? null : layoutPills(fresh(), CYCLE_CATS, cx, cy, coreR, inset(12));
+      let mode: 'pill' | 'dot' = 'pill';
+      if (!res || !res.ok) {
+        // Dots may sit over the decorative glow ring; only the core itself is kept clear.
+        res = layoutDots(fresh(), CYCLE_CATS, cx, cy, c.width / 2 + 6, inset(6));
+        mode = 'dot';
+      }
+      const nodes = res.nodes;
+      cons.dataset.mode = mode;
+      cps.forEach((el, i) => {
+        const p = nodes[i];
+        el.style.setProperty('--x', p.x.toFixed(1));
+        el.style.setProperty('--y', p.y.toFixed(1));
+        el.style.setProperty('--lx', p.lx.toFixed(1));
+        el.style.setProperty('--ly', p.ly.toFixed(1));
+      });
+      cons.style.transformOrigin = `${cx}px ${cy}px`;
+      cons.querySelector<HTMLElement>('.nx-cons-in')!.style.transformOrigin = `${cx}px ${cy}px`;
+
+      // Mesh: each ring joined in order around the nucleus, plus a spoke from
+      // every system to the nucleus.
+      svg.replaceChildren();
+      svg.setAttribute('width', String(n.width));
+      svg.setAttribute('height', String(n.height));
+      const add = (x1: number, y1: number, x2: number, y2: number, k: string, cats: string) => {
+        const l = document.createElementNS(NS, 'line');
+        l.setAttribute('x1', x1.toFixed(1));
+        l.setAttribute('y1', y1.toFixed(1));
+        l.setAttribute('x2', x2.toFixed(1));
+        l.setAttribute('y2', y2.toFixed(1));
+        l.dataset.k = k;
+        l.dataset.cats = cats;
+        svg.append(l);
+      };
+      for (const ring of [0, 1, 2]) {
+        const on = nodes.filter((p) => p.ring === ring).sort((a, b) => a.ang - b.ang);
+        on.forEach((a, k) => {
+          const b = on[(k + 1) % on.length];
+          if (a !== b) add(a.x, a.y, b.x, b.y, 'ring', `${a.cat} ${b.cat}`);
+        });
+      }
+      for (const p of nodes) {
+        const d = Math.hypot(p.x - cx, p.y - cy) || 1;
+        add(p.x, p.y, cx + ((p.x - cx) / d) * coreR, cy + ((p.y - cy) / d) * coreR, 'spoke', p.cat);
+      }
+      consLines = Array.from(svg.querySelectorAll('line'));
+      cons.removeAttribute('data-pending');
+    };
+
+    /* ---------- state ---------- */
+    const partsOf = (map: SystemCat[], cat: SystemCat) => map.flatMap((c, i) => (c === cat ? [i] : []));
+    let state = { locked: null as SystemCat | null, spot: 0, part: 0 };
+    const visibleParts = (cat: SystemCat) => partsOf(compact.matches ? COMPACT_SET_CAT : HERO_SET_CAT, cat).length;
 
     const render = () => {
-      const common = reduce.matches && !state.locked;
-      const cat = CYCLE_CATS[state.cat];
-      const pick = (map: (SystemCat | null)[]) => {
-        if (common) return 0;
-        const parts = partsOf(map, cat);
+      const L = state.locked;
+      cons.toggleAttribute('data-on', !L);
+      const pick = (map: SystemCat[]) => {
+        if (!L) return -1;
+        const parts = partsOf(map, L);
         return parts[Math.min(state.part, parts.length - 1)];
       };
       const h = pick(HERO_SET_CAT);
       const c = pick(COMPACT_SET_CAT);
       hLayers.forEach((l) => l.toggleAttribute('data-on', Number(l.dataset.set) === h));
       cLayers.forEach((l) => l.toggleAttribute('data-on', Number(l.dataset.cset) === c));
-      const sel: CategoryId = state.locked ?? 'all';
-      lines.forEach((el) => {
-        const k = lineLook(
-          el.dataset.kind as 'ring' | 'cross' | 'spoke',
-          el.dataset.ca as SystemCat,
-          (el.dataset.cb || null) as SystemCat | null,
-          Number(el.dataset.i),
-          sel,
-        );
-        el.style.setProperty('--c', k.color);
-        el.style.setProperty('--o', String(k.opacity));
-        el.style.setProperty('--h', `${k.h}px`);
-        el.classList.toggle('nx-flow', k.flow);
+
+      const spotting = !L && !reduce.matches;
+      const spot = CYCLE_CATS[state.spot];
+      cons.toggleAttribute('data-spot', spotting);
+      cps.forEach((el) => el.toggleAttribute('data-lit', spotting && el.dataset.cat === spot));
+      consLines.forEach((l) => {
+        const cats = l.dataset.cats!.split(' ');
+        l.toggleAttribute('data-lit', spotting && cats.every((x) => x === spot));
       });
-      pills.forEach((p) => (p.dataset.state = pillState(p.dataset.cat as SystemCat, sel)));
+
+      const sel: CategoryId = L ?? 'all';
+      if (L) {
+        lines.forEach((el) => {
+          const k = lineLook(
+            el.dataset.kind as 'ring' | 'cross' | 'spoke',
+            el.dataset.ca as SystemCat,
+            (el.dataset.cb || null) as SystemCat | null,
+            Number(el.dataset.i),
+            sel,
+          );
+          el.style.setProperty('--c', k.color);
+          el.style.setProperty('--o', String(k.opacity));
+          el.style.setProperty('--h', `${k.h}px`);
+          el.classList.toggle('nx-flow', k.flow);
+        });
+        pills.forEach((p) => (p.dataset.state = pillState(p.dataset.cat as SystemCat, sel)));
+      }
       chips.forEach((ch, i) => {
         const id = CATEGORIES[i].id;
         ch.setAttribute('aria-pressed', String(id === sel));
-        ch.toggleAttribute('data-current', !state.locked && !common && id === cat);
+        ch.toggleAttribute('data-current', spotting && id === spot);
       });
       // Phones: the chip row scrolls sideways; keep the active chip in view
       // (moves the row only, never the page).
@@ -531,15 +760,13 @@ const sel = 'all' as const;
 
     const tick = () => {
       if (document.hidden) return;
-      const n = visibleParts();
       if (state.locked) {
-        // Locked: stay on the category (rotate its rings if it has two).
+        // Locked: stay on the category (alternate its rings if it has two).
+        const n = visibleParts(state.locked);
         if (n < 2) return;
         state = { ...state, part: (state.part + 1) % n };
-      } else if (state.part + 1 < n) {
-        state = { ...state, part: state.part + 1 };
       } else {
-        state = { ...state, cat: (state.cat + 1) % CYCLE_CATS.length, part: 0 };
+        state = { ...state, spot: (state.spot + 1) % CYCLE_CATS.length };
       }
       render();
     };
@@ -547,14 +774,15 @@ const sel = 'all' as const;
     let timer: number | undefined;
     const restart = () => {
       window.clearInterval(timer);
-      timer = reduce.matches ? undefined : window.setInterval(tick, CYCLE_MS);
+      timer = reduce.matches ? undefined : window.setInterval(tick, SPOT_MS);
     };
 
     const pickCat = (id: CategoryId) => {
       if (id === 'all') {
-        state = { locked: null, cat: (state.cat + 1) % CYCLE_CATS.length, part: 0 };
+        const from = state.locked ? CYCLE_CATS.indexOf(state.locked) : state.spot;
+        state = { locked: null, spot: (from + 1) % CYCLE_CATS.length, part: 0 };
       } else {
-        state = { locked: id, cat: CYCLE_CATS.indexOf(id), part: 0 };
+        state = { locked: id, spot: CYCLE_CATS.indexOf(id), part: 0 };
       }
       render();
       restart();
@@ -562,15 +790,31 @@ const sel = 'all' as const;
 
     chips.forEach((c, i) => c.addEventListener('click', () => pickCat(CATEGORIES[i].id)));
     pills.forEach((p) => p.addEventListener('click', () => pickCat(p.dataset.cat as CategoryId)));
+    cps.forEach((p) => p.addEventListener('click', () => pickCat(p.dataset.cat as CategoryId)));
     reduce.addEventListener('change', () => {
       render();
       restart();
     });
     compact.addEventListener('change', () => {
       state = { ...state, part: 0 };
+      layout();
       render();
     });
-    render();
-    restart();
+    let rt: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(rt);
+      rt = window.setTimeout(() => {
+        layout();
+        render();
+      }, 150);
+    });
+
+    const go = () => {
+      layout();
+      render();
+      restart();
+    };
+    if (document.fonts?.ready) document.fonts.ready.then(go);
+    else go();
   }
 </script>

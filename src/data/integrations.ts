@@ -53,7 +53,7 @@ const HS = 'HubSpot product';
 const RAW: Record<SystemCat, Row[]> = {
   sf: [
     ['Sales Cloud', SF], ['Service Cloud', SF], ['Salesforce CPQ', SF], ['Experience Cloud', SF],
-    ['Account Engagement (Pardot)', SF, false, 'Account Engagement'], ['Einstein Activity Capture', SF],
+    ['Account Engagement (Pardot)', SF, false, 'Account Engagement'], ['Einstein Activity Capture', SF, false, 'Activity Capture'],
     ['Nonprofit Cloud', SF], ['Financial Services Cloud', SF, false, 'Financial Services'], ['Health Cloud', SF],
     ['Automotive Cloud', SF], ['Marketing Cloud Growth', SF], ['CRM Analytics', SF], ['Salesforce Starter', SF],
   ],
