@@ -159,7 +159,38 @@ export const HERO_SET_CATS: SystemCat[][] = [['sf'], ['hs', 'auto'], ['fin'], ['
 export const NUCLEUS_HIGHLIGHT = 'NIST MEP MEIS';
 
 /** Pre-selected systems when the page loads. */
-export const DEFAULT_STACK = ['Gmail', 'Slack', 'QuickBooks', 'DocuSign', 'Account Engagement (Pardot)'];
+export const DEFAULT_STACK = ['Gmail', 'Slack', 'QuickBooks', 'DocuSign', 'Mailchimp'];
+
+/**
+ * Build your stack: the tools people run alongside Salesforce and HubSpot, so
+ * the Salesforce and HubSpot product groups are left out (they stay in the
+ * hero orb and on /services/integrations). `top` is each group's most common
+ * 5 to 7 systems, shown while the group is collapsed; `rest` sits behind the
+ * "+ N more" pill.
+ */
+const STACK_TOP: Partial<Record<SystemCat, string[]>> = {
+  fin: ['NetSuite', 'QuickBooks', 'Xero', 'Sage Intacct', 'Dynamics 365', 'SAP'],
+  mfg: ['NIST MEP MEIS', 'Epicor', 'Infor', 'Plex', 'JobBOSS'],
+  doc: ['DocuSign', 'Conga Composer', 'Adobe Sign', 'PandaDoc', 'Stripe', 'Chargent'],
+  com: ['Outlook', 'Gmail', 'Microsoft Teams', 'Slack', 'RingCentral', 'Aircall', 'Zoom Phone'],
+  mkt: ['Mailchimp', 'Constant Contact', 'Marketo', 'Eventbrite', 'Zoom Webinars', 'Web forms'],
+  data: ['ZoomInfo', 'Apollo', 'LinkedIn Sales Navigator', 'Clay', 'Gong'],
+  auto: ['Zapier', 'Make', 'Workato', 'MuleSoft', 'Power BI'],
+  np: ['Classy', 'Givebutter', 'iWave', 'Jobber', 'Absorb LMS'],
+};
+export const STACK_PICKER = GROUPS.filter((g) => STACK_TOP[g.id]).map((g) => {
+  const top = STACK_TOP[g.id]!;
+  const all = SYSTEMS.filter((s) => s.cat === g.id);
+  for (const n of top) if (!all.some((s) => s.name === n)) throw new Error(`integrations.ts: ${n} is not in ${g.name}`);
+  return {
+    id: g.id,
+    name: g.name,
+    top: top.map((n) => SYSTEM_BY_NAME.get(n)!),
+    rest: all.filter((s) => !top.includes(s.name)),
+  };
+});
+const PICKABLE = new Set(STACK_PICKER.flatMap((g) => [...g.top, ...g.rest].map((s) => s.name)));
+for (const n of DEFAULT_STACK) if (!PICKABLE.has(n)) throw new Error(`integrations.ts: default stack has ${n}, which Build your stack does not offer`);
 
 // Fail the build if a list above names a system that does not exist.
 for (const n of [...COMMON, ...DEFAULT_STACK, NUCLEUS_HIGHLIGHT]) {
