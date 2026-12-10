@@ -7,16 +7,16 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 | # | Section | Component | Notes |
 |---|---|---|---|
 | 1 | Nav (navy) | `src/components/Nav.astro` | Shared by every page. Services (dropdown of the six service pages), Work (`/#work`), Pricing, Health Check, About, Contact, each highlighted on its page, "Free Org Diagnostic" pill. |
-| 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" 28 systems (12 on phones and at 861-1100px), 7 category chips, auto-tour every 3.4s until the visitor clicks. Fits above the fold. "Watch in 30 seconds" opens the 30-second film (`public/media/`) in a popup (`FilmModal.astro`). No caption or credential strip. |
+| 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" Every system in `integrations.ts` (95) appears: one ring of up to 16 at a time, cross-fading to the next set every 5.5s (most common 16 first, then category sets). Phones and 861-1100px show a ring of up to 12, cycling the same way. "90+ systems connected" under the orb, then "All systems" plus 10 category chips; a chip or pill click jumps to that category and stops the cycle until "All systems". Reduced motion: no cycling, the common 16 only. Fits above the fold. "Watch in 30 seconds" opens the 30-second film (`public/media/`) in a popup (`FilmModal.astro`). No caption or credential strip. |
 | 3 | Big numbers | `src/components/home/Numbers.astro` | 100+, 40+, 5.0, 2. |
-| 4 | Build your stack | `src/components/home/BuildStack.astro` | 42 toggle chips in 6 groups; personal integration map; selection flows into the diagnostic form. |
+| 4 | Build your stack | `src/components/home/BuildStack.astro` | Every system as a toggle chip, one category tab at a time (10 tabs, each with a count of selected systems; selections persist across tabs); personal integration map; selection flows into the diagnostic form. |
 | 5 | Capabilities (tabs) | `src/components/home/Capabilities.astro` | Architecture, Migration, Integration, Stewardship. |
 | 6 | Selected work | `src/components/home/SelectedWork.astro` | The four launch case studies as an editorial list: full-width rows, thin rules, a short outcome headline on the left, the original label and sentence (exact copy) on the right. No cards, no numbers. |
 | 7 | Path | `src/components/home/Path.astro` | Diagnose, Blueprint, Execute, Steward as a horizontal timeline (one line, diamond markers; name and timing above, description below). Two rows of two on tablets, vertical down the left on phones. |
 | 8 | Industries (navy) | `src/components/home/Industries.astro` | Six industries. |
 | 9 | Testimonials + logo wall | `src/components/home/Testimonials.astro` | Three Upwork reviews, exact text (J.M. featured). Logo wall hidden behind `SHOW_LOGOS = false`. |
 | 10 | Company / founders | `src/components/home/Founders.astro` | Spec copy plus the husband-and-wife framing, headshots, bios, "Read the full story" link to `/about`. |
-| 11 | Closing CTA (navy) | `src/components/home/ClosingCTA.astro` | "Start with a free Org Diagnostic.", one line of copy, "Request your diagnostic" button to `/health-check#diagnostic` (carries the Build your stack selection), "Book a 30-minute call" (Calendly). The form itself lives on `/health-check`. |
+| 11 | Closing CTA (navy) | `src/components/home/ClosingCTA.astro` | "Start with a free Org Diagnostic.", one line of copy, "Request your diagnostic" button to `/health-check#diagnostic` (carries the Build your stack selection), "Book a 30-minute call" (Google Calendar booking). The form itself lives on `/health-check`. |
 | 12 | Footer (navy) | `src/components/Footer.astro` | Shared by every page. |
 
 Systems, categories and connection routes for sections 2 and 6 live in `src/data/integrations.ts` (routes pending Derek's confirmation). Geometry is in `src/lib/nucleus.ts`.
@@ -38,7 +38,7 @@ The homepage has 13 sections, top to bottom.
 **Contents:**
 - **Headline (Newsreader, large):** *"Your CRM isn't working. We'll fix it."* (working copy — may refine at build)
 - **Subheadline (Inter, smaller):** *"Salesforce and HubSpot consulting without the agency overhead. Five years in. 100+ projects delivered. Women-owned."*
-- **Primary CTA button:** `Fix my CRM →` — filled, dark blue (`#0C5494`), links to Calendly
+- **Primary CTA button:** `Fix my CRM →` — filled, dark blue (`#0C5494`), links to Google Calendar booking
 - **Secondary CTA button:** `See our work` — outlined, scrolls to logo carousel (Section 4)
 
 **Visual:**

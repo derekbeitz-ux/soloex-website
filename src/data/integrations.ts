@@ -1,113 +1,168 @@
 /**
- * Systems, categories and connection routes for the homepage
- * "nucleus" (hero) and "Build your stack" sections.
+ * Every system Soloex connects to Salesforce and HubSpot. One list drives the
+ * hero nucleus, "Build your stack", the /services/integrations systems list
+ * and the "90+ systems connected" count.
  *
- * Copied from the approved Concept E / Flagship spec.
- * DEREK TO CONFIRM: every entry in ROUTES below. Each one is shown to
- * visitors under the system's name on the "Your integration map" panel.
- * Edit a route here and both sections pick it up on the next build.
+ * Rules:
+ * - Never put a client name in this file. Products and connectors only.
+ * - `route` is how the system connects. Where Derek's list names a route
+ *   (e.g. NetSuite via Celigo) it is also shown in the label (`given: true`).
+ * - DEREK TO CONFIRM: routes marked UNSURE below were filled in as
+ *   "native app" or "via API" by best judgement (2026-12-09).
  */
 
-export type CategoryId = 'all' | 'fin' | 'mfg' | 'doc' | 'com' | 'mkt' | 'data';
+export type CategoryId = 'all' | 'sf' | 'hs' | 'fin' | 'mfg' | 'doc' | 'com' | 'mkt' | 'data' | 'auto' | 'np';
+export type SystemCat = Exclude<CategoryId, 'all'>;
 
-export interface Category {
-  id: CategoryId;
-  /** Chip label under the hero nucleus. */
+export interface System {
+  /** Unique name: used in ?stack= URLs, the integration map and the form. */
   name: string;
-  /** Caption eyebrow (rendered uppercase by CSS). */
-  title: string;
-  /** Caption sentence. */
-  text: string;
+  /** What visitors see on pills and chips (name plus route where one is given). */
+  label: string;
+  /** Shorter label for the compact phone nucleus, when the name is long. */
+  short: string;
+  route: string;
+  cat: SystemCat;
 }
 
-/** Hero nucleus categories, in auto-tour order. */
-export const CATEGORIES: Category[] = [
-  { id: 'all', name: 'All systems', title: '28 systems · one nucleus', text: 'Salesforce and HubSpot at the center. Everything else wired in, synced both ways.' },
-  { id: 'fin', name: 'Finance + ERP', title: 'Finance + ERP', text: 'Closed-won becomes a sales order. Invoices, payments and AR flow back to the account.' },
-  { id: 'mfg', name: 'Manufacturing', title: 'Manufacturing', text: 'Quotes, orders and live inventory from the shop floor, plus MEIS-ready impact data.' },
-  { id: 'doc', name: 'Contracts + Payments', title: 'Contracts + Payments', text: 'Quotes generated from the record, signed, filed and paid without anyone re-keying.' },
-  { id: 'com', name: 'Email + Phone', title: 'Email, phone + Teams', text: 'Calls and email logged automatically. Deal alerts and closed-won handoffs in Slack.' },
-  { id: 'mkt', name: 'Marketing + Events', title: 'Marketing + Events', text: 'Every registration becomes a campaign member. Engagement on every contact.' },
-  { id: 'data', name: 'Data + Fundraising', title: 'Data + Fundraising', text: 'Firmographics on every account. Donations and wealth screening for nonprofits.' },
+export interface Group {
+  id: SystemCat;
+  /** Full group name (Build your stack tabs, services page). */
+  name: string;
+  /** Short chip label under the hero nucleus. */
+  chip: string;
+}
+
+export const GROUPS: Group[] = [
+  { id: 'sf', name: 'Salesforce products', chip: 'Salesforce' },
+  { id: 'hs', name: 'HubSpot products', chip: 'HubSpot' },
+  { id: 'fin', name: 'Finance + ERP', chip: 'Finance + ERP' },
+  { id: 'mfg', name: 'Manufacturing + MEP', chip: 'Manufacturing' },
+  { id: 'doc', name: 'Contracts + payments', chip: 'Contracts' },
+  { id: 'com', name: 'Email, phone + teams', chip: 'Email + phone' },
+  { id: 'mkt', name: 'Marketing + events', chip: 'Marketing' },
+  { id: 'data', name: 'Data + prospecting', chip: 'Data' },
+  { id: 'auto', name: 'Automation + BI', chip: 'Automation' },
+  { id: 'np', name: 'Nonprofit + other', chip: 'Nonprofit + other' },
 ];
 
-/** The 28 systems on the hero nucleus, in ring order (even index = inner ring, odd = outer ring). */
-export const NUCLEUS_SYSTEMS: [name: string, category: Exclude<CategoryId, 'all'>][] = [
-  ['NetSuite', 'fin'], ['QuickBooks', 'fin'], ['SAP', 'fin'], ['Sage Intacct', 'fin'], ['Deltek', 'fin'], ['Dynamics 365', 'fin'],
-  ['Epicor', 'mfg'], ['NIST MEIS', 'mfg'], ['Infor', 'mfg'], ['JobBOSS', 'mfg'], ['Plex', 'mfg'],
-  ['DocuSign', 'doc'], ['Stripe', 'doc'], ['Chargent', 'doc'], ['Conga', 'doc'],
-  ['RingCentral', 'com'], ['Slack', 'com'], ['Outlook', 'com'], ['Gmail', 'com'],
-  ['Eventbrite', 'mkt'], ['Pardot', 'mkt'], ['Mailchimp', 'mkt'], ['Cvent', 'mkt'], ['Zoom Webinars', 'mkt'],
-  ['Apollo', 'data'], ['ZoomInfo', 'data'], ['Classy', 'data'], ['iWave', 'data'],
-];
+// [name, route, route given in Derek's list?, short label?]
+type Row = [name: string, route: string, given?: boolean, short?: string];
+const SF = 'Salesforce product';
+const HS = 'HubSpot product';
 
-/** Mesh cross-links between nucleus systems, as index pairs into NUCLEUS_SYSTEMS. */
-export const NUCLEUS_CROSS_LINKS: [number, number][] = [
-  [0, 12], [1, 12], [0, 6], [4, 6], [6, 7], [8, 7], [12, 11], [11, 17],
-  [14, 0], [16, 20], [20, 25], [18, 20], [19, 26], [26, 12], [25, 27], [2, 1],
-];
-
-/** The system highlighted on the nucleus even when not selected. */
-export const NUCLEUS_HIGHLIGHT = 'NIST MEIS';
-
-/**
- * How each system connects to Salesforce / HubSpot.
- * DEREK TO CONFIRM before launch.
- */
-export const ROUTES: Record<string, string> = {
-  'NetSuite': 'via Celigo',
-  'QuickBooks': 'via Breadwinner',
-  'Sage Intacct': 'Intacct native connector',
-  'Dynamics 365': 'via Workato',
-  'SAP': 'via MuleSoft',
-  'Acumatica': 'native connector',
-  'Deltek': 'via Workato',
-  'Epicor': 'via custom API',
-  'Infor': 'via iPaaS',
-  'Plex': 'via custom API',
-  'JobBOSS': 'via custom API',
-  'Global Shop': 'via custom API',
-  'NIST MEIS': 'MEIS-ready export',
-  'DocuSign': 'native app',
-  'Conga': 'native app',
-  'Adobe Sign': 'native app',
-  'PandaDoc': 'native app',
-  'Stripe': 'Stripe connector',
-  'Chargent': 'native app',
-  'Authorize.net': 'via Chargent',
-  'Outlook': 'Einstein Activity Capture',
-  'Gmail': 'Einstein Activity Capture',
-  'RingCentral': 'native CTI',
-  'Aircall': 'native CTI',
-  'Zoom Phone': 'native CTI',
-  'Slack': 'native Slack app',
-  'Asana': 'native app',
-  'Jira': 'native app',
-  'Account Engagement': 'native (Pardot)',
-  'Mailchimp': 'native app',
-  'Constant Contact': 'native app',
-  'Eventbrite': 'campaign sync',
-  'Cvent': 'campaign sync',
-  'Zoom Webinars': 'campaign sync',
-  'GoToWebinar': 'campaign sync',
-  'Web forms': 'Web-to-Lead or Apex REST',
-  'ZoomInfo': 'native app',
-  'Apollo': 'native app',
-  'D&B': 'native app',
-  'Classy': 'native app',
-  'Givebutter': 'native app',
-  'iWave': 'native app',
+const RAW: Record<SystemCat, Row[]> = {
+  sf: [
+    ['Sales Cloud', SF], ['Service Cloud', SF], ['Salesforce CPQ', SF], ['Experience Cloud', SF],
+    ['Account Engagement (Pardot)', SF, false, 'Account Engagement'], ['Einstein Activity Capture', SF],
+    ['Nonprofit Cloud', SF], ['Financial Services Cloud', SF, false, 'Financial Services'], ['Health Cloud', SF],
+    ['Automotive Cloud', SF], ['Marketing Cloud Growth', SF], ['CRM Analytics', SF], ['Salesforce Starter', SF],
+  ],
+  hs: [
+    ['Sales Hub', HS], ['Marketing Hub', HS], ['Content Hub (CMS)', HS, false, 'Content Hub'], ['Operations Hub', HS],
+    ['Service Hub', HS], ['Commerce Hub', HS], ['Breeze Intelligence', HS],
+  ],
+  fin: [
+    ['NetSuite', 'via Celigo', true], ['QuickBooks', 'via Breadwinner', true], ['Xero', 'via Breadwinner', true],
+    ['Sage Intacct', 'Intacct native connector'],
+    ['Sage PFW', 'via API'], // UNSURE
+    ['MYOB', 'via API'], // UNSURE
+    ['Dynamics 365', 'via Workato'], ['SAP', 'via MuleSoft'], ['Acumatica', 'native connector'], ['Deltek', 'via Workato'],
+    ['iMIS', 'via API'], // UNSURE
+  ],
+  mfg: [
+    ['NIST MEP MEIS', 'MEIS-ready export'], ['Epicor', 'via custom API'], ['Infor', 'via iPaaS'], ['Plex', 'via custom API'],
+    ['JobBOSS', 'via custom API'], ['Global Shop', 'via custom API'],
+  ],
+  doc: [
+    ['DocuSign', 'native app'], ['Conga Composer', 'native app'], ['Conga Sign', 'native app'], ['Adobe Sign', 'native app'],
+    ['PandaDoc', 'native app'], ['Stripe', 'Stripe connector'], ['Chargent', 'native app'], ['Authorize.net', 'via Chargent'],
+  ],
+  com: [
+    ['Outlook', 'Einstein Activity Capture'], ['Gmail', 'Einstein Activity Capture'], ['Microsoft Teams', 'native app'],
+    ['Slack', 'native Slack app'], ['Google Workspace', 'native app'], ['RingCentral', 'native CTI'], ['Aircall', 'native CTI'],
+    ['Zoom Phone', 'native CTI'], ['Frontspin', 'native app'], ['Asana', 'native app'], ['Jira', 'native app'],
+    ['Monday.com', 'native app'], // UNSURE
+    ['Intercom', 'native app'],
+    ['Discourse', 'via API'], // UNSURE
+    ['WeChat', 'via API'], // UNSURE
+  ],
+  mkt: [
+    ['Mailchimp', 'native app'], ['Constant Contact', 'native app'], ['Marketo', 'native app'], ['Eloqua', 'native app'],
+    ['Customer.io', 'via API'], // UNSURE
+    ['Eventbrite', 'via Beaufort 12', true], ['Cvent', 'campaign sync'], ['Zoom Webinars', 'campaign sync'],
+    ['GoToWebinar', 'campaign sync'],
+    ['CPA Academy', 'via API'], // UNSURE
+    ['WordPress', 'native app'], ['Gravity Forms', 'native app'], ['Web forms', 'Web-to-Lead or Apex REST'],
+  ],
+  data: [
+    ['ZoomInfo', 'native app'], ['Apollo', 'native app'], ['Seamless.ai', 'native app'], ['Clay', 'native app'],
+    ['LinkedIn Sales Navigator', 'native app', false, 'Sales Navigator'], ['D&B', 'native app'], ['Gong', 'native app'],
+    ['La Growth Machine', 'native app'], // UNSURE
+  ],
+  auto: [
+    ['Zapier', 'native app'], ['Make', 'native app'], ['Workato', 'native app'], ['Boomi', 'native app'],
+    ['MuleSoft', 'Salesforce product'], ['Power BI', 'native app'], ['DLRS', 'native app'],
+    ['Keragon', 'native app'], // UNSURE
+  ],
+  np: [
+    ['Classy', 'native app'], ['Givebutter', 'native app'], ['iWave', 'native app'],
+    ['Jobber', 'via API'], // UNSURE
+    ['Absorb LMS', 'via API'], // UNSURE
+    ['Spruce Health', 'via API'], // UNSURE
+  ],
 };
 
-/** "Build your stack" toggle groups (group label rendered uppercase by CSS). */
-export const STACK_GROUPS: [group: string, systems: string[]][] = [
-  ['Finance + ERP', ['NetSuite', 'QuickBooks', 'Sage Intacct', 'Dynamics 365', 'SAP', 'Acumatica', 'Deltek']],
-  ['Manufacturing', ['Epicor', 'Infor', 'Plex', 'JobBOSS', 'Global Shop', 'NIST MEIS']],
-  ['Contracts + Payments', ['DocuSign', 'Conga', 'Adobe Sign', 'PandaDoc', 'Stripe', 'Chargent', 'Authorize.net']],
-  ['Email, Phone + Teams', ['Outlook', 'Gmail', 'RingCentral', 'Aircall', 'Zoom Phone', 'Slack', 'Asana', 'Jira']],
-  ['Marketing + Events', ['Account Engagement', 'Mailchimp', 'Constant Contact', 'Eventbrite', 'Cvent', 'Zoom Webinars', 'GoToWebinar', 'Web forms']],
-  ['Data + Fundraising', ['ZoomInfo', 'Apollo', 'D&B', 'Classy', 'Givebutter', 'iWave']],
+export const SYSTEMS: System[] = GROUPS.flatMap((g) =>
+  RAW[g.id].map(([name, route, given, short]) => ({
+    name,
+    route,
+    cat: g.id,
+    label: given ? `${name} ${route}` : name,
+    short: short ?? name,
+  })),
+);
+
+export const SYSTEM_BY_NAME = new Map(SYSTEMS.map((s) => [s.name, s]));
+
+/** "90+": the count rounded down to the nearest ten. */
+export const SYSTEM_COUNT_LABEL = `${Math.floor(SYSTEMS.length / 10) * 10}+ systems connected`;
+
+/** How each system connects (shown on the "Your integration map" panel). */
+export const ROUTES: Record<string, string> = Object.fromEntries(SYSTEMS.map((s) => [s.name, s.route]));
+
+/** Build your stack and the services page: [group name, system names]. */
+export const STACK_GROUPS: [group: string, systems: string[]][] = GROUPS.map((g) => [
+  g.name,
+  SYSTEMS.filter((s) => s.cat === g.id).map((s) => s.name),
+]);
+
+/** Hero chips: "All systems" plus one per group. */
+export const CATEGORIES: { id: CategoryId; name: string }[] = [
+  { id: 'all', name: 'All systems' },
+  ...GROUPS.map((g) => ({ id: g.id as CategoryId, name: g.chip })),
 ];
 
+/**
+ * The most common systems: the hero's opening set, and the only set shown
+ * when the visitor prefers reduced motion. First 12 = the compact ring.
+ */
+export const COMMON = [
+  'Sales Cloud', 'Marketing Hub', 'NetSuite', 'QuickBooks', 'DocuSign', 'Slack',
+  'Outlook', 'Account Engagement (Pardot)', 'Stripe', 'Mailchimp', 'ZoomInfo', 'Zapier',
+  'Gmail', 'Sales Hub', 'RingCentral', 'Eventbrite',
+];
+
+/** After the common set, the hero cycles through these groupings (about 16 each). */
+export const HERO_SET_CATS: SystemCat[][] = [['sf'], ['hs', 'auto'], ['fin'], ['mfg', 'doc'], ['com'], ['mkt'], ['data', 'np']];
+
+/** Highlighted on the nucleus even when not selected. */
+export const NUCLEUS_HIGHLIGHT = 'NIST MEP MEIS';
+
 /** Pre-selected systems when the page loads. */
-export const DEFAULT_STACK = ['Gmail', 'Slack', 'QuickBooks', 'DocuSign', 'Account Engagement'];
+export const DEFAULT_STACK = ['Gmail', 'Slack', 'QuickBooks', 'DocuSign', 'Account Engagement (Pardot)'];
+
+// Fail the build if a list above names a system that does not exist.
+for (const n of [...COMMON, ...DEFAULT_STACK, NUCLEUS_HIGHLIGHT]) {
+  if (!SYSTEM_BY_NAME.has(n)) throw new Error(`integrations.ts: unknown system ${n}`);
+}

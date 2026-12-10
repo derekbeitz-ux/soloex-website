@@ -121,7 +121,7 @@ Body text on white will default to a slightly desaturated navy/charcoal such as 
 | 2 | Services | Implement · Migrate · Optimize detail |
 | 3 | About | Founder story, Kristin, women-owned, WBENC |
 | 4 | Process | 6-step engagement walkthrough |
-| 5 | Contact | Calendly + form + email/phone |
+| 5 | Contact | Google Calendar booking + form + email/phone |
 
 ### 4.2 Pages (future, not at launch)
 - Resources / Tools (lead magnets, audit templates, guides)
@@ -214,9 +214,9 @@ The 6-step process used on the Process page:
 - Interior secondary: **See our process** or **Read more**
 
 ### 6.3 Booking destination
-All three primary CTAs route to the same Calendly link:
+All three primary CTAs route to the same Google Calendar booking link:
 
-**https://calendly.com/derek-beitz-soloex/30min** — 30-minute meeting
+**https://calendar.app.google/k9dFt5Mes3cMu4pd7** — 30-minute meeting
 
 A small copy note: "audit" implies a longer deliverable than 30 minutes can provide. We may adjust the "Request your free CRM audit" wording to "Request a free CRM review" during copy drafting. Final wording TBD at build time.
 
@@ -230,7 +230,7 @@ A small copy note: "audit" implies a longer deliverable than 30 minutes can prov
 | Operations/billing | `operations@soloex.io` |
 | Phone | (717) 609-6032 |
 | Location | Mechanicsburg, Pennsylvania |
-| Calendly | https://calendly.com/derek-beitz-soloex/30min |
+| Google Calendar booking | https://calendar.app.google/k9dFt5Mes3cMu4pd7 |
 
 All emails are already on the custom `@soloex.io` domain. Emails will be lightly obfuscated on the site to reduce spam scraping.
 
@@ -373,7 +373,7 @@ Because follow-up emails are planned for people who use the contact form:
 | Development | Claude Code | Included with Claude subscription |
 | Analytics | Cloudflare Web Analytics | Free, cookieless |
 | Email hosting | Already set up at soloex.io | Existing |
-| Booking | Calendly free tier | Free |
+| Booking | Google Calendar appointment schedule | Free |
 | Total additional cost | | **$0/month** |
 
 **Net change from current Framer setup:** Derek currently pays $63/month for an unused Framer site. Switching to this stack saves approximately **$750/year** while providing a fully custom, AI-editable site.

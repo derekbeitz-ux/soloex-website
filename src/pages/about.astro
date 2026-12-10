@@ -5,7 +5,7 @@ import derekImg from '../assets/derek.jpg';
 import kristinImg from '../assets/kristin.jpg';
 import familyImg from '../assets/family.jpg';
 
-const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
+import { BOOKING_URL } from '../data/pricing';
 const LINKEDIN_DEREK = 'https://www.linkedin.com/in/derekbeitz/';
 const LINKEDIN_CO = 'https://www.linkedin.com/company/soloex-io/';
 
@@ -152,7 +152,7 @@ const pageDesc = 'Soloex is a Salesforce and HubSpot consultancy founded by Dere
       <h2 class="fx-h2">Want to talk?</h2>
       <p class="ab-cta-p">Free 30-minute call. Tell us what's broken.</p>
       <div class="ab-cta-row">
-        <a href={CALENDLY_URL} class="fx-btn fx-btn-light" target="_blank" rel="noopener">Fix my CRM →</a>
+        <a href={BOOKING_URL} class="fx-btn fx-btn-light" target="_blank" rel="noopener">Fix my CRM →</a>
         <a href="/health-check" class="fx-btn fx-btn-ghost">Free Org Diagnostic</a>
       </div>
       <a href={LINKEDIN_CO} target="_blank" rel="noopener" class="ab-cta-link">Soloex on LinkedIn →</a>

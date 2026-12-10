@@ -1,32 +1,50 @@
 ---
 // A small, static version of the homepage nucleus: Salesforce and HubSpot at
-// the center, 12 systems around it (COMPACT_SET, two per category). No
+// the center, 12 systems around it (STATIC_SET: the first 12 common systems;
+// 8 of them when the box is phone-sized). No
 // animation and no interaction. Used on /services/integrations.
 import { Image } from 'astro:assets';
 import mark from '../assets/brand/soloex-mark.png';
-import { COMPACT_SET } from '../lib/nucleus';
+import { STATIC_SET } from '../lib/nucleus';
+import { SYSTEM_BY_NAME } from '../data/integrations';
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
-const K = COMPACT_SET.length;
-const pts = COMPACT_SET.map((name, i) => {
-  const a = -Math.PI / 2 + (i * 2 * Math.PI) / K + Math.PI / K;
-  const rad = i % 2 ? 41 : 31;
-  return { name, a, x: r2(50 + rad * Math.cos(a)), y: r2(50 + rad * Math.sin(a)) };
-});
+// Slot order chosen by measuring pill overlap at 1440 and 1280 wide: long
+// names sit where the ring has room. Same 12 systems as STATIC_SET.
+const ORDER = ['Stripe', 'Zapier', 'Marketing Hub', 'Slack', 'NetSuite', 'ZoomInfo', 'QuickBooks', 'DocuSign', 'Account Engagement (Pardot)', 'Mailchimp', 'Sales Cloud', 'Outlook'];
+if (ORDER.length !== STATIC_SET.length || STATIC_SET.some((n) => !ORDER.includes(n))) throw new Error('NucleusStatic ORDER must match STATIC_SET');
+// Phones: 12 readable pills don't fit a ~340px box, so a narrow box shows 8.
+const NARROW = ['Sales Cloud', 'Stripe', 'NetSuite', 'Slack', 'Marketing Hub', 'Zapier', 'QuickBooks', 'DocuSign'];
+const ring = (names: string[]) => {
+  const K = names.length;
+  return names.map((name, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / K + Math.PI / K;
+    const rad = i % 2 ? 41 : 31;
+    return { name: SYSTEM_BY_NAME.get(name)?.short ?? name, a, x: r2(50 + rad * Math.cos(a)), y: r2(50 + rad * Math.sin(a)) };
+  });
+};
+const RINGS = [
+  { cls: 'ns-wide', pts: ring(ORDER) },
+  { cls: 'ns-narrow', pts: ring(NARROW) },
+];
 const CORE = 15.5;
 ---
 
-<figure class="ns" aria-label={`Salesforce and HubSpot at the center, connected to ${COMPACT_SET.join(', ')}`}>
+<figure class="ns" aria-label={`Salesforce and HubSpot at the center, connected to ${STATIC_SET.join(', ')}`}>
   <div class="ns-box">
     <svg viewBox="0 0 100 100" class="ns-svg" aria-hidden="true">
       <circle cx="50" cy="50" r={CORE + 3} fill="rgba(124,196,255,0.07)" />
       <circle cx="50" cy="50" r="36" fill="none" stroke="#1E4563" stroke-width="0.25" stroke-dasharray="0.4 1.4" />
-      {pts.map((p, i) => {
-        const q = pts[(i + 1) % K];
-        return <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#2E7FC2" stroke-opacity="0.45" stroke-width="0.3" />;
-      })}
-      {pts.map((p) => (
-        <line x1={p.x} y1={p.y} x2={r2(50 + CORE * Math.cos(p.a))} y2={r2(50 + CORE * Math.sin(p.a))} stroke="#7CC4FF" stroke-opacity="0.8" stroke-width="0.35" />
+      {RINGS.map(({ cls, pts }) => (
+        <g class={cls}>
+          {pts.map((p, i) => {
+            const q = pts[(i + 1) % pts.length];
+            return <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#2E7FC2" stroke-opacity="0.45" stroke-width="0.3" />;
+          })}
+          {pts.map((p) => (
+            <line x1={p.x} y1={p.y} x2={r2(50 + CORE * Math.cos(p.a))} y2={r2(50 + CORE * Math.sin(p.a))} stroke="#7CC4FF" stroke-opacity="0.8" stroke-width="0.35" />
+          ))}
+        </g>
       ))}
       <circle cx="50" cy="50" r={CORE} fill="#0A2238" stroke="#479DE7" stroke-width="0.4" />
     </svg>
@@ -35,9 +53,11 @@ const CORE = 15.5;
       <Image src={mark} alt="" width={96} height={96} class="ns-mark" loading="lazy" />
       <span class="ns-word">HubSpot</span>
     </div>
-    {pts.map((p) => (
-      <span class="ns-pill" style={`left:${p.x}%;top:${p.y}%`} aria-hidden="true">{p.name}</span>
-    ))}
+    {RINGS.map(({ cls, pts }) =>
+      pts.map((p) => (
+        <span class={`ns-pill ${cls}`} style={`--x:${p.x};--y:${p.y}`} aria-hidden="true">{p.name}</span>
+      ))
+    )}
   </div>
 </figure>
 
@@ -71,6 +91,8 @@ const CORE = 15.5;
   .ns-core :global(.ns-mark) { width: 26%; height: auto; display: block; }
   .ns-pill {
     position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
     transform: translate(-50%, -50%);
     white-space: nowrap;
     font-size: clamp(11px, 2.5cqw, 13px);
@@ -80,5 +102,10 @@ const CORE = 15.5;
     border: 1px solid rgba(124, 196, 255, 0.35);
     border-radius: 30px;
     padding: 0.4em 0.8em;
+  }
+  .ns-narrow { display: none; }
+  @container (max-width: 420px) {
+    .ns-wide { display: none; }
+    .ns-narrow { display: inline; }
   }
 </style>

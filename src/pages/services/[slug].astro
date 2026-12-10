@@ -4,7 +4,7 @@ import WorkDirect from '../../components/WorkDirect.astro';
 import Faq from '../../components/Faq.astro';
 import NucleusStatic from '../../components/NucleusStatic.astro';
 import { SERVICES, STEPS, MIGRATION_PATHS, MARKETING_PLATFORMS, type Service } from '../../data/services';
-import { PLANS, CALENDLY_URL } from '../../data/pricing';
+import { PLANS, BOOKING_URL } from '../../data/pricing';
 import { PROJECTS } from '../../data/work';
 import { STACK_GROUPS } from '../../data/integrations';
 import { TESTIMONIALS } from '../../data/testimonials';
@@ -26,7 +26,7 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
     <h1 class="fx-h1">{s.h1[0]}<em>{s.h1[1]}</em>{s.h1[2]}</h1>
     <p class="fx-page-lede">{s.lede}</p>
     <div class="sp-hero-ctas">
-      <a href={CALENDLY_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-light">Book a call</a>
+      <a href={BOOKING_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-light">Book a call</a>
       <a href="/health-check" class="fx-btn fx-btn-ghost">Free Org Diagnostic</a>
     </div>
   </div>
@@ -187,10 +187,11 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
   .sp-list li::before { content: ''; position: absolute; left: 4px; top: 21px; width: 8px; height: 8px; background: var(--fx-blue); transform: rotate(45deg); }
   .sp-sub-h { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); margin: 0 0 22px; }
   section.sp-extra-band { padding-top: 0; }
-  .sp-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
-  .sp-group-k { font-size: 14px; font-weight: 600; color: var(--fx-navy); margin: 0 0 10px; }
+  .sp-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 24px; }
+  @media (max-width: 1200px) { .sp-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .sp-group-k { font-size: 13.5px; font-weight: 600; color: var(--fx-navy); margin: 0 0 8px; }
   .sp-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .sp-chips li { font-size: 13px; color: var(--fx-ink); background: #FFFFFF; border: 1px solid var(--fx-border); border-radius: 30px; padding: 6px 12px; }
+  .sp-chips li { font-size: 12.5px; color: var(--fx-ink); background: #FFFFFF; border: 1px solid var(--fx-border); border-radius: 30px; padding: 4px 10px; }
   .sp-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .sp-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-card { background: #FFFFFF; border: 1px solid var(--fx-border); border-radius: 20px; padding: 28px 28px 30px; }

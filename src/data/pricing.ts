@@ -2,7 +2,8 @@
 // on /pricing, /health-check and /services. Change a price here and it
 // changes everywhere. Keep docs/03-copy-and-content-bank.md in step.
 
-export const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
+/** The one booking link for every "Book a call" button and link (Google Calendar appointment page). */
+export const BOOKING_URL = 'https://calendar.app.google/k9dFt5Mes3cMu4pd7';
 
 export interface Plan {
   name: string;
@@ -48,7 +49,7 @@ export const PLANS: Plan[] = [
       'The price holds unless the scope changes',
       'Built and tested in a sandbox before anything goes live',
     ],
-    cta: { label: 'Book a 30-minute call', href: CALENDLY_URL, external: true },
+    cta: { label: 'Book a 30-minute call', href: BOOKING_URL, external: true },
   },
   {
     name: 'Ongoing support',
@@ -62,6 +63,6 @@ export const PLANS: Plan[] = [
       'No minimum term',
       'Flat monthly retainers available',
     ],
-    cta: { label: 'Book a 30-minute call', href: CALENDLY_URL, external: true },
+    cta: { label: 'Book a 30-minute call', href: BOOKING_URL, external: true },
   },
 ];

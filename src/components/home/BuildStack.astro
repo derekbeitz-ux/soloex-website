@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import mark from '../../assets/brand/soloex-mark.png';
-import { STACK_GROUPS, DEFAULT_STACK } from '../../data/integrations';
+import { GROUPS, SYSTEMS, DEFAULT_STACK } from '../../data/integrations';
 import { stackMapHTML, stackLine, stackCount } from '../../lib/nucleus';
 
 const stack = DEFAULT_STACK;
@@ -18,19 +18,35 @@ const stack = DEFAULT_STACK;
 
   <div class="stack-body">
     <div class="stack-picker">
-      {STACK_GROUPS.map(([g, list]) => (
-        <div role="group" aria-labelledby={`sg-${g.replace(/\W+/g, '-')}`}>
-          <div class="stack-group" id={`sg-${g.replace(/\W+/g, '-')}`}>{g}</div>
-          <div class="stack-chips">
-            {list.map((n) => {
-              const on = stack.includes(n);
-              return (
-                <button type="button" class="sx-chip" data-name={n} aria-pressed={on ? 'true' : 'false'}>
-                  <span class="sx-check" aria-hidden="true">✓ </span>{n}
-                </button>
-              );
-            })}
-          </div>
+      <!-- 95 systems don't fit one screen as a flat list, so one category shows at a time. -->
+      <div class="sx-tabs" role="tablist" aria-label="System categories">
+        {GROUPS.map((g, i) => {
+          const n = SYSTEMS.filter((x) => x.cat === g.id && stack.includes(x.name)).length;
+          return (
+            <button
+              type="button"
+              role="tab"
+              class="sx-tab"
+              id={`sx-tab-${g.id}`}
+              aria-controls={`sx-panel-${g.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {g.name}<span class="sx-tab-n" data-n={g.id} hidden={n === 0}>{n}</span>
+            </button>
+          );
+        })}
+      </div>
+      {GROUPS.map((g, i) => (
+        <div class="stack-chips sx-tabpanel" role="tabpanel" id={`sx-panel-${g.id}`} aria-labelledby={`sx-tab-${g.id}`} hidden={i !== 0}>
+          {SYSTEMS.filter((x) => x.cat === g.id).map((x) => {
+            const on = stack.includes(x.name);
+            return (
+              <button type="button" class="sx-chip" data-name={x.name} data-cat={x.cat} aria-pressed={on ? 'true' : 'false'}>
+                <span class="sx-check" aria-hidden="true">✓ </span>{x.label}
+              </button>
+            );
+          })}
         </div>
       ))}
       <button type="button" class="sx-clear" data-clear>Clear my selections</button>
@@ -58,17 +74,40 @@ const stack = DEFAULT_STACK;
 
 <style>
   .stack { padding-top: 20px; padding-bottom: var(--fx-sec-pad); }
-  .stack-head { margin-bottom: 28px; }
+  .stack-head { margin-bottom: 22px; }
   .stack-body { display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; }
   .stack-picker { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-  .stack-group {
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    color: var(--fx-label);
-    font-weight: 600;
-    margin-bottom: 7px;
-    text-transform: uppercase;
+  .sx-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 16px; border-bottom: 1px solid var(--fx-border); }
+  .sx-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fx-body);
+    transition: all 0.2s;
   }
+  .sx-tab:hover { color: var(--fx-navy); border-color: var(--fx-border); }
+  .sx-tab[aria-selected='true'] { background: #E9F1F8; color: var(--fx-navy); border-color: #C9DCEC; }
+  .sx-tab-n {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--fx-navy);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+  }
+  .sx-tab-n[hidden] { display: none; }
+  .sx-tabpanel { padding-top: 4px; }
+  .sx-tabpanel[hidden] { display: none; }
   .stack-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .sx-chip {
     border-radius: 30px;
@@ -104,7 +143,7 @@ const stack = DEFAULT_STACK;
     min-width: 0;
     background-size: 44px 44px;
     border-radius: 24px;
-    padding: 26px 30px;
+    padding: 22px 28px;
     display: flex;
     flex-direction: column;
   }
@@ -119,7 +158,7 @@ const stack = DEFAULT_STACK;
     text-transform: uppercase;
   }
   .sx-count { color: var(--fx-muted-navy); }
-  .sx-map { position: relative; width: 100%; max-width: min(520px, 50vh); margin: 8px auto 6px; aspect-ratio: 1 / 1; container-type: inline-size; }
+  .sx-map { position: relative; width: 100%; max-width: min(520px, 46vh); margin: 4px auto 4px; aspect-ratio: 1 / 1; container-type: inline-size; }
   .sx-dyn { position: absolute; inset: 0; }
   .sx-core {
     position: absolute;
@@ -174,7 +213,7 @@ const stack = DEFAULT_STACK;
     text-align: center;
     margin-top: auto;
   }
-  .sx-cta { align-self: center; margin-top: 16px; padding: 13px 24px; }
+  .sx-cta { align-self: center; margin-top: 12px; padding: 12px 24px; }
 
   @media (max-width: 640px) {
     .stack-picker { flex-basis: 100%; }
@@ -198,8 +237,37 @@ const stack = DEFAULT_STACK;
 
     let stack: string[] = JSON.parse(root.dataset.default || '[]');
 
+    // Category tabs (arrow keys move between them, like the Capabilities tabs).
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const counts = Array.from(root.querySelectorAll<HTMLElement>('[data-n]'));
+    const showTab = (i: number, focus = false) => {
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      panels.forEach((p, k) => (p.hidden = k !== i));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => showTab(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const cur = tabs.findIndex((x) => x.getAttribute('aria-selected') === 'true');
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); showTab((cur + 1) % n, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); showTab((cur - 1 + n) % n, true); }
+        if (e.key === 'Home') { e.preventDefault(); showTab(0, true); }
+        if (e.key === 'End') { e.preventDefault(); showTab(n - 1, true); }
+      });
+    });
+
     const render = () => {
       chips.forEach((c) => c.setAttribute('aria-pressed', String(stack.includes(c.dataset.name!))));
+      counts.forEach((el) => {
+        const n = chips.filter((c) => c.dataset.cat === el.dataset.n && stack.includes(c.dataset.name!)).length;
+        el.textContent = String(n);
+        el.hidden = n === 0;
+      });
       map.innerHTML = stackMapHTML(stack);
       count.textContent = stackCount(stack);
       line.textContent = stackLine(stack);

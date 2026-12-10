@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import mark from '../../assets/brand/soloex-mark.png';
 
-const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
+import { BOOKING_URL } from '../../data/pricing';
 ---
 
 <!-- id kept as "diagnostic" so old /#diagnostic links still land here. -->
@@ -13,7 +13,7 @@ const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
     <p class="closing-p">A written health check of your Salesforce or HubSpot org: free, read-only, and yours to keep.</p>
     <div class="closing-actions">
       <a href="/health-check#diagnostic" class="fx-btn fx-btn-light">Request your diagnostic</a>
-      <a href={CALENDLY_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-ghost">Book a 30-minute call</a>
+      <a href={BOOKING_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-ghost">Book a 30-minute call</a>
     </div>
   </div>
 </section>
