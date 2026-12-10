@@ -56,29 +56,30 @@ const others = testimonials.filter((t) => !t.featured);
 )}
 
 <style>
-  .quote { max-width: 1100px; padding-top: 130px; padding-bottom: 110px; text-align: center; }
-  .quote :global(.quote-mark) { width: 54px; height: 54px; display: inline-block; }
+  .quote { max-width: 1100px; padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); text-align: center; }
+  .quote :global(.quote-mark) { width: 36px; height: 36px; display: inline-block; }
   .quote-h {
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.28em;
     color: var(--fx-label);
     font-weight: 600;
     text-transform: uppercase;
-    margin-top: 28px;
+    margin-top: 16px;
   }
   .quote-featured { margin: 0; }
   .quote-featured p {
     font-family: var(--fx-display);
     font-weight: 200;
-    font-size: clamp(30px, 3.4vw, 48px);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    margin: 30px 0 34px;
+    font-size: clamp(22px, 1.95vw, 28px);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin: 18px auto 18px;
+    max-width: 1000px;
     color: var(--fx-navy);
   }
   .quote-attr {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.28em;
     color: var(--fx-blue);
     font-weight: 600;
@@ -87,30 +88,30 @@ const others = testimonials.filter((t) => !t.featured);
   .quote-others {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 28px;
-    margin-top: 72px;
+    gap: 20px;
+    margin-top: 36px;
     text-align: left;
   }
   .quote-card {
     margin: 0;
     background: #FFFFFF;
     border: 1px solid var(--fx-rule);
-    border-radius: 20px;
-    padding: 32px 32px 30px;
+    border-radius: 18px;
+    padding: 22px 24px 20px;
     display: flex;
     flex-direction: column;
   }
   .quote-card p {
     font-family: var(--fx-display);
     font-weight: 300;
-    font-size: 22px;
-    line-height: 1.45;
+    font-size: 17px;
+    line-height: 1.5;
     color: var(--fx-navy);
-    margin: 16px 0 20px;
+    margin: 10px 0 14px;
   }
   .quote-stars { color: #B45309; letter-spacing: 2px; font-size: 14px; }
-  .quote-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .quote-tags li { border: 1px solid var(--fx-border); border-radius: 30px; padding: 5px 12px; font-size: 13px; color: var(--fx-ink); }
+  .quote-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .quote-tags li { border: 1px solid var(--fx-border); border-radius: 30px; padding: 4px 10px; font-size: 12px; color: var(--fx-ink); }
   .quote-attr-sm { margin-top: auto; letter-spacing: 0.22em; }
   .quote-upwork {
     display: inline-flex;
@@ -118,7 +119,7 @@ const others = testimonials.filter((t) => !t.featured);
     justify-content: center;
     align-items: center;
     gap: 10px;
-    margin-top: 48px;
+    margin-top: 26px;
     font-size: 14px;
     color: var(--fx-body);
     text-decoration: none;
@@ -134,9 +135,6 @@ const others = testimonials.filter((t) => !t.featured);
   }
   .logos li { height: 84px; border: 1px solid var(--fx-rule); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
   @media (max-width: 640px) {
-    .quote { padding-top: 90px; padding-bottom: 80px; }
-    .quote-others { grid-template-columns: 1fr; margin-top: 48px; gap: 18px; }
-    .quote-card { padding: 26px 22px; }
-    .quote-card p { font-size: 19px; }
+    .quote-others { grid-template-columns: 1fr; margin-top: 32px; gap: 16px; }
   }
 </style>

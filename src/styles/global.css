@@ -150,6 +150,8 @@ section.section-dark {
 section.section-dark h1,
 section.section-dark h2,
 section.section-dark h3 { color: #FFFFFF; }
+/* Flagship pages size every section themselves; the launch-era 80px default would double the padding. */
+.theme-flagship section { padding-top: 0; padding-bottom: 0; }
 section.section-dark p { color: #C9D8E7; }
 section.section-dark a { color: var(--color-ink-300); }
 
@@ -344,24 +346,24 @@ html.theme-flagship {
 
 .fx-eyebrow {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.3em;
   color: var(--fx-blue);
   font-weight: 600;
   text-transform: uppercase;
-  margin: 0 0 22px;
+  margin: 0 0 16px;
 }
 .fx-navy .fx-eyebrow { color: var(--fx-glow); }
 
+/* Section headlines: 44px max, one line at desktop widths (sizing pass 2026-12-09). */
 .fx-h2 {
   font-family: var(--fx-display);
   font-weight: 300;
-  font-size: clamp(40px, 4.4vw, 66px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: clamp(32px, 3.06vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   margin: 0;
   color: var(--fx-navy);
-  max-width: 760px;
 }
 .fx-h2 em, .fx-h1 em { font-style: italic; color: var(--fx-blue); }
 .fx-navy .fx-h2, .fx-navy .fx-h1 { color: #FFFFFF; }
@@ -454,10 +456,12 @@ html.theme-flagship {
 .fx-page-hero .fx-h1 { max-width: 960px; }
 .fx-page-lede { font-size: 19px; line-height: 1.65; color: var(--fx-muted-navy); margin-top: 28px; max-width: 620px; font-weight: 300; }
 .fx-page-meta { font-size: 14px; color: var(--fx-muted-navy); margin-top: 22px; }
-section.fx-section { padding-top: 110px; padding-bottom: 110px; }
+/* Section padding scales with screen height so a section fits one laptop screen. */
+:root { --fx-sec-pad: clamp(44px, 7.5vh, 80px); }
+section.fx-section { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); }
 .fx-band-white { background: #FFFFFF; border-top: 1px solid var(--fx-rule); border-bottom: 1px solid var(--fx-rule); }
 section.fx-cta-band { padding: 0; }
-.fx-cta-inner { padding-top: 120px; padding-bottom: 120px; }
+.fx-cta-inner { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); }
 .fx-cta-p { font-size: 18px; line-height: 1.65; color: var(--fx-muted-navy); margin-top: 22px; max-width: 560px; font-weight: 300; }
 .fx-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 

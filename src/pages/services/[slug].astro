@@ -55,7 +55,11 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
         </div>
       )}
     </div>
+  </section>
 
+  <!-- 2b. Page-specific block, in its own screen-sized section -->
+  {(s.extra === 'integrations' || s.extra === 'migrations' || s.extra === 'marketing') && (
+  <section class="fx-section sp-extra-band" aria-label="More detail">
     {s.extra === 'integrations' && (
       <div class="fx-wrap sp-systems">
         <h3 class="sp-sub-h">Systems we connect</h3>
@@ -99,6 +103,7 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
       </div>
     )}
   </section>
+  )}
 
   <!-- 3. How it works -->
   <section class="fx-section fx-band-white" aria-labelledby="sp-how-h">
@@ -176,12 +181,12 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
   .sp-two > div:first-child { max-width: 760px; }
   .sp-two-graphic > div:first-child { max-width: none; }
   .sp-two-graphic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-  .sp-inc-h { margin-bottom: 36px; }
+  .sp-inc-h { margin-bottom: 24px; }
   .sp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fx-border); }
-  .sp-list li { position: relative; padding: 17px 0 17px 30px; border-bottom: 1px solid var(--fx-border); font-size: 17px; line-height: 1.55; color: var(--fx-ink); }
-  .sp-list li::before { content: ''; position: absolute; left: 4px; top: 25px; width: 8px; height: 8px; background: var(--fx-blue); transform: rotate(45deg); }
-  .sp-sub-h { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); margin: 0 0 22px; }
-  .sp-systems, .sp-extra { margin-top: 72px; }
+  .sp-list li { position: relative; padding: 13px 0 13px 30px; border-bottom: 1px solid var(--fx-border); font-size: 17px; line-height: 1.55; color: var(--fx-ink); }
+  .sp-list li::before { content: ''; position: absolute; left: 4px; top: 21px; width: 8px; height: 8px; background: var(--fx-blue); transform: rotate(45deg); }
+  .sp-sub-h { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); margin: 0 0 22px; }
+  section.sp-extra-band { padding-top: 0; }
   .sp-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
   .sp-group-k { font-size: 14px; font-weight: 600; color: var(--fx-navy); margin: 0 0 10px; }
   .sp-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -208,18 +213,18 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
   .sp-rate .sp-link:hover { color: #FFFFFF; }
 
   /* 3. How it works: four columns divided by hairlines */
-  .sp-how-h { margin-bottom: 44px; }
+  .sp-how-h { margin-bottom: 32px; }
   .sp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--fx-navy); }
   .sp-step { padding: 26px 28px 8px 0; }
   .sp-step + .sp-step { padding-left: 28px; border-left: 1px solid var(--fx-border); }
-  .sp-step-k { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-blue); }
+  .sp-step-k { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-blue); }
   .sp-step-h { margin: 12px 0 0; font-family: var(--fx-display); font-weight: 400; font-size: 23px; line-height: 1.25; letter-spacing: 0; color: var(--fx-navy); }
   .sp-step-p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: var(--fx-body); }
 
   /* 4. Case study */
   .sp-work > * { max-width: 860px; }
-  .sp-work-h { margin: 6px 0 0; font-family: var(--fx-display); font-weight: 400; font-size: clamp(34px, 4vw, 54px); line-height: 1.12; letter-spacing: -0.015em; color: var(--fx-navy); }
-  .sp-work-k { margin: 26px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-blue); }
+  .sp-work-h { margin: 6px 0 0; font-family: var(--fx-display); font-weight: 400; font-size: clamp(28px, 2.5vw, 36px); line-height: 1.15; letter-spacing: -0.015em; color: var(--fx-navy); }
+  .sp-work-k { margin: 18px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-blue); }
   .sp-work-p { margin: 10px 0 0; font-size: 18px; line-height: 1.65; color: var(--fx-body); max-width: 640px; }
 
   .sp-review { margin: 36px 0 0; }
@@ -230,7 +235,7 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
 
   /* 6. Other services */
   .sp-others-band { border-top: 1px solid var(--fx-rule); }
-  .sp-others-h { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); margin: 0 0 22px; }
+  .sp-others-h { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx-label); margin: 0 0 22px; }
   .sp-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .sp-others a { display: inline-block; padding: 11px 18px; border: 1px solid var(--fx-border); border-radius: 40px; background: #FFFFFF; color: var(--fx-navy); text-decoration: none; font-size: 15px; }
   .sp-others a:hover { border-color: var(--fx-blue); color: var(--fx-blue); }

@@ -27,7 +27,7 @@ const allowed = stackFromUrl ? JSON.stringify(STACK_GROUPS.flatMap(([, list]) =>
   <div class="fx-wrap diag">
     <div class="diag-copy">
       <Image src={mark} alt="" width={144} height={144} class="diag-mark" loading="lazy" />
-      <slot name="heading"><h2 class="fx-h1 diag-h2">Start with a free<br /><em>Org Diagnostic.</em></h2></slot>
+      <slot name="heading"><h2 class="fx-h2 diag-h2">Start with a free <em>Org Diagnostic.</em></h2></slot>
       <slot name="intro"><p class="diag-p">We review your Salesforce or HubSpot environment and send back a branded report: what's broken, what it's costing you, and the hours and dates to fix it. Yours to keep, whether you hire us or not.</p></slot>
       <slot name="aside">
         <div class="diag-call">
@@ -83,9 +83,8 @@ const allowed = stackFromUrl ? JSON.stringify(STACK_GROUPS.flatMap(([, list]) =>
 </section>
 
 <style>
-  .diag { padding-top: 130px; padding-bottom: 130px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+  .diag { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
   .diag-copy { flex: 1 1 460px; min-width: 0; }
-  .diag-copy :global(.diag-h2) { font-size: clamp(48px, 5.6vw, 86px); }
   .diag-copy :global(.diag-p) { font-size: 18px; line-height: 1.7; color: var(--fx-muted-navy); margin: 30px 0 0; max-width: 500px; font-weight: 300; }
   .diag-copy :global(.diag-mark) { width: 72px; height: 72px; display: block; margin-bottom: 36px; }
   .diag-call { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; font-size: 15px; color: var(--fx-muted-navy); }
@@ -156,7 +155,7 @@ const allowed = stackFromUrl ? JSON.stringify(STACK_GROUPS.flatMap(([, list]) =>
   }
 
   @media (max-width: 640px) {
-    .diag { padding-top: 90px; padding-bottom: 90px; gap: 48px; }
+    .diag { gap: 48px; }
     .diag-card { padding: 28px 22px; flex-basis: 100%; }
     .diag-copy :global(.diag-p) { font-size: 17px; }
   }

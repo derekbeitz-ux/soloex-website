@@ -19,7 +19,7 @@ const stats = [
 </section>
 
 <style>
-  .numbers { padding-top: 100px; padding-bottom: 120px; }
+  .numbers { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); }
   .numbers-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -36,7 +36,6 @@ const stats = [
   }
   .num-k { font-size: 15px; line-height: 1.6; color: var(--fx-body); margin-top: 18px; max-width: 240px; }
   @media (max-width: 640px) {
-    .numbers { padding-top: 64px; padding-bottom: 80px; }
     .numbers-grid { grid-template-columns: 1fr 1fr; }
     .num { padding: 28px 16px 8px 0; }
   }

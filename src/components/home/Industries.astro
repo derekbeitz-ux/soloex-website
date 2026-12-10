@@ -26,9 +26,9 @@ const inds = [
 
 <style>
   .ind-band { background: var(--fx-navy); color: var(--fx-text-on-navy); }
-  .ind { padding-top: 120px; padding-bottom: 120px; }
+  .ind { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); }
   .ind .fx-eyebrow { color: var(--fx-glow); }
-  .ind-h2 { color: #FFFFFF; margin-bottom: 56px; max-width: 820px; }
+  .ind-h2 { color: #FFFFFF; margin-bottom: 32px; }
   .ind-h2 em { color: var(--fx-light); }
   .ind-grid {
     display: grid;
@@ -39,13 +39,11 @@ const inds = [
     border-radius: 20px;
     overflow: hidden;
   }
-  .ind-cell { background: var(--fx-navy); padding: 36px 34px 38px; min-height: 180px; }
-  .ind-h { font-family: var(--fx-display); font-size: 28px; font-weight: 400; color: #FFFFFF; margin-bottom: 12px; letter-spacing: 0; }
+  .ind-cell { background: var(--fx-navy); padding: 26px 28px 28px; }
+  .ind-h { font-family: var(--fx-display); font-size: 24px; font-weight: 400; color: #FFFFFF; margin-bottom: 12px; letter-spacing: 0; }
   .ind-b { font-size: 15px; line-height: 1.65; color: var(--fx-muted-navy); margin: 0; }
   @media (max-width: 640px) {
-    .ind { padding-top: 80px; padding-bottom: 80px; }
-    .ind-h2 { margin-bottom: 36px; }
     .ind-grid { grid-template-columns: 1fr; }
-    .ind-cell { padding: 28px 24px; min-height: 0; }
+    .ind-cell { padding: 24px 22px; }
   }
 </style>

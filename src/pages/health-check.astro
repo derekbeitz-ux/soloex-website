@@ -249,7 +249,7 @@ const faqs = [
   <PricingCards section />
 
   <Diagnostic withStack={false} stackFromUrl inlineCall source="Health check page">
-    <h2 slot="heading" class="fx-h1 diag-h2">Request your<br /><em>diagnostic.</em></h2>
+    <h2 slot="heading" class="fx-h2 diag-h2">Request your <em>diagnostic.</em></h2>
     <p slot="intro" class="diag-p">Tell us which platform you run and what's bothering you. We'll reply within one business day to set up read-only access, and the report follows within 5 business days.</p>
     <p slot="aside" class="hc-closing">Nothing changes in your org. Nothing to pay.</p>
   </Diagnostic>
@@ -287,18 +287,18 @@ const faqs = [
   .fit-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-body); margin: 14px 0 0; }
 
   /* How it works */
-  .steps-inner { padding-top: 110px; padding-bottom: 110px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+  .steps-inner { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
   .steps { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(168, 212, 250, 0.18); border-left: 1px solid rgba(168, 212, 250, 0.18); }
-  .step { padding: 32px 30px 36px; border-right: 1px solid rgba(168, 212, 250, 0.18); border-bottom: 1px solid rgba(168, 212, 250, 0.18); }
-  .step-k { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fx-muted-navy); margin: 0 0 18px; }
+  .step { padding: 24px 24px 28px; border-right: 1px solid rgba(168, 212, 250, 0.18); border-bottom: 1px solid rgba(168, 212, 250, 0.18); }
+  .step-k { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fx-muted-navy); margin: 0 0 12px; }
   .step-i { color: var(--fx-glow); font-weight: 600; }
-  .step-h { font-family: var(--fx-display); font-size: 26px; font-weight: 400; color: #FFFFFF; line-height: 1.2; letter-spacing: 0; }
-  .step-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-muted-navy); margin: 12px 0 0; }
+  .step-h { font-family: var(--fx-display); font-size: 22px; font-weight: 400; color: #FFFFFF; line-height: 1.2; letter-spacing: 0; }
+  .step-b { font-size: 15px; line-height: 1.6; color: var(--fx-muted-navy); margin: 10px 0 0; }
 
   /* Coverage */
-  .cover-head { margin-bottom: 52px; }
-  .cover-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .cover-col { background: #FFFFFF; border: 1px solid var(--fx-rule); border-radius: 20px; padding: 30px 32px 10px; }
+  .cover-head { margin-bottom: 28px; }
+  .cover-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cover-col { background: #FFFFFF; border: 1px solid var(--fx-rule); border-radius: 18px; padding: 22px 28px 6px; }
   .cover-platform {
     font-size: 12px;
     letter-spacing: 0.22em;
@@ -308,23 +308,23 @@ const faqs = [
     padding-bottom: 18px;
     border-bottom: 1px solid var(--fx-rule);
   }
-  .cover-item { padding: 18px 0 20px; border-bottom: 1px solid var(--fx-rule); }
+  .cover-item { padding: 11px 0 12px; border-bottom: 1px solid var(--fx-rule); }
   .cover-item:last-child { border-bottom: 0; }
-  .cover-item dt { font-weight: 600; font-size: 16px; color: var(--fx-navy); }
-  .cover-item dd { margin: 5px 0 0; font-size: 15px; line-height: 1.6; color: var(--fx-body); }
+  .cover-item dt { font-weight: 600; font-size: 15px; color: var(--fx-navy); }
+  .cover-item dd { margin: 3px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--fx-body); }
   .cover-fix {
-    margin-top: 28px;
+    margin-top: 18px;
     background: var(--fx-navy);
     color: var(--fx-text-on-navy);
-    border-radius: 20px;
-    padding: 30px 32px;
+    border-radius: 18px;
+    padding: 20px 28px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     gap: 12px 48px;
     align-items: baseline;
   }
-  .cover-fix-h { font-family: var(--fx-display); font-size: 26px; font-weight: 400; line-height: 1.2; color: #FFFFFF; }
-  .cover-fix p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--fx-muted-navy); }
+  .cover-fix-h { font-family: var(--fx-display); font-size: 22px; font-weight: 400; line-height: 1.2; color: #FFFFFF; }
+  .cover-fix p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fx-muted-navy); }
 
   /* Proof */
   .proof { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 72px; align-items: center; }
@@ -366,7 +366,6 @@ const faqs = [
     .hc-h2 { margin-bottom: 32px; }
     .hc-hero-ctas .fx-btn { width: 100%; }
     .hc-hero-ctas { gap: 16px; justify-content: center; }
-    .steps-inner { padding-top: 80px; padding-bottom: 80px; }
     .steps { grid-template-columns: 1fr; }
     .step { padding: 26px 22px 28px; }
     .cover-col { padding: 24px 22px 6px; }
