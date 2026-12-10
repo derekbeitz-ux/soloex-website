@@ -7,8 +7,7 @@
  * - Never put a client name in this file. Products and connectors only.
  * - `route` is how the system connects. Where Derek's list names a route
  *   (e.g. NetSuite via Celigo) it is also shown in the label (`given: true`).
- * - DEREK TO CONFIRM: routes marked UNSURE below were filled in as
- *   "native app" or "via API" by best judgement (2026-12-09).
+ * - Every route was confirmed by Derek (2026-12-09).
  */
 
 export type CategoryId = 'all' | 'sf' | 'hs' | 'fin' | 'mfg' | 'doc' | 'com' | 'mkt' | 'data' | 'auto' | 'np';
@@ -65,10 +64,10 @@ const RAW: Record<SystemCat, Row[]> = {
   fin: [
     ['NetSuite', 'via Celigo', true], ['QuickBooks', 'via Breadwinner', true], ['Xero', 'via Breadwinner', true],
     ['Sage Intacct', 'Intacct native connector'],
-    ['Sage PFW', 'via API'], // UNSURE
-    ['MYOB', 'via API'], // UNSURE
+    ['Sage PFW', 'via API'],
+    ['MYOB', 'via API'],
     ['Dynamics 365', 'via Workato'], ['SAP', 'via MuleSoft'], ['Acumatica', 'native connector'], ['Deltek', 'via Workato'],
-    ['iMIS', 'via API'], // UNSURE
+    ['iMIS', 'via API'],
   ],
   mfg: [
     ['NIST MEP MEIS', 'MEIS-ready export'], ['Epicor', 'via custom API'], ['Infor', 'via iPaaS'], ['Plex', 'via custom API'],
@@ -82,34 +81,34 @@ const RAW: Record<SystemCat, Row[]> = {
     ['Outlook', 'Einstein Activity Capture'], ['Gmail', 'Einstein Activity Capture'], ['Microsoft Teams', 'native app'],
     ['Slack', 'native Slack app'], ['Google Workspace', 'native app'], ['RingCentral', 'native CTI'], ['Aircall', 'native CTI'],
     ['Zoom Phone', 'native CTI'], ['Frontspin', 'native app'], ['Asana', 'native app'], ['Jira', 'native app'],
-    ['Monday.com', 'native app'], // UNSURE
+    ['Monday.com', 'via middleware'],
     ['Intercom', 'native app'],
-    ['Discourse', 'via API'], // UNSURE
-    ['WeChat', 'via API'], // UNSURE
+    ['Discourse', 'via API'],
+    ['WeChat', 'via Email-to-Case + Flow'],
   ],
   mkt: [
-    ['Mailchimp', 'native app'], ['Constant Contact', 'native app'], ['Marketo', 'native app'], ['Eloqua', 'native app'],
-    ['Customer.io', 'via API'], // UNSURE
+    ['Mailchimp', 'native app'], ['Constant Contact', 'native app'], ['Marketo', 'native sync connector'], ['Eloqua', 'native sync connector'],
+    ['Customer.io', 'via API'],
     ['Eventbrite', 'via Beaufort 12', true], ['Cvent', 'campaign sync'], ['Zoom Webinars', 'campaign sync'],
     ['GoToWebinar', 'campaign sync'],
-    ['CPA Academy', 'via API'], // UNSURE
-    ['WordPress', 'native app'], ['Gravity Forms', 'native app'], ['Web forms', 'Web-to-Lead or Apex REST'],
+    ['CPA Academy', 'via Apps Script import'],
+    ['WordPress', 'via form handler'], ['Gravity Forms', 'via form handler'], ['Web forms', 'Web-to-Lead or Apex REST'],
   ],
   data: [
     ['ZoomInfo', 'native app'], ['Apollo', 'native app'], ['Seamless.ai', 'native app'], ['Clay', 'native app'],
     ['LinkedIn Sales Navigator', 'native app', false, 'Sales Navigator'], ['D&B', 'native app'], ['Gong', 'native app'],
-    ['La Growth Machine', 'native app'], // UNSURE
+    ['La Growth Machine', 'native app'],
   ],
   auto: [
-    ['Zapier', 'native app'], ['Make', 'native app'], ['Workato', 'native app'], ['Boomi', 'native app'],
-    ['MuleSoft', 'Salesforce product'], ['Power BI', 'native app'], ['DLRS', 'native app'],
-    ['Keragon', 'native app'], // UNSURE
+    ['Zapier', 'iPaaS connector'], ['Make', 'iPaaS connector'], ['Workato', 'iPaaS connector'], ['Boomi', 'iPaaS connector'],
+    ['MuleSoft', 'Salesforce product'], ['Power BI', 'via Salesforce connector'], ['DLRS', 'AppExchange package'],
+    ['Keragon', 'HIPAA automation platform'],
   ],
   np: [
     ['Classy', 'native app'], ['Givebutter', 'native app'], ['iWave', 'native app'],
-    ['Jobber', 'via API'], // UNSURE
-    ['Absorb LMS', 'via API'], // UNSURE
-    ['Spruce Health', 'via API'], // UNSURE
+    ['Jobber', 'via Zapier'],
+    ['Absorb LMS', 'via API'],
+    ['Spruce Health', 'via Keragon'],
   ],
 };
 

@@ -19,7 +19,7 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 | 11 | Closing CTA (navy) | `src/components/home/ClosingCTA.astro` | "Start with a free Org Diagnostic.", one line of copy, "Request your diagnostic" button to `/health-check#diagnostic` (carries the Build your stack selection), "Book a 30-minute call" (Google Calendar booking). The form itself lives on `/health-check`. |
 | 12 | Footer (navy) | `src/components/Footer.astro` | Shared by every page. |
 
-Systems, categories and connection routes for sections 2 and 6 live in `src/data/integrations.ts` (routes pending Derek's confirmation). Geometry is in `src/lib/nucleus.ts`.
+Systems, categories and connection routes for sections 2 and 6 live in `src/data/integrations.ts` (routes confirmed by Derek, 2026-12-09). Geometry is in `src/lib/nucleus.ts`.
 
 ---
 
