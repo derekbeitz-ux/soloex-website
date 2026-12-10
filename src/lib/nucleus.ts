@@ -3,12 +3,12 @@
  * build time (initial markup) and in the browser (state changes), so both
  * render the same.
  *
- * Hero, "All systems": every system at once in a constellation laid out in
- * the browser from measured label sizes (src/lib/constellation.ts).
- * Hero, locked on a category: that category's systems as full pills with
- * routes, one ring at a time (HERO_SETS, up to HERO_RING_MAX per ring; phones
- * and 861-1100px use COMPACT_SETS). HERO_SET_CAT / COMPACT_SET_CAT say which
- * category each ring shows. Each ring has its own mesh and spokes.
+ * Hero: the systems are shown a set at a time and cross-fade from one set to
+ * the next. Set 0 is the common set (reduced-motion view); after it, each
+ * category in chip order gets one ring of up to 16 (HERO_SETS), split across
+ * two rings if it has more. Phones and 861-1100px use rings of up to 12
+ * (COMPACT_SETS). HERO_SET_CAT / COMPACT_SET_CAT say which category each set
+ * shows (null for the common set). Each set has its own ring, mesh and spokes.
  */
 import {
   CATEGORIES,
@@ -47,6 +47,7 @@ export function segStyle(s: Seg): string {
 
 const r = (n: number) => Math.round(n * 1000) / 1000;
 
+const sys = (names: string[]) => names.map((n) => SYSTEM_BY_NAME.get(n)!);
 const byCats = (cats: SystemCat[]) => SYSTEMS.filter((s) => cats.includes(s.cat));
 
 /* ---------------- Hero sets ---------------- */
@@ -60,9 +61,9 @@ function chunk<T>(list: T[], max: number): T[][] {
   const size = Math.ceil(list.length / n);
   return Array.from({ length: n }, (_, k) => list.slice(k * size, (k + 1) * size));
 }
-function buildSets(max: number): [System[][], SystemCat[]] {
-  const sets: System[][] = [];
-  const cats: SystemCat[] = [];
+function buildSets(common: System[], max: number): [System[][], (SystemCat | null)[]] {
+  const sets: System[][] = [common];
+  const cats: (SystemCat | null)[] = [null];
   for (const c of CYCLE_CATS) {
     for (const part of chunk(byCats([c]), max)) {
       sets.push(part);
@@ -72,10 +73,7 @@ function buildSets(max: number): [System[][], SystemCat[]] {
   return [sets, cats];
 }
 
-/** Locked view (a category chip or pill): that category's rings, name + route on each pill. */
-export const HERO_RING_MAX = 12;
-export const COMPACT_RING_MAX = 6;
-export const [HERO_SETS, HERO_SET_CAT] = buildSets(HERO_RING_MAX);
+export const [HERO_SETS, HERO_SET_CAT] = buildSets(sys(COMMON), 16);
 
 export interface HeroPoint {
   sys: System;
@@ -101,9 +99,7 @@ export function heroPoints(set: System[]): HeroPoint[] {
   // take the slots nearest the top and bottom, where there is the most
   // horizontal room (pills at the far left and right run toward the edge
   // of the screen or into the core).
-  // Locked pills show the name over the route, so the longer of the two decides.
-  const len = (x: System) => Math.max(x.name.length, x.route.length);
-  const byLen = [...set].sort((a, b) => len(b) - len(a));
+  const byLen = [...set].sort((a, b) => b.label.length - a.label.length);
   const outerSlots = slots.filter((x) => x.outer).sort((a, b) => Math.abs(Math.cos(a.a)) - Math.abs(Math.cos(b.a)));
   const innerSlots = slots.filter((x) => !x.outer).sort((a, b) => Math.abs(Math.cos(a.a)) - Math.abs(Math.cos(b.a)));
   const assigned: System[] = new Array(n);
@@ -120,7 +116,7 @@ export function pillOffset(p: HeroPoint): { tx: number; ty: number } {
   return {
     // Outer pills sit outside the ring; inner pills lean outward too so
     // the ones at the sides clear the core.
-    tx: -50 + (p.outer ? 26 : 34) * Math.cos(p.a),
+    tx: -50 + (p.outer ? 38 : 34) * Math.cos(p.a),
     ty: -50 + (p.outer ? 55 : 0) * Math.sin(p.a),
   };
 }
@@ -300,8 +296,8 @@ const C_RX = 76;
 const C_RY = 80;
 const C_CORE = 43; // core radius, px
 
-/** Compact sets: each category in rings of at most COMPACT_RING_MAX. */
-export const [COMPACT_SETS, COMPACT_SET_CAT] = buildSets(COMPACT_RING_MAX);
+/** Compact sets: the first 12 common systems, then each category in rings of at most 12. */
+export const [COMPACT_SETS, COMPACT_SET_CAT] = buildSets(sys(COMMON).slice(0, 12), 12);
 
 export interface CompactPoint { sys: System; i: number; x: number; y: number; side: 1 | -1 }
 
@@ -309,7 +305,7 @@ export function compactPoints(set: System[]): CompactPoint[] {
   const n = set.length;
   const right = Math.ceil(n / 2);
   const left = n - right;
-  const ys = (m: number) => (m <= 1 ? [0] : Array.from({ length: m }, (_, j) => -64 + (j * 128) / (m - 1)));
+  const ys = (m: number) => (m <= 1 ? [0] : Array.from({ length: m }, (_, j) => -70 + (j * 140) / (m - 1)));
   // Slots clockwise: right side top to bottom, then left side bottom to top.
   const slots: { y: number; side: 1 | -1 }[] = [
     ...ys(right).map((y) => ({ y, side: 1 as const })),
@@ -317,8 +313,7 @@ export function compactPoints(set: System[]): CompactPoint[] {
   ];
   // Roomiest slots (largest |y|) get the longest labels.
   const slotOrder = slots.map((s, k) => k).sort((a, b) => Math.abs(slots[b].y) - Math.abs(slots[a].y));
-  const len = (x: System) => Math.max(x.short.length, x.route.length);
-  const byLen = [...set].sort((a, b) => len(b) - len(a));
+  const byLen = [...set].sort((a, b) => b.short.length - a.short.length);
   const assigned: System[] = new Array(n);
   slotOrder.forEach((slot, k) => (assigned[slot] = byLen[k]));
   return slots.map((s, k) => ({
