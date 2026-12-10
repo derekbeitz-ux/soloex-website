@@ -60,7 +60,7 @@ const sel = 'all' as const;
 
       <div aria-hidden="true">
         {DESK.map((d, set) => (
-          <div class="nx-layer nx-hlayer" data-set={set} data-on={set === 0 ? '' : undefined}>
+          <div class="nx-layer nx-hlayer" data-set={set} data-on={set === 1 ? '' : undefined}>
             {d.lines.map((l, i) => {
               const ca = d.pts[l.a].sys.cat;
               const cb = l.b < 0 ? null : d.pts[l.b].sys.cat;
@@ -70,7 +70,7 @@ const sel = 'all' as const;
           </div>
         ))}
         {COMP.map((d, set) => (
-          <div class="nx-layer nx-clayer" data-cset={set} data-on={set === 0 ? '' : undefined}>
+          <div class="nx-layer nx-clayer" data-cset={set} data-on={set === 1 ? '' : undefined}>
             {d.lines.map((l, i) => {
               const ca = d.pts[l.a].sys.cat;
               const cb = l.b < 0 ? null : d.pts[l.b].sys.cat;
@@ -90,7 +90,7 @@ const sel = 'all' as const;
       <svg viewBox="0 0 100 100" class="nx-svg nx-svg-top nx-r3" aria-hidden="true"><g><circle cx="50" cy="33" r="0.8" fill="#7CC4FF"></circle><circle cx="50" cy="67" r="0.55" fill="#479DE7"></circle></g></svg>
 
       {DESK.map((d, set) => (
-        <div class="nx-layer nx-hlayer nx-pills" data-set={set} data-on={set === 0 ? '' : undefined}>
+        <div class="nx-layer nx-hlayer nx-pills" data-set={set} data-on={set === 1 ? '' : undefined}>
           {d.pts.map((p) => {
             const o = pillOffset(p);
             return (
@@ -110,7 +110,7 @@ const sel = 'all' as const;
         </div>
       ))}
       {COMP.map((d, set) => (
-        <div class="nx-layer nx-clayer nx-pills" data-cset={set} data-on={set === 0 ? '' : undefined}>
+        <div class="nx-layer nx-clayer nx-pills" data-cset={set} data-on={set === 1 ? '' : undefined}>
           {d.pts.map((p) => (
             <button
               type="button"
@@ -350,6 +350,8 @@ const sel = 'all' as const;
     color: var(--fx-navy);
     font-weight: 600;
   }
+  /* While "All systems" cycles, the category on screen gets a subtle outline. */
+  .nx-chip[data-current] { border-color: var(--fx-light); color: #FFFFFF; }
 
 
 
@@ -456,12 +458,14 @@ const sel = 'all' as const;
 
 <script>
   import { CATEGORIES, type CategoryId, type SystemCat } from '../../data/integrations';
-  import { HERO_SETS, COMPACT_SETS, COMPACT_FOR_SET, setForCategory, lineLook, pillState } from '../../lib/nucleus';
+  import { CYCLE_CATS, HERO_SET_CAT, COMPACT_SET_CAT, lineLook, pillState } from '../../lib/nucleus';
 
-  // Every 5.5s the next set of systems cross-fades in, so the full list
-  // cycles through. A chip (or pill) shows that category's set and stops
-  // the cycle; "All systems" starts it again. Reduced motion: no cycling,
-  // the common set only.
+  // "All systems" (the default) cycles through the categories in chip order,
+  // one ring every 5.5s (a category with more systems than fit one ring gets
+  // two). The category on screen gets a subtle outline on its chip.
+  // A category chip (or one of its pills) locks the orb on that category.
+  // "All systems" clears the lock, jumps to the next category and restarts
+  // the timer. Reduced motion: no cycling; "All systems" shows the common set.
   const CYCLE_MS = 5500;
   const root = document.querySelector<HTMLElement>('[data-nucleus]');
   if (root) {
@@ -471,63 +475,102 @@ const sel = 'all' as const;
     const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('.nx-pill'));
     const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.nx-chip'));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Same query as the compact-ring CSS.
+    const compact = window.matchMedia('(max-width: 639px), (min-width: 861px) and (max-width: 1100px)');
 
-    let state = { sel: 'all' as CategoryId, set: 0, cset: 0, user: false };
+    const partsOf = (map: (SystemCat | null)[], cat: SystemCat) =>
+      map.flatMap((c, i) => (c === cat ? [i] : []));
+
+    // cat: index into CYCLE_CATS; part: which ring of that category.
+    let state = { locked: null as SystemCat | null, cat: 0, part: 0 };
+    const visibleParts = () => partsOf(compact.matches ? COMPACT_SET_CAT : HERO_SET_CAT, CYCLE_CATS[state.cat]).length;
 
     const render = () => {
-      hLayers.forEach((l) => l.toggleAttribute('data-on', Number(l.dataset.set) === state.set));
-      cLayers.forEach((l) => l.toggleAttribute('data-on', Number(l.dataset.cset) === state.cset));
+      const common = reduce.matches && !state.locked;
+      const cat = CYCLE_CATS[state.cat];
+      const pick = (map: (SystemCat | null)[]) => {
+        if (common) return 0;
+        const parts = partsOf(map, cat);
+        return parts[Math.min(state.part, parts.length - 1)];
+      };
+      const h = pick(HERO_SET_CAT);
+      const c = pick(COMPACT_SET_CAT);
+      hLayers.forEach((l) => l.toggleAttribute('data-on', Number(l.dataset.set) === h));
+      cLayers.forEach((l) => l.toggleAttribute('data-on', Number(l.dataset.cset) === c));
+      const sel: CategoryId = state.locked ?? 'all';
       lines.forEach((el) => {
         const k = lineLook(
           el.dataset.kind as 'ring' | 'cross' | 'spoke',
           el.dataset.ca as SystemCat,
           (el.dataset.cb || null) as SystemCat | null,
           Number(el.dataset.i),
-          state.sel,
+          sel,
         );
         el.style.setProperty('--c', k.color);
         el.style.setProperty('--o', String(k.opacity));
         el.style.setProperty('--h', `${k.h}px`);
         el.classList.toggle('nx-flow', k.flow);
       });
-      pills.forEach((p) => (p.dataset.state = pillState(p.dataset.cat as SystemCat, state.sel)));
-      chips.forEach((c, i) => c.setAttribute('aria-pressed', String(CATEGORIES[i].id === state.sel)));
+      pills.forEach((p) => (p.dataset.state = pillState(p.dataset.cat as SystemCat, sel)));
+      chips.forEach((ch, i) => {
+        const id = CATEGORIES[i].id;
+        ch.setAttribute('aria-pressed', String(id === sel));
+        ch.toggleAttribute('data-current', !state.locked && !common && id === cat);
+      });
+      // Phones: the chip row scrolls sideways; keep the active chip in view
+      // (moves the row only, never the page).
+      const active = chips.find((ch) => ch.hasAttribute('data-current')) ?? chips.find((ch) => ch.getAttribute('aria-pressed') === 'true');
+      const row = active?.parentElement;
+      if (active && row && row.scrollWidth > row.clientWidth) {
+        const l = active.offsetLeft - row.offsetLeft;
+        if (l < row.scrollLeft || l + active.offsetWidth > row.scrollLeft + row.clientWidth) {
+          row.scrollTo({ left: Math.max(0, l - 16), behavior: reduce.matches ? 'auto' : 'smooth' });
+        }
+      }
     };
 
-    const pickCat = (cat: CategoryId) => {
-      if (cat === 'all') {
-        state = { ...state, sel: 'all', user: false };
+    const tick = () => {
+      if (document.hidden) return;
+      const n = visibleParts();
+      if (state.locked) {
+        // Locked: stay on the category (rotate its rings if it has two).
+        if (n < 2) return;
+        state = { ...state, part: (state.part + 1) % n };
+      } else if (state.part + 1 < n) {
+        state = { ...state, part: state.part + 1 };
       } else {
-        const set = setForCategory(cat);
-        // First compact chunk of that set holding this category.
-        let cset = COMPACT_FOR_SET[set];
-        while (cset < COMPACT_SETS.length - 1 && !COMPACT_SETS[cset].some((x) => x.cat === cat)) cset++;
-        state = { sel: cat, set, cset, user: true };
+        state = { ...state, cat: (state.cat + 1) % CYCLE_CATS.length, part: 0 };
       }
       render();
     };
 
+    let timer: number | undefined;
+    const restart = () => {
+      window.clearInterval(timer);
+      timer = reduce.matches ? undefined : window.setInterval(tick, CYCLE_MS);
+    };
+
+    const pickCat = (id: CategoryId) => {
+      if (id === 'all') {
+        state = { locked: null, cat: (state.cat + 1) % CYCLE_CATS.length, part: 0 };
+      } else {
+        state = { locked: id, cat: CYCLE_CATS.indexOf(id), part: 0 };
+      }
+      render();
+      restart();
+    };
+
     chips.forEach((c, i) => c.addEventListener('click', () => pickCat(CATEGORIES[i].id)));
     pills.forEach((p) => p.addEventListener('click', () => pickCat(p.dataset.cat as CategoryId)));
-
-    let timer: number | undefined;
-    const start = () => {
-      if (timer || reduce.matches) return;
-      timer = window.setInterval(() => {
-        if (state.user || document.hidden) return;
-        state = { ...state, set: (state.set + 1) % HERO_SETS.length, cset: (state.cset + 1) % COMPACT_SETS.length };
-        render();
-      }, CYCLE_MS);
-    };
-    const stop = () => {
-      window.clearInterval(timer);
-      timer = undefined;
-      if (!state.user) {
-        state = { ...state, set: 0, cset: 0 };
-        render();
-      }
-    };
-    reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
-    start();
+    reduce.addEventListener('change', () => {
+      render();
+      restart();
+    });
+    compact.addEventListener('change', () => {
+      state = { ...state, part: 0 };
+      render();
+    });
+    render();
+    restart();
   }
 </script>

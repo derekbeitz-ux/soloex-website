@@ -152,8 +152,6 @@ export const COMMON = [
   'Gmail', 'Sales Hub', 'RingCentral', 'Eventbrite',
 ];
 
-/** After the common set, the hero cycles through these groupings (about 16 each). */
-export const HERO_SET_CATS: SystemCat[][] = [['sf'], ['hs', 'auto'], ['fin'], ['mfg', 'doc'], ['com'], ['mkt'], ['data', 'np']];
 
 /** Highlighted on the nucleus even when not selected. */
 export const NUCLEUS_HIGHLIGHT = 'NIST MEP MEIS';

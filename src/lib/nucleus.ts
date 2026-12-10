@@ -3,14 +3,16 @@
  * build time (initial markup) and in the browser (state changes), so both
  * render the same.
  *
- * Hero: the systems are shown a set at a time (HERO_SETS, about 16 each) and
- * cross-fade from one set to the next. Each set has its own ring, mesh and
- * spokes. Phones and 861-1100px use compact sets of up to 12 (COMPACT_SETS).
+ * Hero: the systems are shown a set at a time and cross-fade from one set to
+ * the next. Set 0 is the common set (reduced-motion view); after it, each
+ * category in chip order gets one ring of up to 16 (HERO_SETS), split across
+ * two rings if it has more. Phones and 861-1100px use rings of up to 12
+ * (COMPACT_SETS). HERO_SET_CAT / COMPACT_SET_CAT say which category each set
+ * shows (null for the common set). Each set has its own ring, mesh and spokes.
  */
 import {
   CATEGORIES,
   COMMON,
-  HERO_SET_CATS,
   NUCLEUS_HIGHLIGHT,
   ROUTES,
   SYSTEMS,
@@ -50,14 +52,28 @@ const byCats = (cats: SystemCat[]) => SYSTEMS.filter((s) => cats.includes(s.cat)
 
 /* ---------------- Hero sets ---------------- */
 
-/** Set 0 is the common set (also the reduced-motion set); then one per HERO_SET_CATS entry. */
-export const HERO_SETS: System[][] = [sys(COMMON), ...HERO_SET_CATS.map(byCats)];
+/** Categories in chip order (the "All systems" cycle order). */
+export const CYCLE_CATS: SystemCat[] = CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.id as SystemCat);
 
-/** Index of the set that holds a category (for the chips). */
-export function setForCategory(cat: CategoryId): number {
-  if (cat === 'all') return 0;
-  return 1 + HERO_SET_CATS.findIndex((cs) => cs.includes(cat));
+/** Split a list into the fewest even chunks of at most `max`. */
+function chunk<T>(list: T[], max: number): T[][] {
+  const n = Math.max(1, Math.ceil(list.length / max));
+  const size = Math.ceil(list.length / n);
+  return Array.from({ length: n }, (_, k) => list.slice(k * size, (k + 1) * size));
 }
+function buildSets(common: System[], max: number): [System[][], (SystemCat | null)[]] {
+  const sets: System[][] = [common];
+  const cats: (SystemCat | null)[] = [null];
+  for (const c of CYCLE_CATS) {
+    for (const part of chunk(byCats([c]), max)) {
+      sets.push(part);
+      cats.push(c);
+    }
+  }
+  return [sets, cats];
+}
+
+export const [HERO_SETS, HERO_SET_CAT] = buildSets(sys(COMMON), 16);
 
 export interface HeroPoint {
   sys: System;
@@ -280,27 +296,8 @@ const C_RX = 76;
 const C_RY = 80;
 const C_CORE = 43; // core radius, px
 
-/** Compact sets: the first 12 common systems, then every hero set split into chunks of at most 12. */
-export const COMPACT_SETS: System[][] = (() => {
-  const out: System[][] = [HERO_SETS[0].slice(0, 12)];
-  HERO_SETS.slice(1).forEach((set) => {
-    const chunks = Math.ceil(set.length / 12);
-    const size = Math.ceil(set.length / chunks);
-    for (let k = 0; k < chunks; k++) out.push(set.slice(k * size, (k + 1) * size));
-  });
-  return out;
-})();
-
-/** First compact set for each hero set (for the chips). */
-export const COMPACT_FOR_SET: number[] = (() => {
-  const res: number[] = [0];
-  let k = 1;
-  HERO_SETS.slice(1).forEach((set) => {
-    res.push(k);
-    k += Math.ceil(set.length / 12);
-  });
-  return res;
-})();
+/** Compact sets: the first 12 common systems, then each category in rings of at most 12. */
+export const [COMPACT_SETS, COMPACT_SET_CAT] = buildSets(sys(COMMON).slice(0, 12), 12);
 
 export interface CompactPoint { sys: System; i: number; x: number; y: number; side: 1 | -1 }
 
