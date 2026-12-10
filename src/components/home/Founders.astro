@@ -31,9 +31,11 @@ const founders = [
 
 <section id="founders" class="founders-band">
   <div class="fx-wrap founders">
-    <div class="founders-copy">
+    <div class="founders-head">
       <p class="fx-eyebrow">Company</p>
-      <h2 class="founders-h2">Built by an operator, <em>not a slide deck.</em></h2>
+      <h2 class="fx-h2">Built by an operator, <em>not a slide deck.</em></h2>
+    </div>
+    <div class="founders-copy">
       <p class="founders-p">Derek started in sales, taught himself Salesforce, and delivered enterprise programs at a Summit-tier partner before founding Soloex with Kristin. Today Soloex is a women-owned, WBENC-certified practice in Pennsylvania serving clients across the country, with Able Cloud as its division for the manufacturing sector.</p>
       <div class="founders-trust">
         <p class="founders-trust-h">Husband-and-wife team. Women-owned.</p>
@@ -70,33 +72,24 @@ const founders = [
 
 <style>
   .founders-band { background: #FFFFFF; border-top: 1px solid var(--fx-rule); }
-  .founders { padding-top: 120px; padding-bottom: 120px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+  .founders { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center; }
+  .founders-head { flex: 1 1 100%; }
   .founders-copy { flex: 1 1 400px; min-width: 0; }
-  .founders-h2 {
-    font-family: var(--fx-display);
-    font-weight: 300;
-    font-size: clamp(38px, 4vw, 58px);
-    line-height: 1.04;
-    letter-spacing: -0.025em;
-    margin: 0 0 26px;
-    color: var(--fx-navy);
-  }
-  .founders-h2 em { color: var(--fx-blue); }
-  .founders-p { font-size: 17px; line-height: 1.75; color: var(--fx-body); margin: 0 0 28px; font-weight: 300; }
-  .founders-trust { border-left: 2px solid var(--fx-light); padding: 4px 0 4px 20px; margin-bottom: 30px; }
-  .founders-trust p { font-size: 16px; line-height: 1.7; color: var(--fx-body); }
-  .founders-trust .founders-trust-h { font-family: var(--fx-display); font-size: 24px; color: var(--fx-navy); margin-bottom: 6px; line-height: 1.3; }
+  .founders-p { font-size: 16px; line-height: 1.7; color: var(--fx-body); margin: 0 0 20px; font-weight: 300; }
+  .founders-trust { border-left: 2px solid var(--fx-light); padding: 2px 0 2px 18px; margin-bottom: 20px; }
+  .founders-trust p { font-size: 15px; line-height: 1.65; color: var(--fx-body); }
+  .founders-trust .founders-trust-h { font-family: var(--fx-display); font-size: 20px; color: var(--fx-navy); margin-bottom: 4px; line-height: 1.3; }
   .founders-pills { display: flex; flex-wrap: wrap; gap: 12px; }
   .founders-pills a.fx-pill:hover { border-color: var(--fx-blue); color: var(--fx-blue); }
-  .founders-story { display: inline-block; margin-top: 28px; font-size: 15px; font-weight: 500; color: var(--fx-blue); }
+  .founders-story { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 500; color: var(--fx-blue); }
 
-  .founders-grid { flex: 1.2 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-  .founder-name { font-family: var(--fx-display); font-size: 26px; font-weight: 400; color: var(--fx-navy); margin-top: 18px; letter-spacing: 0; }
+  .founders-grid { flex: 0 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .founder-name { font-family: var(--fx-display); font-size: 22px; font-weight: 400; color: var(--fx-navy); margin-top: 12px; letter-spacing: 0; }
   .founder-title { font-size: 14px; color: var(--fx-label); margin-top: 4px; }
-  .founder-bio { font-size: 15px; line-height: 1.65; color: var(--fx-body); margin-top: 12px; }
+  .founder-bio { font-size: 14.5px; line-height: 1.6; color: var(--fx-body); margin-top: 8px; }
   .founder-link { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--fx-blue); }
   @media (max-width: 640px) {
-    .founders { padding-top: 80px; padding-bottom: 80px; gap: 48px; }
+    .founders { gap: 28px 48px; }
     .founders-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
     .founder-name { font-size: 21px; }
     .founder-bio { font-size: 14px; }

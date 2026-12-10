@@ -111,14 +111,14 @@ We'll draft these together in the first build session based on your actual work.
 
 ---
 
-### Calendly polish
+### Google Calendar booking polish
 
-- [ ] Log into Calendly and confirm the 30-min event is live: `https://calendly.com/derek-beitz-soloex/30min`
+- [ ] Log into Google Calendar booking and confirm the 30-min event is live: `https://calendar.app.google/k9dFt5Mes3cMu4pd7`
 - [ ] Add custom questions to the booking flow:
   - *"What's your company?"*
   - *"What CRM are you using?"*
   - *"What's broken or what do you want to build?"*
-- [ ] Confirm Google Calendar sync is active (so Calendly respects your real availability)
+- [ ] Confirm Google Calendar sync is active (so Google Calendar booking respects your real availability)
 - [ ] Customize the event's welcome email (short, friendly, confirms the call)
 
 ---
@@ -177,7 +177,7 @@ These don't need action from Derek — we'll handle together during copy/design 
 
 **Can be in progress during the build:**
 - Project highlights (we draft together)
-- Calendly polish
+- Google Calendar booking polish
 - AppExchange listing completion
 
 **After launch — no rush:**

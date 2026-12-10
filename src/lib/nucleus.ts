@@ -1,15 +1,25 @@
 /**
- * Geometry + state rules for the two nucleus maps, ported from the
- * spec's renderVals(). Pure functions: used at build time (initial
- * markup) and in the browser (state changes), so both render the same.
+ * Geometry + state rules for the two nucleus maps. Pure functions: used at
+ * build time (initial markup) and in the browser (state changes), so both
+ * render the same.
+ *
+ * Hero: the systems are shown a set at a time and cross-fade from one set to
+ * the next. Set 0 is the common set (reduced-motion view); after it, each
+ * category in chip order gets one ring of up to 16 (HERO_SETS), split across
+ * two rings if it has more. Phones and 861-1100px use rings of up to 12
+ * (COMPACT_SETS). HERO_SET_CAT / COMPACT_SET_CAT say which category each set
+ * shows (null for the common set). Each set has its own ring, mesh and spokes.
  */
 import {
   CATEGORIES,
-  NUCLEUS_SYSTEMS,
-  NUCLEUS_CROSS_LINKS,
+  COMMON,
   NUCLEUS_HIGHLIGHT,
   ROUTES,
+  SYSTEMS,
+  SYSTEM_BY_NAME,
   type CategoryId,
+  type System,
+  type SystemCat,
 } from '../data/integrations';
 
 export interface Seg {
@@ -37,11 +47,37 @@ export function segStyle(s: Seg): string {
 
 const r = (n: number) => Math.round(n * 1000) / 1000;
 
-/* ---------------- Hero nucleus ---------------- */
+const sys = (names: string[]) => names.map((n) => SYSTEM_BY_NAME.get(n)!);
+const byCats = (cats: SystemCat[]) => SYSTEMS.filter((s) => cats.includes(s.cat));
+
+/* ---------------- Hero sets ---------------- */
+
+/** Categories in chip order (the "All systems" cycle order). */
+export const CYCLE_CATS: SystemCat[] = CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.id as SystemCat);
+
+/** Split a list into the fewest even chunks of at most `max`. */
+function chunk<T>(list: T[], max: number): T[][] {
+  const n = Math.max(1, Math.ceil(list.length / max));
+  const size = Math.ceil(list.length / n);
+  return Array.from({ length: n }, (_, k) => list.slice(k * size, (k + 1) * size));
+}
+function buildSets(common: System[], max: number): [System[][], (SystemCat | null)[]] {
+  const sets: System[][] = [common];
+  const cats: (SystemCat | null)[] = [null];
+  for (const c of CYCLE_CATS) {
+    for (const part of chunk(byCats([c]), max)) {
+      sets.push(part);
+      cats.push(c);
+    }
+  }
+  return [sets, cats];
+}
+
+export const [HERO_SETS, HERO_SET_CAT] = buildSets(sys(COMMON), 16);
 
 export interface HeroPoint {
-  name: string;
-  cat: Exclude<CategoryId, 'all'>;
+  sys: System;
+  /** Index within its set. */
   i: number;
   x: number;
   y: number;
@@ -49,30 +85,77 @@ export interface HeroPoint {
   outer: boolean;
 }
 
-export const HERO_POINTS: HeroPoint[] = NUCLEUS_SYSTEMS.map(([name, cat], i) => {
-  const a = -Math.PI / 2 + (i * 2 * Math.PI) / NUCLEUS_SYSTEMS.length + 0.06;
-  const outer = i % 2 === 1;
-  const rad = outer ? 42 : 29;
-  return { name, cat, i, x: 50 + rad * Math.cos(a), y: 50 + rad * Math.sin(a), a, outer };
-});
+/**
+ * Points for one set: alternating inner/outer ring. The longest labels go
+ * on the outer ring, where pills sit outside the circle and have room.
+ */
+export function heroPoints(set: System[]): HeroPoint[] {
+  const n = set.length;
+  // With an odd count, two inner slots end up next to each other. Start the
+  // ring so that pair sits at the left side, where there is vertical room.
+  const a0 = n % 2 === 1 ? Math.PI + Math.PI / n : -Math.PI / 2 + 0.06;
+  const slots = Array.from({ length: n }, (_, i) => ({ i, a: a0 + (i * 2 * Math.PI) / n, outer: i % 2 === 1 }));
+  // Longest labels on the outer ring; within each ring, the longest labels
+  // take the slots nearest the top and bottom, where there is the most
+  // horizontal room (pills at the far left and right run toward the edge
+  // of the screen or into the core).
+  const byLen = [...set].sort((a, b) => b.label.length - a.label.length);
+  const outerSlots = slots.filter((x) => x.outer).sort((a, b) => Math.abs(Math.cos(a.a)) - Math.abs(Math.cos(b.a)));
+  const innerSlots = slots.filter((x) => !x.outer).sort((a, b) => Math.abs(Math.cos(a.a)) - Math.abs(Math.cos(b.a)));
+  const assigned: System[] = new Array(n);
+  outerSlots.forEach((slot, k) => (assigned[slot.i] = byLen[k]));
+  innerSlots.forEach((slot, k) => (assigned[slot.i] = byLen[outerSlots.length + k]));
+  return slots.map(({ i, a, outer }) => {
+    const rad = outer ? 43 : 28.5;
+    return { sys: assigned[i], i, x: 50 + rad * Math.cos(a), y: 50 + rad * Math.sin(a), a, outer };
+  });
+}
 
 /** Translate offsets (in % of the pill) so outer-ring labels sit outside the ring. */
 export function pillOffset(p: HeroPoint): { tx: number; ty: number } {
   return {
-    tx: -50 + (p.outer ? 38 * Math.cos(p.a) : 0),
-    ty: -50 + (p.outer ? 30 * Math.sin(p.a) : 0),
+    // Outer pills sit outside the ring; inner pills lean outward too so
+    // the ones at the sides clear the core.
+    tx: -50 + (p.outer ? 38 : 34) * Math.cos(p.a),
+    ty: -50 + (p.outer ? 55 : 0) * Math.sin(p.a),
   };
 }
 
 /**
  * Hero lines and pills are positioned with CSS variables so the hero can
- * spread the pills horizontally (--k > 1) on short, wide screens, where the
- * nucleus is sized by height and its column has spare width. Pill ends of a
- * line move with --k; core ends (spokes) stay on the round core. k = 1 is the
- * spec's circle.
+ * spread the pills horizontally (--k > 1) on short, wide screens. Pill ends
+ * of a line move with --k; core ends (spokes) stay on the round core.
  */
 export function heroPointStyle(p: HeroPoint): string {
   return `--px:${r(p.x)};--py:${r(p.y)}`;
+}
+
+export type HeroLineKind = 'ring' | 'cross' | 'spoke';
+export interface HeroLine {
+  kind: HeroLineKind;
+  a: number;
+  b: number; // -1 for spokes
+  seg: Seg;
+  /** Endpoints in % of the square; s = 1 if that end is a pill (stretches with --k). */
+  ends: { x1: number; y1: number; x2: number; y2: number; s1: number; s2: number };
+}
+
+export function heroLines(P: HeroPoint[]): HeroLine[] {
+  const out: HeroLine[] = [];
+  const n = P.length;
+  const line = (kind: HeroLineKind, p: HeroPoint, q: HeroPoint): HeroLine => ({
+    kind, a: p.i, b: q.i, seg: seg(p.x, p.y, q.x, q.y), ends: { x1: p.x, y1: p.y, x2: q.x, y2: q.y, s1: 1, s2: 1 },
+  });
+  P.forEach((p, i) => out.push(line('ring', p, P[(i + 1) % n])));
+  // Mesh: every fourth point reaches three places round, like the original spec.
+  P.forEach((p, i) => { if (i % 4 === 0) out.push(line('cross', p, P[(i + 3) % n])); });
+  P.forEach((p, i) => { if (i % 4 === 2) out.push(line('cross', p, P[(i + 5) % n])); });
+  P.forEach((p) => {
+    const ex = 50 + 17 * Math.cos(p.a);
+    const ey = 50 + 17 * Math.sin(p.a);
+    out.push({ kind: 'spoke', a: p.i, b: -1, seg: seg(p.x, p.y, ex, ey), ends: { x1: p.x, y1: p.y, x2: ex, y2: ey, s1: 1, s2: 0 } });
+  });
+  return out;
 }
 
 export function heroLineStyle(l: HeroLine): string {
@@ -89,36 +172,6 @@ export function heroLineStyle(l: HeroLine): string {
   ].join(';');
 }
 
-export type HeroLineKind = 'ring' | 'cross' | 'spoke';
-export interface HeroLine {
-  kind: HeroLineKind;
-  a: number;
-  b: number; // -1 for spokes
-  seg: Seg;
-  /** Endpoints in % of the square; s = 1 if that end is a pill (stretches with --k). */
-  ends: { x1: number; y1: number; x2: number; y2: number; s1: number; s2: number };
-}
-
-export const HERO_LINES: HeroLine[] = (() => {
-  const P = HERO_POINTS;
-  const out: HeroLine[] = [];
-  P.forEach((p, i) => {
-    const q = P[(i + 1) % P.length];
-    out.push({ kind: 'ring', a: i, b: q.i, seg: seg(p.x, p.y, q.x, q.y), ends: { x1: p.x, y1: p.y, x2: q.x, y2: q.y, s1: 1, s2: 1 } });
-  });
-  NUCLEUS_CROSS_LINKS.forEach(([a, b]) => {
-    const p = P[a];
-    const q = P[b];
-    out.push({ kind: 'cross', a, b, seg: seg(p.x, p.y, q.x, q.y), ends: { x1: p.x, y1: p.y, x2: q.x, y2: q.y, s1: 1, s2: 1 } });
-  });
-  P.forEach((p) => {
-    const ex = 50 + 17 * Math.cos(p.a);
-    const ey = 50 + 17 * Math.sin(p.a);
-    out.push({ kind: 'spoke', a: p.i, b: -1, seg: seg(p.x, p.y, ex, ey), ends: { x1: p.x, y1: p.y, x2: ex, y2: ey, s1: 1, s2: 0 } });
-  });
-  return out;
-})();
-
 export interface LineLook {
   color: string;
   opacity: number;
@@ -126,22 +179,19 @@ export interface LineLook {
   h: number;
 }
 
-export function heroLineLook(line: Pick<HeroLine, 'kind' | 'a' | 'b'>, sel: CategoryId): LineLook {
-  const P = HERO_POINTS;
+/** Look of a line given the category of each end (cb = null for spokes). */
+export function lineLook(kind: HeroLineKind, ca: SystemCat, cb: SystemCat | null, i: number, sel: CategoryId): LineLook {
   const all = sel === 'all';
-  const p = P[line.a];
-  if (line.kind === 'ring') {
-    const q = P[line.b];
-    const lit = !all && p.cat === sel && q.cat === sel;
+  if (kind === 'ring') {
+    const lit = !all && ca === sel && cb === sel;
     return { color: lit ? '#479DE7' : '#1B3A55', opacity: all ? 0.9 : lit ? 1 : 0.35, flow: false, h: 1 };
   }
-  if (line.kind === 'cross') {
-    const q = P[line.b];
-    const lit = !all && (p.cat === sel || q.cat === sel);
+  if (kind === 'cross') {
+    const lit = !all && (ca === sel || cb === sel);
     return { color: lit ? '#2E7FC2' : '#1B3A55', opacity: all ? 0.7 : lit ? 0.9 : 0.25, flow: false, h: 1 };
   }
-  const lit = !all && p.cat === sel;
-  const allFlow = all && p.i % 4 === 0;
+  const lit = !all && ca === sel;
+  const allFlow = all && i % 4 === 0;
   return {
     color: lit ? '#7CC4FF' : '#24425C',
     opacity: lit || allFlow ? 1 : all ? 0.8 : 0.3,
@@ -151,11 +201,11 @@ export function heroLineLook(line: Pick<HeroLine, 'kind' | 'a' | 'b'>, sel: Cate
 }
 
 export type PillState = 'lit' | 'dim' | 'on';
-export function heroPillState(p: HeroPoint, sel: CategoryId): PillState {
+export function pillState(cat: SystemCat, sel: CategoryId): PillState {
   if (sel === 'all') return 'on';
-  return p.cat === sel ? 'lit' : 'dim';
+  return cat === sel ? 'lit' : 'dim';
 }
-export const isHighlight = (p: HeroPoint) => p.name === NUCLEUS_HIGHLIGHT;
+export const isHighlight = (s: System) => s.name === NUCLEUS_HIGHLIGHT;
 
 export function categoryIndex(cat: CategoryId): number {
   return CATEGORIES.findIndex((c) => c.id === cat);
@@ -234,36 +284,50 @@ export function stackMapHTML(stack: string[]): string {
   return ls + ns;
 }
 
-/* ---------------- Compact hero nucleus (phones, 1024px) ----------------
- * 12 of the 28 systems on one ring, two per category, so pill text can stay
- * at 11px+. Clockwise from top right. Positions are px offsets from the
- * centre (scaled in CSS by --u); right-side pills extend right of their
- * point and left-side pills extend left, so top/bottom neighbours can't meet.
+
+/* ---------------- Compact hero nucleus (phones, 861-1100px) ----------------
+ * Up to 12 systems on one ring, cycling like the desktop sets. Positions are
+ * px offsets from the centre (scaled in CSS by --u). Right-side pills extend
+ * right of their point and left-side pills extend left. The top and bottom
+ * rows sit closest to the centre line and have the most room, so they get
+ * the longest labels.
  */
-export const COMPACT_SET = [
-  'NetSuite', 'QuickBooks', 'Epicor', 'NIST MEIS', 'DocuSign', 'Stripe',
-  'Slack', 'Outlook', 'Pardot', 'Eventbrite', 'ZoomInfo', 'Classy',
-];
-const C_RX = 92;
+const C_RX = 76;
 const C_RY = 80;
 const C_CORE = 43; // core radius, px
-const C_YS = [-70, -42, -14, 14, 42, 70];
 
-export interface CompactPoint { i: number; x: number; y: number; side: 1 | -1 }
+/** Compact sets: the first 12 common systems, then each category in rings of at most 12. */
+export const [COMPACT_SETS, COMPACT_SET_CAT] = buildSets(sys(COMMON).slice(0, 12), 12);
 
-export const COMPACT_POINTS: CompactPoint[] = COMPACT_SET.map((name, k) => {
-  const p = HERO_POINTS.find((h) => h.name === name);
-  if (!p) throw new Error(`Compact nucleus: unknown system ${name}`);
-  const side: 1 | -1 = k < 6 ? 1 : -1;
-  const y = side === 1 ? C_YS[k] : C_YS[11 - k];
-  const x = side * C_RX * Math.sqrt(1 - (y / C_RY) ** 2);
-  return { i: p.i, x, y, side };
-});
+export interface CompactPoint { sys: System; i: number; x: number; y: number; side: 1 | -1 }
+
+export function compactPoints(set: System[]): CompactPoint[] {
+  const n = set.length;
+  const right = Math.ceil(n / 2);
+  const left = n - right;
+  const ys = (m: number) => (m <= 1 ? [0] : Array.from({ length: m }, (_, j) => -70 + (j * 140) / (m - 1)));
+  // Slots clockwise: right side top to bottom, then left side bottom to top.
+  const slots: { y: number; side: 1 | -1 }[] = [
+    ...ys(right).map((y) => ({ y, side: 1 as const })),
+    ...ys(left).reverse().map((y) => ({ y, side: -1 as const })),
+  ];
+  // Roomiest slots (largest |y|) get the longest labels.
+  const slotOrder = slots.map((s, k) => k).sort((a, b) => Math.abs(slots[b].y) - Math.abs(slots[a].y));
+  const byLen = [...set].sort((a, b) => b.short.length - a.short.length);
+  const assigned: System[] = new Array(n);
+  slotOrder.forEach((slot, k) => (assigned[slot] = byLen[k]));
+  return slots.map((s, k) => ({
+    sys: assigned[k],
+    i: k,
+    y: s.y,
+    side: s.side,
+    x: s.side * C_RX * Math.sqrt(Math.max(0, 1 - (s.y / C_RY) ** 2)),
+  }));
+}
 
 export interface CompactLine { kind: 'ring' | 'spoke'; a: number; b: number; x1: number; y1: number; len: number; ang: number }
 
-export const COMPACT_LINES: CompactLine[] = (() => {
-  const P = COMPACT_POINTS;
+export function compactLines(P: CompactPoint[]): CompactLine[] {
   const line = (kind: CompactLine['kind'], a: number, b: number, x1: number, y1: number, x2: number, y2: number): CompactLine => ({
     kind, a, b, x1, y1,
     len: Math.hypot(x2 - x1, y2 - y1),
@@ -279,18 +343,15 @@ export const COMPACT_LINES: CompactLine[] = (() => {
     out.push(line('spoke', p.i, -1, p.x, p.y, C_CORE * Math.cos(t), C_CORE * Math.sin(t)));
   });
   return out;
-})();
-
-const COMPACT_BY_INDEX = new Map(COMPACT_POINTS.map((p) => [p.i, p]));
-
-/** Extra style for a hero pill that also appears in the compact nucleus, or ''. */
-export function compactPointStyle(i: number): string {
-  const p = COMPACT_BY_INDEX.get(i);
-  if (!p) return '';
-  return `;--mx:${r(p.x)};--my:${r(p.y)};--mtx:${p.side === 1 ? '0%' : '-100%'}`;
 }
-export const isCompact = (i: number) => COMPACT_BY_INDEX.has(i);
+
+export function compactPointStyle(p: CompactPoint): string {
+  return `--mx:${r(p.x)};--my:${r(p.y)};--mtx:${p.side === 1 ? '0%' : '-100%'}`;
+}
 
 export function compactLineStyle(l: CompactLine): string {
   return `--cx:${r(l.x1)};--cy:${r(l.y1)};--cl:${r(l.len)};--ca:${r(l.ang)}deg`;
 }
+
+/** The 12 systems on the small static nucleus (/services/integrations). */
+export const STATIC_SET = COMMON.slice(0, 12);

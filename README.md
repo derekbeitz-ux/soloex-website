@@ -17,7 +17,7 @@ Built with Astro + Tailwind. Deployed on Cloudflare Pages.
 | Domain | soloex.io (via Namecheap, pointed at Cloudflare) |
 | Form handling | [Web3Forms](https://web3forms.com) (free, 250 submissions/month) |
 | Analytics | Cloudflare Web Analytics (cookieless) |
-| Booking | Calendly |
+| Booking | Google Calendar booking |
 | Version control | Git + GitHub |
 
 ---
@@ -48,7 +48,7 @@ soloex-website/
         ├── services.astro    # Implement · Migrate · Optimize
         ├── about.astro       # Founder story + team
         ├── process.astro     # 6-step engagement walkthrough
-        ├── contact.astro     # Calendly + Web3Forms contact form
+        ├── contact.astro     # Google Calendar booking + Web3Forms contact form
         ├── privacy.astro     # Privacy policy (PA governing law)
         └── terms.astro       # Terms of service (PA governing law)
 ```

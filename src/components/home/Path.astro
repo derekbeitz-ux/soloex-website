@@ -28,8 +28,8 @@ const path = [
 </section>
 
 <style>
-  .path { padding-top: 120px; padding-bottom: 120px; }
-  .path-head { margin-bottom: 72px; }
+  .path { padding-top: var(--fx-sec-pad); padding-bottom: var(--fx-sec-pad); }
+  .path-head { margin-bottom: 36px; }
   .path-lede { max-width: 360px; }
 
   /* Horizontal timeline: one thin line, a diamond per step. Rows are shared
@@ -60,22 +60,22 @@ const path = [
   .tl-step:nth-child(2) { grid-column: 2; }
   .tl-step:nth-child(3) { grid-column: 3; }
   .tl-step:nth-child(4) { grid-column: 4; }
-  .tl-top { padding-bottom: 22px; }
+  .tl-top { padding-bottom: 14px; }
   .tl-h {
     font-family: var(--fx-display);
-    font-size: 30px;
+    font-size: 24px;
     font-weight: 400;
     color: var(--fx-navy);
     letter-spacing: -0.01em;
     line-height: 1.1;
   }
   .tl-k {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.2em;
     color: var(--fx-label);
     font-weight: 500;
     text-transform: uppercase;
-    margin: 10px 0 0;
+    margin: 8px 0 0;
   }
   .tl-mark {
     grid-row: 2;
@@ -90,9 +90,9 @@ const path = [
     z-index: 1;
   }
   .tl-step:first-child .tl-mark { background: var(--fx-blue); }
-  .tl-b { font-size: 15.5px; line-height: 1.65; color: var(--fx-body); margin: 0; padding-top: 22px; max-width: 280px; }
+  .tl-b { font-size: 15px; line-height: 1.6; color: var(--fx-body); margin: 0; padding-top: 14px; max-width: 280px; }
 
-  .path-more { margin-top: 56px; font-size: 15px; }
+  .path-more { margin-top: 28px; font-size: 15px; }
   .path-more a { color: var(--fx-blue); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Tablet: two rows of two, each with its own line. */
@@ -115,8 +115,7 @@ const path = [
 
   /* Phones: runs vertically down the left. */
   @media (max-width: 640px) {
-    .path { padding-top: 80px; padding-bottom: 80px; }
-    .path-head { margin-bottom: 44px; }
+    .path-head { margin-bottom: 32px; }
     .tl { display: block; padding-left: 34px; }
     .tl::before {
       position: absolute;
@@ -133,9 +132,7 @@ const path = [
     .tl-step:last-child { padding-bottom: 0; }
     .tl-step:nth-child(n + 3) .tl-top { padding-top: 0; }
     .tl-top { padding-bottom: 8px; }
-    .tl-h { font-size: 26px; }
     .tl-mark { position: absolute; left: -34px; top: 10px; }
     .tl-b { padding-top: 4px; max-width: none; }
-    .path-more { margin-top: 40px; }
   }
 </style>

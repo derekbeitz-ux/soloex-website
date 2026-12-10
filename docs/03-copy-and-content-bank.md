@@ -53,9 +53,9 @@ Edit note: replace "Five years in" with either "Nearly five years in" or drop it
 
 | CTA text | Destination | Where used |
 |---|---|---|
-| `Fix my CRM →` | https://calendly.com/derek-beitz-soloex/30min | Hero, nav, final homepage CTA |
-| `Book a free discovery call` | https://calendly.com/derek-beitz-soloex/30min | Interior pages (Services, About, Process) |
-| `Request your free CRM audit` | https://calendly.com/derek-beitz-soloex/30min | Secondary homepage CTA, Services page |
+| `Fix my CRM →` | https://calendar.app.google/k9dFt5Mes3cMu4pd7 | Hero, nav, final homepage CTA |
+| `Book a free discovery call` | https://calendar.app.google/k9dFt5Mes3cMu4pd7 | Interior pages (Services, About, Process) |
+| `Request your free CRM audit` | https://calendar.app.google/k9dFt5Mes3cMu4pd7 | Secondary homepage CTA, Services page |
 | `See our work` | Scroll to Section 4 (logo carousel) | Hero secondary |
 | `See the full process` | `/process` page | Homepage Section 11 |
 | `Learn more` | Services page anchors | Homepage Section 6 (services cards) |
@@ -430,7 +430,7 @@ Source of truth: `src/data/services.ts`. The launch-era Implement / Migrate / Op
 
 - `/services` hub: H1 "What we build." Lede: "Six kinds of work, one senior team. The person who scopes it is the person who builds it."
 - Six pages: Salesforce implementation, HubSpot implementation, Integrations, Migrations, Marketing automation, Ongoing support. One template (`src/pages/services/[slug].astro`), in this order:
-  1. Hero: H1 with one italic accent word, two-line subhead, "Book a call" (Calendly) and "Free Org Diagnostic" (/health-check).
+  1. Hero: H1 with one italic accent word, two-line subhead, "Book a call" (Google Calendar booking) and "Free Org Diagnostic" (/health-check).
   2. "What's included": 5 to 7 bullets. Integrations adds a static nucleus graphic (`src/components/NucleusStatic.astro`) and the full systems list from `src/data/integrations.ts`. Migrations adds the three paths (HubSpot to Salesforce, Salesforce to HubSpot, Pardot to HubSpot). Marketing automation adds the two platforms (Account Engagement, HubSpot Marketing Hub). Ongoing support adds the rate card from `src/data/pricing.ts`.
   3. "How it works": Call, Written scope, Build and test in a sandbox, Go live and handover (`STEPS`).
   4. One related case study from `src/data/work.ts`, word for word. Ongoing support shows a "What clients say." block instead: the S.R. (Founder) Upwork review from `src/data/testimonials.ts`, word for word.

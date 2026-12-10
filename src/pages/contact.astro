@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const CALENDLY_URL = 'https://calendly.com/derek-beitz-soloex/30min';
+import { BOOKING_URL } from '../data/pricing';
 const LINKEDIN_URL = 'https://www.linkedin.com/company/soloex-io/';
 const UPWORK_URL = 'https://www.upwork.com/freelancers/~01a68484f6725225f8';
 
@@ -25,7 +25,7 @@ const pageDesc = "Tell us what's broken. Free 30-minute call. No pressure. Just 
         <div class="contact-col">
           <h2 class="sub-h2">Book a time</h2>
           <p>Grab any open slot on the calendar. No form required.</p>
-          <a href={CALENDLY_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-dark">Book a free call →</a>
+          <a href={BOOKING_URL} target="_blank" rel="noopener" class="fx-btn fx-btn-dark">Book a free call →</a>
 
           <div class="contact-divider"><span>or</span></div>
 
@@ -93,7 +93,7 @@ const pageDesc = "Tell us what's broken. Free 30-minute call. No pressure. Just 
               </div>
               <h2 class="sub-h2">Message sent.</h2>
               <p>Thanks, we'll be in touch within one business day.</p>
-              <p class="muted-note">Prefer to book directly? <a href={CALENDLY_URL} target="_blank" rel="noopener">Grab a time on the calendar →</a></p>
+              <p class="muted-note">Prefer to book directly? <a href={BOOKING_URL} target="_blank" rel="noopener">Grab a time on the calendar →</a></p>
             </div>
           </div>
         </div>

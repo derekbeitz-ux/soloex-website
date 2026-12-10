@@ -7,19 +7,19 @@ The homepage was rebuilt from the approved "Concept E / Flagship" design. Copy l
 | # | Section | Component | Notes |
 |---|---|---|---|
 | 1 | Nav (navy) | `src/components/Nav.astro` | Shared by every page. Services (dropdown of the six service pages), Work (`/#work`), Pricing, Health Check, About, Contact, each highlighted on its page, "Free Org Diagnostic" pill. |
-| 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" 28 systems (12 on phones and at 861-1100px), 7 category chips, auto-tour every 3.4s until the visitor clicks. Fits above the fold. "Watch in 30 seconds" opens the 30-second film (`public/media/`) in a popup (`FilmModal.astro`). No caption or credential strip. |
+| 2 | Hero + interactive nucleus | `src/components/home/Hero.astro` | "Every system. *One source of truth.*" Every system in `integrations.ts` (95) appears. "All systems" (the default) cycles through the categories in chip order (Salesforce, HubSpot, Finance + ERP, Manufacturing, Contracts, Email + phone, Marketing, Data, Automation, Nonprofit + other, then repeats), one ring every 5.5s; a category with more than 16 systems is split across two rings. "All systems" stays highlighted and the category on screen gets a subtle outline. Phones and 861-1100px follow the same rules with rings of up to 12 (Salesforce, Email + phone and Marketing take two rings there). A category chip or pill locks the orb on that category (a two-ring category alternates its two rings); "All systems" clears the lock, jumps to the next category and restarts the timer. "90+ systems connected" sits under the orb. Reduced motion: no cycling, "All systems" shows the most common 16. Fits above the fold. "Watch in 30 seconds" opens the 30-second film (`public/media/`) in a popup (`FilmModal.astro`). No caption or credential strip. |
 | 3 | Big numbers | `src/components/home/Numbers.astro` | 100+, 40+, 5.0, 2. |
-| 4 | Build your stack | `src/components/home/BuildStack.astro` | 42 toggle chips in 6 groups; personal integration map; selection flows into the diagnostic form. |
+| 4 | Build your stack | `src/components/home/BuildStack.astro` | The tools people run alongside Salesforce and HubSpot: 8 stacked groups (no Salesforce or HubSpot products), each showing its most common 5 to 7 systems (`STACK_PICKER` in `integrations.ts`) plus a "+ N more" pill that expands the group in place; selected systems always show. Personal integration map, sticky on desktop, below the groups on phones; selection flows into the diagnostic form. |
 | 5 | Capabilities (tabs) | `src/components/home/Capabilities.astro` | Architecture, Migration, Integration, Stewardship. |
 | 6 | Selected work | `src/components/home/SelectedWork.astro` | The four launch case studies as an editorial list: full-width rows, thin rules, a short outcome headline on the left, the original label and sentence (exact copy) on the right. No cards, no numbers. |
 | 7 | Path | `src/components/home/Path.astro` | Diagnose, Blueprint, Execute, Steward as a horizontal timeline (one line, diamond markers; name and timing above, description below). Two rows of two on tablets, vertical down the left on phones. |
 | 8 | Industries (navy) | `src/components/home/Industries.astro` | Six industries. |
 | 9 | Testimonials + logo wall | `src/components/home/Testimonials.astro` | Three Upwork reviews, exact text (J.M. featured). Logo wall hidden behind `SHOW_LOGOS = false`. |
 | 10 | Company / founders | `src/components/home/Founders.astro` | Spec copy plus the husband-and-wife framing, headshots, bios, "Read the full story" link to `/about`. |
-| 11 | Closing CTA (navy) | `src/components/home/ClosingCTA.astro` | "Start with a free Org Diagnostic.", one line of copy, "Request your diagnostic" button to `/health-check#diagnostic` (carries the Build your stack selection), "Book a 30-minute call" (Calendly). The form itself lives on `/health-check`. |
+| 11 | Closing CTA (navy) | `src/components/home/ClosingCTA.astro` | "Start with a free Org Diagnostic.", one line of copy, "Request your diagnostic" button to `/health-check#diagnostic` (carries the Build your stack selection), "Book a 30-minute call" (Google Calendar booking). The form itself lives on `/health-check`. |
 | 12 | Footer (navy) | `src/components/Footer.astro` | Shared by every page. |
 
-Systems, categories and connection routes for sections 2 and 6 live in `src/data/integrations.ts` (routes pending Derek's confirmation). Geometry is in `src/lib/nucleus.ts`.
+Systems, categories and connection routes for sections 2 and 6 live in `src/data/integrations.ts` (routes confirmed by Derek, 2026-12-09). Geometry is in `src/lib/nucleus.ts`.
 
 ---
 
@@ -38,7 +38,7 @@ The homepage has 13 sections, top to bottom.
 **Contents:**
 - **Headline (Newsreader, large):** *"Your CRM isn't working. We'll fix it."* (working copy — may refine at build)
 - **Subheadline (Inter, smaller):** *"Salesforce and HubSpot consulting without the agency overhead. Five years in. 100+ projects delivered. Women-owned."*
-- **Primary CTA button:** `Fix my CRM →` — filled, dark blue (`#0C5494`), links to Calendly
+- **Primary CTA button:** `Fix my CRM →` — filled, dark blue (`#0C5494`), links to Google Calendar booking
 - **Secondary CTA button:** `See our work` — outlined, scrolls to logo carousel (Section 4)
 
 **Visual:**

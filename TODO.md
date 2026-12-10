@@ -47,7 +47,6 @@ This file tracks what shipped at launch and what's queued for after. The post-la
 ### Flagship homepage rebuild (branch `homepage-flagship`, December 2026)
 
 - [ ] **2027-01-08: remove the footer notice** "Privacy policy updated December 9, 2026" (`src/components/Footer.astro`, class `fx-footer-notice`). The privacy policy promises material changes are flagged for at least 30 days.
-- [ ] **Confirm the connection routes** in `src/data/integrations.ts` (`ROUTES`). Every route shows on the "Your integration map" panel.
 - [ ] **Approved client logos.** Drop files in `src/assets/logos/`, add `{ src, alt }` entries in `src/components/home/Testimonials.astro`, flip `SHOW_LOGOS` to `true`.
 - [ ] **Review the restyled About page.** Story, family photo and alt text carried over word for word; confirm it reads right in the new design.
 - [ ] **Confirm Derek's title.** Site keeps "Founder & Technical Lead"; the flagship spec proposed "Co-Founder · Chief Architect".
